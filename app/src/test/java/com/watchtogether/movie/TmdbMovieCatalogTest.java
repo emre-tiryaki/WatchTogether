@@ -1,0 +1,204 @@
+package com.watchtogether.movie;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.test.web.client.RequestMatcher;
+import org.springframework.web.client.RestClient;
+
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Set;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.startsWith;
+import static org.springframework.test.web.client.ExpectedCount.once;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.*;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
+
+class TmdbMovieCatalogTest {
+
+    private static final String BASE = "https://tmdb.test/3";
+
+    private MockRestServiceServer server;
+    private TmdbMovieCatalog catalog;
+
+    @BeforeEach
+    void setUp() {
+        RestClient.Builder builder = RestClient.builder();
+        server = MockRestServiceServer.bindTo(builder).build();
+        catalog = new TmdbMovieCatalog(builder, BASE, "KEY", "tr-TR");
+    }
+
+    private static RequestMatcher query(String name, String value) {
+        return request -> {
+            String raw = request.getURI().getRawQuery();
+            String decoded = raw == null ? "" : URLDecoder.decode(raw, StandardCharsets.UTF_8);
+            assertThat(List.of(decoded.split("&"))).contains(name + "=" + value);
+        };
+    }
+
+    private static RequestMatcher noQuery(String name) {
+        return request -> {
+            String raw = request.getURI().getRawQuery();
+            assertThat(raw == null ? "" : raw).doesNotContain(name + "=");
+        };
+    }
+
+    private static String page(String... results) {
+        return "{\"page\":1,\"results\":[" + String.join(",", results) + "]}";
+    }
+
+    private static String movie(long id, String title) {
+        return """
+                {"id":%d,"title":"%s","overview":"o","poster_path":"/p%d.jpg","release_date":"1999-03-30",
+                 "genre_ids":[28,878],"vote_average":8.2}""".formatted(id, title, id);
+    }
+
+    @Test
+    void loadsGenresOnceWithKeyAndLanguage() {
+        server.expect(once(), requestTo(startsWith(BASE + "/genre/movie/list")))
+                .andExpect(method(HttpMethod.GET))
+                .andExpect(query("api_key", "KEY"))
+                .andExpect(query("language", "tr-TR"))
+                .andRespond(withSuccess("{\"genres\":[{\"id\":28,\"name\":\"Aksiyon\"}]}", MediaType.APPLICATION_JSON));
+
+        assertThat(catalog.genres()).containsExactly(new Genre(28, "Aksiyon"));
+        assertThat(catalog.genres()).containsExactly(new Genre(28, "Aksiyon"));
+        server.verify();
+    }
+
+    @Test
+    void readAccessTokenIsSentAsBearer() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer tokenServer = MockRestServiceServer.bindTo(builder).build();
+        TmdbMovieCatalog tokenCatalog = new TmdbMovieCatalog(builder, BASE, "eyJhbGciOi.token", "en-US");
+
+        tokenServer.expect(requestTo(startsWith(BASE + "/genre/movie/list")))
+                .andExpect(header("Authorization", "Bearer eyJhbGciOi.token"))
+                .andExpect(noQuery("api_key"))
+                .andRespond(withSuccess("{\"genres\":[]}", MediaType.APPLICATION_JSON));
+
+        assertThat(tokenCatalog.genres()).isEmpty();
+        tokenServer.verify();
+    }
+
+    @Test
+    void searchMapsResults() {
+        server.expect(requestTo(startsWith(BASE + "/search/movie")))
+                .andExpect(query("query", "the matrix"))
+                .andRespond(withSuccess(page(movie(603, "The Matrix"),
+                        "{\"id\":604,\"title\":\"Bare\",\"poster_path\":null,\"release_date\":\"\"}"),
+                        MediaType.APPLICATION_JSON));
+
+        List<Movie> movies = catalog.search(" the matrix ");
+
+        assertThat(movies).hasSize(2);
+        Movie matrix = movies.get(0);
+        assertThat(matrix.id()).isEqualTo(603);
+        assertThat(matrix.title()).isEqualTo("The Matrix");
+        assertThat(matrix.overview()).isEqualTo("o");
+        assertThat(matrix.posterUrl()).isEqualTo(TmdbMovieCatalog.IMAGE_BASE + "/p603.jpg");
+        assertThat(matrix.year()).isEqualTo(1999);
+        assertThat(matrix.genreIds()).containsExactly(28, 878);
+        assertThat(matrix.rating()).isEqualTo(8.2);
+        Movie bare = movies.get(1);
+        assertThat(bare.posterUrl()).isNull();
+        assertThat(bare.year()).isNull();
+        assertThat(bare.genreIds()).isEmpty();
+        server.verify();
+    }
+
+    @Test
+    void blankSearchMakesNoRequest() {
+        assertThat(catalog.search("  ")).isEmpty();
+        assertThat(catalog.search(null)).isEmpty();
+        server.verify();
+    }
+
+    @Test
+    void findByIdReadsDetailsWithGenreObjects() {
+        server.expect(requestTo(startsWith(BASE + "/movie/603")))
+                .andRespond(withSuccess("""
+                        {"id":603,"title":"The Matrix","release_date":"1999-03-30","vote_average":8.2,
+                         "genres":[{"id":28,"name":"Aksiyon"},{"id":878,"name":"Bilim Kurgu"}]}""",
+                        MediaType.APPLICATION_JSON));
+
+        assertThat(catalog.findById(603)).hasValueSatisfying(m -> assertThat(m.genreIds()).containsExactly(28, 878));
+        assertThat(catalog.findById(603)).isPresent();
+        server.verify();
+    }
+
+    @Test
+    void unknownMovieIsEmpty() {
+        server.expect(requestTo(startsWith(BASE + "/movie/1")))
+                .andRespond(withStatus(HttpStatus.NOT_FOUND));
+
+        assertThat(catalog.findById(1)).isEmpty();
+    }
+
+    @Test
+    void moviesSeenInListsAreCachedForFindById() {
+        server.expect(once(), requestTo(startsWith(BASE + "/search/movie")))
+                .andRespond(withSuccess(page(movie(603, "The Matrix")), MediaType.APPLICATION_JSON));
+
+        catalog.search("matrix");
+
+        assertThat(catalog.findById(603)).map(Movie::title).contains("The Matrix");
+        server.verify();
+    }
+
+    @Test
+    void discoverAsksForAnyOfTheGenresOverTwoPages() {
+        server.expect(requestTo(startsWith(BASE + "/discover/movie")))
+                .andExpect(query("with_genres", "28|35"))
+                .andExpect(query("sort_by", "popularity.desc"))
+                .andExpect(query("page", "1"))
+                .andRespond(withSuccess(page(movie(1, "A"), movie(2, "B")), MediaType.APPLICATION_JSON));
+        server.expect(requestTo(startsWith(BASE + "/discover/movie")))
+                .andExpect(query("page", "2"))
+                .andRespond(withSuccess(page(movie(2, "B"), movie(3, "C")), MediaType.APPLICATION_JSON));
+
+        assertThat(catalog.discover(Set.of(35, 28))).extracting(Movie::id).containsExactly(1L, 2L, 3L);
+        server.verify();
+    }
+
+    @Test
+    void discoverWithoutGenresHasNoGenreFilter() {
+        server.expect(requestTo(startsWith(BASE + "/discover/movie")))
+                .andExpect(noQuery("with_genres"))
+                .andRespond(withSuccess(page(movie(1, "A")), MediaType.APPLICATION_JSON));
+        server.expect(requestTo(startsWith(BASE + "/discover/movie")))
+                .andRespond(withSuccess(page(), MediaType.APPLICATION_JSON));
+
+        assertThat(catalog.discover(Set.of())).hasSize(1);
+        server.verify();
+    }
+
+    @Test
+    void similarMoviesExcludeTheMovieItself() {
+        server.expect(requestTo(startsWith(BASE + "/movie/603/similar")))
+                .andRespond(withSuccess(page(movie(603, "Self"), movie(604, "Other")), MediaType.APPLICATION_JSON));
+
+        assertThat(catalog.similarTo(603)).extracting(Movie::id).containsExactly(604L);
+    }
+
+    @Test
+    void serverErrorsDegradeToEmptyResults() {
+        server.expect(requestTo(startsWith(BASE + "/discover/movie")))
+                .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));
+        server.expect(requestTo(startsWith(BASE + "/movie/603/similar")))
+                .andRespond(withStatus(HttpStatus.SERVICE_UNAVAILABLE));
+        server.expect(requestTo(startsWith(BASE + "/search/movie")))
+                .andRespond(withStatus(HttpStatus.UNAUTHORIZED));
+
+        assertThat(catalog.discover(Set.of(28))).isEmpty();
+        assertThat(catalog.similarTo(603)).isEmpty();
+        assertThat(catalog.search("x")).isEmpty();
+    }
+}

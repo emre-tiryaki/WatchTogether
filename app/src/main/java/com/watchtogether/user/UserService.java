@@ -1,0 +1,101 @@
+package com.watchtogether.user;
+
+import com.watchtogether.domain.User;
+import com.watchtogether.error.BadRequestException;
+import com.watchtogether.error.ConflictException;
+import com.watchtogether.error.NotFoundException;
+import com.watchtogether.movie.Genre;
+import com.watchtogether.movie.Movie;
+import com.watchtogether.movie.MovieCatalog;
+import com.watchtogether.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+/** Registration and taste profile. */
+@Service
+@Transactional
+public class UserService {
+
+    public static final String USERNAME_PATTERN = "^[A-Za-z0-9_]{3,20}$";
+    public static final int MIN_PASSWORD = 6;
+    public static final int MAX_PASSWORD = 72;
+    public static final int MAX_GENRES = 19;
+    public static final int MAX_MOVIES = 100;
+
+    private final UserRepository users;
+    private final PasswordEncoder encoder;
+    private final MovieCatalog catalog;
+
+    public UserService(UserRepository users, PasswordEncoder encoder, MovieCatalog catalog) {
+        this.users = users;
+        this.encoder = encoder;
+        this.catalog = catalog;
+    }
+
+    /** 400 on invalid username/password, 409 when the name is taken (case-insensitive). */
+    public ProfileView register(String username, String password) {
+        String name = username == null ? "" : username.trim();
+        if (!name.matches(USERNAME_PATTERN)) {
+            throw new BadRequestException("Username must be 3-20 characters: letters, digits or _");
+        }
+        if (password == null || password.length() < MIN_PASSWORD || password.length() > MAX_PASSWORD) {
+            throw new BadRequestException("Password must be " + MIN_PASSWORD + "-" + MAX_PASSWORD + " characters");
+        }
+        if (users.existsByUsernameIgnoreCase(name)) {
+            throw new ConflictException("Username is already taken");
+        }
+        return view(users.save(new User(name, encoder.encode(password))));
+    }
+
+    @Transactional(readOnly = true)
+    public ProfileView profile(long userId) {
+        return view(user(userId));
+    }
+
+    /** Replaces the user's taste. 400 on unknown genres, invalid movie ids or too many entries. */
+    public ProfileView updateProfile(long userId, Set<Integer> genres, Set<Long> liked, Set<Long> watched) {
+        User user = user(userId);
+        Set<Integer> genreIds = genres == null ? Set.of() : genres;
+        Set<Long> likedIds = liked == null ? Set.of() : liked;
+        Set<Long> watchedIds = watched == null ? Set.of() : watched;
+
+        Set<Integer> known = catalog.genres().stream().map(Genre::id).collect(Collectors.toSet());
+        if (genreIds.size() > MAX_GENRES || !known.containsAll(genreIds)) {
+            throw new BadRequestException("Unknown genre");
+        }
+        validateMovies(likedIds);
+        validateMovies(watchedIds);
+
+        user.updateTaste(genreIds, likedIds, watchedIds);
+        return view(users.save(user));
+    }
+
+    private static void validateMovies(Collection<Long> ids) {
+        if (ids.size() > MAX_MOVIES) {
+            throw new BadRequestException("At most " + MAX_MOVIES + " movies are allowed");
+        }
+        if (ids.stream().anyMatch(id -> id == null || id <= 0)) {
+            throw new BadRequestException("Invalid movie id");
+        }
+    }
+
+    private User user(long userId) {
+        return users.findById(userId).orElseThrow(() -> new NotFoundException("User not found"));
+    }
+
+    private ProfileView view(User user) {
+        return new ProfileView(user.getId(), user.getUsername(), Set.copyOf(user.getFavoriteGenres()),
+                movies(user.getLikedMovies()), movies(user.getWatchedMovies()));
+    }
+
+    private List<Movie> movies(Collection<Long> ids) {
+        return ids.stream().sorted().map(catalog::findById).flatMap(Optional::stream).toList();
+    }
+}

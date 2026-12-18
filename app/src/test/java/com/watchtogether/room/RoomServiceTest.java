@@ -1,0 +1,442 @@
+package com.watchtogether.room;
+
+import com.watchtogether.domain.Room;
+import com.watchtogether.domain.RoomStatus;
+import com.watchtogether.domain.Swipe;
+import com.watchtogether.domain.User;
+import com.watchtogether.error.BadRequestException;
+import com.watchtogether.error.ConflictException;
+import com.watchtogether.error.ForbiddenException;
+import com.watchtogether.error.NotFoundException;
+import com.watchtogether.movie.Movie;
+import com.watchtogether.movie.MovieCatalog;
+import com.watchtogether.repository.RoomRepository;
+import com.watchtogether.repository.SwipeRepository;
+import com.watchtogether.repository.UserRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+
+import java.util.*;
+import java.util.stream.LongStream;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyCollection;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.*;
+
+class RoomServiceTest {
+
+    private static final String CODE = "ABCDEF";
+
+    private final RoomRepository rooms = mock(RoomRepository.class);
+    private final UserRepository users = mock(UserRepository.class);
+    private final SwipeRepository swipes = mock(SwipeRepository.class);
+    private final MovieCatalog catalog = mock(MovieCatalog.class);
+    private final RoomCodeGenerator codes = mock(RoomCodeGenerator.class);
+    private final List<RoomEvent> published = new ArrayList<>();
+    private final List<Swipe> storedSwipes = new ArrayList<>();
+    private final Map<String, Room> storedRooms = new HashMap<>();
+    private final Map<Long, Movie> movies = new HashMap<>();
+
+    private RoomService service;
+    private User alice;
+    private User bob;
+    private User carol;
+
+    @BeforeEach
+    void setUp() {
+        service = new RoomService(rooms, users, swipes, catalog, new RecommendationEngine(), new MatchCalculator(),
+                codes, published::add);
+
+        alice = user(1, "alice");
+        bob = user(2, "bob");
+        carol = user(3, "carol");
+
+        when(codes.generate(any())).thenReturn(CODE);
+        when(rooms.save(any(Room.class))).thenAnswer(inv -> {
+            Room r = inv.getArgument(0);
+            if (r.getId() == null) {
+                r.setId(100L + storedRooms.size());
+            }
+            storedRooms.put(r.getCode(), r);
+            return r;
+        });
+        when(rooms.findByCode(anyString())).thenAnswer(inv -> Optional.ofNullable(storedRooms.get(inv.<String>getArgument(0))));
+        when(rooms.findForUpdateByCode(anyString()))
+                .thenAnswer(inv -> Optional.ofNullable(storedRooms.get(inv.<String>getArgument(0))));
+        when(rooms.existsByCode(anyString())).thenAnswer(inv -> storedRooms.containsKey(inv.<String>getArgument(0)));
+
+        when(swipes.save(any(Swipe.class))).thenAnswer(inv -> {
+            storedSwipes.add(inv.getArgument(0));
+            return inv.getArgument(0);
+        });
+        when(swipes.findByRoomId(anyLong())).thenAnswer(inv -> storedSwipes.stream()
+                .filter(s -> s.getRoomId().equals(inv.getArgument(0))).toList());
+        when(swipes.findByRoomIdAndUserId(anyLong(), anyLong())).thenAnswer(inv -> storedSwipes.stream()
+                .filter(s -> s.getRoomId().equals(inv.getArgument(0)) && s.getUserId().equals(inv.getArgument(1)))
+                .toList());
+        when(swipes.existsByRoomIdAndUserIdAndMovieId(anyLong(), anyLong(), anyLong())).thenAnswer(inv -> storedSwipes
+                .stream().anyMatch(s -> s.getRoomId().equals(inv.getArgument(0))
+                        && s.getUserId().equals(inv.getArgument(1)) && s.getMovieId().equals(inv.getArgument(2))));
+
+        LongStream.rangeClosed(1, 30).forEach(id -> movies.put(id, new Movie(id, "Movie " + id, "", null, 2000,
+                List.of(28), id / 10.0)));
+        when(catalog.discover(anyCollection())).thenAnswer(inv -> new ArrayList<>(movies.values()));
+        when(catalog.similarTo(anyLong())).thenReturn(List.of());
+        when(catalog.findById(anyLong())).thenAnswer(inv -> Optional.ofNullable(movies.get(inv.<Long>getArgument(0))));
+    }
+
+    private User user(long id, String name) {
+        User u = new User(name, "hash");
+        u.setId(id);
+        when(users.findById(id)).thenReturn(Optional.of(u));
+        return u;
+    }
+
+    private Room roomWith(User... members) {
+        service.create(members[0].getId());
+        for (int i = 1; i < members.length; i++) {
+            service.join(CODE, members[i].getId());
+        }
+        published.clear();
+        return storedRooms.get(CODE);
+    }
+
+    private Room startedRoomWith(User... members) {
+        Room room = roomWith(members);
+        service.start(CODE, members[0].getId());
+        published.clear();
+        return room;
+    }
+
+    private List<RoomEvent.Type> eventTypes() {
+        return published.stream().map(RoomEvent::type).toList();
+    }
+
+    @Nested
+    class Create {
+
+        @Test
+        void creatorBecomesHostAndOnlyMember() {
+            RoomView view = service.create(alice.getId());
+
+            assertThat(view.code()).isEqualTo(CODE);
+            assertThat(view.status()).isEqualTo(RoomStatus.LOBBY);
+            assertThat(view.host()).isEqualTo("alice");
+            assertThat(view.members()).extracting(MemberView::username).containsExactly("alice");
+            assertThat(view.members().get(0).host()).isTrue();
+            assertThat(view.result()).isNull();
+            verify(rooms).save(any(Room.class));
+        }
+
+        @Test
+        void unknownUserIsRejected() {
+            assertThatThrownBy(() -> service.create(999)).isInstanceOf(NotFoundException.class);
+        }
+    }
+
+    @Nested
+    class Join {
+
+        @Test
+        void addsMemberAndNotifiesRoom() {
+            service.create(alice.getId());
+            published.clear();
+
+            RoomView view = service.join(CODE, bob.getId());
+
+            assertThat(view.members()).extracting(MemberView::username).containsExactly("alice", "bob");
+            assertThat(view.members().get(1).host()).isFalse();
+            assertThat(eventTypes()).containsExactly(RoomEvent.Type.MEMBER_JOINED);
+        }
+
+        @Test
+        void codeIsCaseAndWhitespaceInsensitive() {
+            service.create(alice.getId());
+
+            RoomView view = service.join("  abcdef ", bob.getId());
+
+            assertThat(view.members()).hasSize(2);
+        }
+
+        @Test
+        void joiningTwiceIsANoOp() {
+            roomWith(alice, bob);
+
+            RoomView view = service.join(CODE, bob.getId());
+
+            assertThat(view.members()).hasSize(2);
+            assertThat(published).isEmpty();
+        }
+
+        @Test
+        void unknownRoomIsNotFound() {
+            assertThatThrownBy(() -> service.join("ZZZZZZ", bob.getId())).isInstanceOf(NotFoundException.class);
+        }
+
+        @Test
+        void malformedCodeIsNotFound() {
+            assertThatThrownBy(() -> service.join("<script>", bob.getId())).isInstanceOf(NotFoundException.class);
+            assertThatThrownBy(() -> service.join(null, bob.getId())).isInstanceOf(NotFoundException.class);
+        }
+
+        @Test
+        void fullRoomIsConflict() {
+            service.create(alice.getId());
+            for (long id = 10; id < 10 + Room.MAX_MEMBERS - 1; id++) {
+                service.join(CODE, user(id, "user" + id).getId());
+            }
+
+            assertThatThrownBy(() -> service.join(CODE, bob.getId())).isInstanceOf(ConflictException.class);
+        }
+
+        @Test
+        void startedRoomIsConflict() {
+            startedRoomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.join(CODE, carol.getId())).isInstanceOf(ConflictException.class);
+        }
+
+        @Test
+        void memberCanStillCallJoinAfterStart() {
+            startedRoomWith(alice, bob);
+
+            assertThat(service.join(CODE, bob.getId()).status()).isEqualTo(RoomStatus.SWIPING);
+        }
+    }
+
+    @Nested
+    class Start {
+
+        @Test
+        void hostStartsAndDeckIsBuilt() {
+            roomWith(alice, bob);
+
+            RoomView view = service.start(CODE, alice.getId());
+
+            assertThat(view.status()).isEqualTo(RoomStatus.SWIPING);
+            assertThat(view.deckSize()).isEqualTo(RoomService.DECK_SIZE);
+            assertThat(storedRooms.get(CODE).getDeck()).hasSize(RoomService.DECK_SIZE).doesNotHaveDuplicates();
+            assertThat(eventTypes()).containsExactly(RoomEvent.Type.STARTED);
+        }
+
+        @Test
+        void deckSkipsMoviesWatchedByMembers() {
+            bob.updateTaste(Set.of(28), Set.of(), Set.of(30L, 29L));
+            roomWith(alice, bob);
+
+            service.start(CODE, alice.getId());
+
+            assertThat(storedRooms.get(CODE).getDeck()).doesNotContain(30L, 29L).startsWith(28L);
+        }
+
+        @Test
+        void candidatesComeFromGenresAndLikedMovies() {
+            alice.updateTaste(Set.of(28, 35), Set.of(5L), Set.of());
+            bob.updateTaste(Set.of(18), Set.of(), Set.of());
+            roomWith(alice, bob);
+
+            service.start(CODE, alice.getId());
+
+            verify(catalog).discover(argThat((Collection<Integer> g) -> g.containsAll(Set.of(28, 35, 18))));
+            verify(catalog).similarTo(5L);
+            verify(catalog).findById(5L);
+        }
+
+        @Test
+        void onlyHostCanStart() {
+            roomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.start(CODE, bob.getId())).isInstanceOf(ForbiddenException.class);
+        }
+
+        @Test
+        void needsAtLeastTwoMembers() {
+            roomWith(alice);
+
+            assertThatThrownBy(() -> service.start(CODE, alice.getId())).isInstanceOf(ConflictException.class);
+        }
+
+        @Test
+        void cannotStartTwice() {
+            startedRoomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.start(CODE, alice.getId())).isInstanceOf(ConflictException.class);
+        }
+
+        @Test
+        void failsWhenCatalogHasNoMovies() {
+            movies.clear();
+            roomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.start(CODE, alice.getId())).isInstanceOf(ConflictException.class);
+            assertThat(storedRooms.get(CODE).getStatus()).isEqualTo(RoomStatus.LOBBY);
+        }
+    }
+
+    @Nested
+    class Read {
+
+        @Test
+        void memberSeesRoom() {
+            roomWith(alice, bob);
+
+            assertThat(service.get(CODE, bob.getId()).code()).isEqualTo(CODE);
+        }
+
+        @Test
+        void outsiderIsForbidden() {
+            roomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.get(CODE, carol.getId())).isInstanceOf(ForbiddenException.class);
+        }
+
+        @Test
+        void deckBeforeStartIsConflict() {
+            roomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.remainingDeck(CODE, alice.getId())).isInstanceOf(ConflictException.class);
+        }
+
+        @Test
+        void remainingDeckSkipsSwipedMoviesAndKeepsOrder() {
+            Room room = startedRoomWith(alice, bob);
+            List<Long> deck = room.getDeck();
+            service.swipe(CODE, alice.getId(), deck.get(0), false);
+
+            List<Movie> remaining = service.remainingDeck(CODE, alice.getId());
+
+            assertThat(remaining).extracting(Movie::id).containsExactlyElementsOf(deck.subList(1, deck.size()));
+            assertThat(service.remainingDeck(CODE, bob.getId())).hasSize(deck.size());
+        }
+
+        @Test
+        void outsiderCannotSeeDeck() {
+            startedRoomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.remainingDeck(CODE, carol.getId()))
+                    .isInstanceOf(ForbiddenException.class);
+        }
+    }
+
+    @Nested
+    class SwipeFlow {
+
+        @Test
+        void storesVoteAndReportsProgress() {
+            Room room = startedRoomWith(alice, bob);
+            long first = room.getDeck().get(0);
+
+            SwipeOutcome outcome = service.swipe(CODE, alice.getId(), first, true);
+
+            assertThat(storedSwipes).singleElement().satisfies(s -> {
+                assertThat(s.getUserId()).isEqualTo(alice.getId());
+                assertThat(s.getMovieId()).isEqualTo(first);
+                assertThat(s.isLiked()).isTrue();
+            });
+            assertThat(outcome.remaining()).isEqualTo(room.getDeck().size() - 1);
+            assertThat(outcome.room().status()).isEqualTo(RoomStatus.SWIPING);
+            assertThat(outcome.room().members()).filteredOn(m -> m.username().equals("alice"))
+                    .singleElement().extracting(MemberView::swipes).isEqualTo(1);
+            assertThat(eventTypes()).containsExactly(RoomEvent.Type.PROGRESS);
+        }
+
+        @Test
+        void unanimousLikeFinishesRoom() {
+            Room room = startedRoomWith(alice, bob);
+            long movie = room.getDeck().get(2);
+
+            service.swipe(CODE, alice.getId(), movie, true);
+            SwipeOutcome outcome = service.swipe(CODE, bob.getId(), movie, true);
+
+            assertThat(outcome.room().status()).isEqualTo(RoomStatus.FINISHED);
+            assertThat(outcome.room().result().id()).isEqualTo(movie);
+            assertThat(outcome.room().unanimous()).isTrue();
+            assertThat(room.getResultMovieId()).isEqualTo(movie);
+            assertThat(eventTypes()).containsExactly(RoomEvent.Type.PROGRESS, RoomEvent.Type.FINISHED);
+        }
+
+        @Test
+        void whenEveryoneFinishesTheMostLikedMovieWins() {
+            Room room = startedRoomWith(alice, bob);
+            List<Long> deck = List.copyOf(room.getDeck());
+            long favorite = deck.get(3);
+
+            SwipeOutcome last = null;
+            for (long movie : deck) {
+                service.swipe(CODE, alice.getId(), movie, movie == favorite);
+            }
+            assertThat(room.findMember(alice.getId()).orElseThrow().isFinished()).isTrue();
+            for (long movie : deck) {
+                last = service.swipe(CODE, bob.getId(), movie, false);
+            }
+
+            assertThat(last.remaining()).isZero();
+            assertThat(last.room().status()).isEqualTo(RoomStatus.FINISHED);
+            assertThat(last.room().result().id()).isEqualTo(favorite);
+            assertThat(last.room().unanimous()).isFalse();
+        }
+
+        @Test
+        void finishesWithoutResultWhenNobodyLikedAnything() {
+            Room room = startedRoomWith(alice, bob);
+            SwipeOutcome last = null;
+            for (long movie : List.copyOf(room.getDeck())) {
+                service.swipe(CODE, alice.getId(), movie, false);
+                last = service.swipe(CODE, bob.getId(), movie, false);
+            }
+
+            assertThat(last.room().status()).isEqualTo(RoomStatus.FINISHED);
+            assertThat(last.room().result()).isNull();
+        }
+
+        @Test
+        void duplicateVoteIsConflict() {
+            Room room = startedRoomWith(alice, bob);
+            long movie = room.getDeck().get(0);
+            service.swipe(CODE, alice.getId(), movie, true);
+
+            assertThatThrownBy(() -> service.swipe(CODE, alice.getId(), movie, false))
+                    .isInstanceOf(ConflictException.class);
+        }
+
+        @Test
+        void movieOutsideDeckIsBadRequest() {
+            startedRoomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.swipe(CODE, alice.getId(), 9999, true))
+                    .isInstanceOf(BadRequestException.class);
+        }
+
+        @Test
+        void outsiderCannotSwipe() {
+            Room room = startedRoomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.swipe(CODE, carol.getId(), room.getDeck().get(0), true))
+                    .isInstanceOf(ForbiddenException.class);
+        }
+
+        @Test
+        void cannotSwipeBeforeStart() {
+            roomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.swipe(CODE, alice.getId(), 1, true))
+                    .isInstanceOf(ConflictException.class);
+        }
+
+        @Test
+        void cannotSwipeAfterFinish() {
+            Room room = startedRoomWith(alice, bob);
+            long movie = room.getDeck().get(0);
+            service.swipe(CODE, alice.getId(), movie, true);
+            service.swipe(CODE, bob.getId(), movie, true);
+
+            assertThatThrownBy(() -> service.swipe(CODE, alice.getId(), room.getDeck().get(1), true))
+                    .isInstanceOf(ConflictException.class);
+        }
+    }
+}

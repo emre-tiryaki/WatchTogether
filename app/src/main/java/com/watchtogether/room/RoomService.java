@@ -1,5 +1,14 @@
 package com.watchtogether.room;
 
+import com.watchtogether.domain.Room;
+import com.watchtogether.domain.RoomMember;
+import com.watchtogether.domain.RoomStatus;
+import com.watchtogether.domain.Swipe;
+import com.watchtogether.domain.User;
+import com.watchtogether.error.BadRequestException;
+import com.watchtogether.error.ConflictException;
+import com.watchtogether.error.ForbiddenException;
+import com.watchtogether.error.NotFoundException;
 import com.watchtogether.movie.Movie;
 import com.watchtogether.movie.MovieCatalog;
 import com.watchtogether.repository.RoomRepository;
@@ -8,7 +17,14 @@ import com.watchtogether.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /** Room lifecycle: create, join, start, swipe, result. */
 @Service
@@ -42,33 +58,186 @@ public class RoomService {
 
     /** Creates a room in LOBBY; the creator is host and first member. */
     public RoomView create(long userId) {
-        throw new UnsupportedOperationException("not implemented");
+        User host = user(userId);
+        Room room = new Room(codes.generate(rooms::existsByCode), host);
+        room.addMember(host);
+        return view(rooms.save(room));
     }
 
     /** Joins a LOBBY room. Joining again is a no-op. 409 when full or already started. */
     public RoomView join(String code, long userId) {
-        throw new UnsupportedOperationException("not implemented");
+        Room room = lockedRoom(code);
+        if (room.findMember(userId).isPresent()) {
+            return view(room);
+        }
+        User user = user(userId);
+        if (room.getStatus() != RoomStatus.LOBBY) {
+            throw new ConflictException("Room has already started");
+        }
+        if (room.getMembers().size() >= Room.MAX_MEMBERS) {
+            throw new ConflictException("Room is full");
+        }
+        room.addMember(user);
+        RoomView view = view(rooms.save(room));
+        publish(RoomEvent.Type.MEMBER_JOINED, view);
+        return view;
     }
 
     /** Host only. Needs MIN_MEMBERS_TO_START members. Builds the deck and moves to SWIPING. */
     public RoomView start(String code, long userId) {
-        throw new UnsupportedOperationException("not implemented");
+        Room room = lockedRoom(code);
+        if (!room.isHost(user(userId))) {
+            throw new ForbiddenException("Only the host can start the room");
+        }
+        if (room.getStatus() != RoomStatus.LOBBY) {
+            throw new ConflictException("Room has already started");
+        }
+        if (room.getMembers().size() < MIN_MEMBERS_TO_START) {
+            throw new ConflictException("At least " + MIN_MEMBERS_TO_START + " members are needed to start");
+        }
+
+        List<Movie> deck = engine.buildDeck(tastes(room), candidates(room), DECK_SIZE);
+        if (deck.isEmpty()) {
+            throw new ConflictException("No movies available for this group");
+        }
+        room.getDeck().clear();
+        deck.forEach(m -> room.getDeck().add(m.id()));
+        room.setStatus(RoomStatus.SWIPING);
+
+        RoomView view = view(rooms.save(room));
+        publish(RoomEvent.Type.STARTED, view);
+        return view;
     }
 
     /** Members only. */
     @Transactional(readOnly = true)
     public RoomView get(String code, long userId) {
-        throw new UnsupportedOperationException("not implemented");
+        return view(memberRoom(room(code), userId));
     }
 
     /** Movies of the deck the user has not swiped yet, in deck order. */
     @Transactional(readOnly = true)
     public List<Movie> remainingDeck(String code, long userId) {
-        throw new UnsupportedOperationException("not implemented");
+        Room room = memberRoom(room(code), userId);
+        if (room.getStatus() == RoomStatus.LOBBY) {
+            throw new ConflictException("Room has not started yet");
+        }
+        Set<Long> swiped = swipedBy(room, userId);
+        return room.getDeck().stream()
+                .filter(id -> !swiped.contains(id))
+                .map(catalog::findById)
+                .flatMap(Optional::stream)
+                .toList();
     }
 
     /** Records one vote and finishes the room when a match is found or everyone is done. */
     public SwipeOutcome swipe(String code, long userId, long movieId, boolean liked) {
-        throw new UnsupportedOperationException("not implemented");
+        Room room = memberRoom(lockedRoom(code), userId);
+        if (room.getStatus() != RoomStatus.SWIPING) {
+            throw new ConflictException("Room is not accepting votes");
+        }
+        if (!room.getDeck().contains(movieId)) {
+            throw new BadRequestException("Movie is not in this room's deck");
+        }
+        if (swipes.existsByRoomIdAndUserIdAndMovieId(room.getId(), userId, movieId)) {
+            throw new ConflictException("You already voted for this movie");
+        }
+        swipes.save(new Swipe(room.getId(), userId, movieId, liked));
+
+        int remaining = room.getDeck().size() - swipedBy(room, userId).size();
+        if (remaining == 0) {
+            room.findMember(userId).ifPresent(m -> m.setFinished(true));
+        }
+
+        boolean everyoneFinished = room.getMembers().stream().allMatch(RoomMember::isFinished);
+        List<Vote> votes = swipes.findByRoomId(room.getId()).stream()
+                .map(s -> new Vote(s.getUserId(), s.getMovieId(), s.isLiked()))
+                .toList();
+        Optional<MatchResult> match = matcher.evaluate(room.getDeck(), votes, room.getMembers().size(),
+                everyoneFinished);
+
+        match.ifPresent(m -> room.setResult(m.movieId(), m.unanimous()));
+        boolean finished = match.isPresent() || everyoneFinished;
+        if (finished) {
+            room.setStatus(RoomStatus.FINISHED);
+        }
+
+        RoomView view = view(rooms.save(room));
+        publish(finished ? RoomEvent.Type.FINISHED : RoomEvent.Type.PROGRESS, view);
+        return new SwipeOutcome(remaining, view);
+    }
+
+    private List<MemberTaste> tastes(Room room) {
+        return room.getMembers().stream()
+                .map(RoomMember::getUser)
+                .map(u -> new MemberTaste(u.getFavoriteGenres(), u.getLikedMovies(), u.getWatchedMovies()))
+                .toList();
+    }
+
+    private List<Movie> candidates(Room room) {
+        Set<Integer> genres = new HashSet<>();
+        Set<Long> liked = new HashSet<>();
+        for (RoomMember member : room.getMembers()) {
+            genres.addAll(member.getUser().getFavoriteGenres());
+            liked.addAll(member.getUser().getLikedMovies());
+        }
+        List<Movie> candidates = new ArrayList<>(catalog.discover(genres));
+        for (long id : liked) {
+            catalog.findById(id).ifPresent(candidates::add);
+            candidates.addAll(catalog.similarTo(id));
+        }
+        return candidates;
+    }
+
+    private Set<Long> swipedBy(Room room, long userId) {
+        return swipes.findByRoomIdAndUserId(room.getId(), userId).stream()
+                .map(Swipe::getMovieId)
+                .collect(Collectors.toSet());
+    }
+
+    private RoomView view(Room room) {
+        Map<Long, Long> swipeCounts = room.getId() == null ? Map.of()
+                : swipes.findByRoomId(room.getId()).stream()
+                .collect(Collectors.groupingBy(Swipe::getUserId, Collectors.counting()));
+        List<MemberView> members = room.getMembers().stream()
+                .map(m -> new MemberView(m.getUser().getUsername(), room.isHost(m.getUser()),
+                        swipeCounts.getOrDefault(m.getUser().getId(), 0L).intValue(), m.isFinished()))
+                .toList();
+        Movie result = room.getResultMovieId() == null ? null
+                : catalog.findById(room.getResultMovieId()).orElse(null);
+        return new RoomView(room.getCode(), room.getStatus(), room.getHost().getUsername(), members,
+                room.getDeck().size(), result, room.isUnanimous());
+    }
+
+    private void publish(RoomEvent.Type type, RoomView view) {
+        events.publish(new RoomEvent(type, view.code(), view));
+    }
+
+    private User user(long userId) {
+        return users.findById(userId).orElseThrow(() -> new NotFoundException("User not found"));
+    }
+
+    private static String normalize(String code) {
+        String normalized = code == null ? "" : code.trim().toUpperCase(Locale.ROOT);
+        if (!RoomCodeGenerator.isValid(normalized)) {
+            throw new NotFoundException("Room not found");
+        }
+        return normalized;
+    }
+
+    private Room room(String code) {
+        return rooms.findByCode(normalize(code)).orElseThrow(() -> new NotFoundException("Room not found"));
+    }
+
+    private Room lockedRoom(String code) {
+        return rooms.findForUpdateByCode(normalize(code))
+                .orElseThrow(() -> new NotFoundException("Room not found"));
+    }
+
+    private static Room memberRoom(Room room, long userId) {
+        if (room.findMember(userId).isEmpty()) {
+            throw new ForbiddenException("You are not a member of this room");
+        }
+        return room;
     }
 }

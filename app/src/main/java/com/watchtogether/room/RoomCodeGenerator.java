@@ -26,10 +26,20 @@ public class RoomCodeGenerator {
 
     /** @param taken tells whether a code is already in use */
     public String generate(Predicate<String> taken) {
-        throw new UnsupportedOperationException("not implemented");
+        for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+            StringBuilder code = new StringBuilder(LENGTH);
+            for (int i = 0; i < LENGTH; i++) {
+                code.append(ALPHABET.charAt(random.nextInt(ALPHABET.length())));
+            }
+            if (!taken.test(code.toString())) {
+                return code.toString();
+            }
+        }
+        throw new IllegalStateException("could not find a free room code");
     }
 
     public static boolean isValid(String code) {
-        throw new UnsupportedOperationException("not implemented");
+        return code != null && code.length() == LENGTH
+                && code.chars().allMatch(ch -> ALPHABET.indexOf(ch) >= 0);
     }
 }

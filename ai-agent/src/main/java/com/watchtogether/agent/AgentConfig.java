@@ -4,7 +4,11 @@ import java.net.URI;
 import java.nio.file.Path;
 import java.util.Map;
 
-/** @param llmApiKey empty for a local model */
+/**
+ * @param llmApiKey empty for a local model
+ * @param attempts how often the model may try to design a scenario for the same requirement
+ * @param minCoverage how many requirements must be exercised for the run to count
+ */
 record AgentConfig(
         URI appUrl,
         URI llmUrl,
@@ -14,7 +18,8 @@ record AgentConfig(
         Path existingTests,
         Path appLog,
         Path report,
-        int maxRounds) {
+        int attempts,
+        int minCoverage) {
 
     static AgentConfig from(Map<String, String> env) {
         return new AgentConfig(
@@ -26,7 +31,8 @@ record AgentConfig(
                 Path.of(value(env, "EXISTING_TESTS_DIR", "app/src/test/java")),
                 Path.of(value(env, "APP_LOG", "app.log")),
                 Path.of(value(env, "REPORT_FILE", "ai-test-report.md")),
-                Integer.parseInt(value(env, "MAX_ROUNDS", "3")));
+                Integer.parseInt(value(env, "ATTEMPTS_PER_REQUIREMENT", "3")),
+                Integer.parseInt(value(env, "MIN_COVERAGE", "6")));
     }
 
     /** CI passes unset variables as empty strings. */

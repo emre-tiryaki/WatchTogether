@@ -9,7 +9,7 @@ import java.util.Set;
 /** @param diagnosis null when nothing failed */
 record Report(
         String model,
-        int rounds,
+        boolean enoughCoverage,
         List<Gap> gaps,
         List<ScenarioResult> results,
         List<String> rejected,
@@ -17,16 +17,23 @@ record Report(
         List<String> logErrors,
         Diagnosis diagnosis) {
 
-    boolean passed() {
-        return logErrors.isEmpty() && results.stream().allMatch(ScenarioResult::passed);
+    boolean defectsFound() {
+        return !logErrors.isEmpty() || !results.stream().allMatch(ScenarioResult::passed);
+    }
+
+    private String verdict() {
+        if (defectsFound()) {
+            return "BAŞARISIZ, hata bulundu";
+        }
+        return enoughCoverage ? "BAŞARILI" : "SONUÇSUZ, yeterli gereksinim denenemedi";
     }
 
     String toMarkdown() {
         StringBuilder out = new StringBuilder();
         long failed = results.stream().filter(result -> !result.passed()).count();
-        out.append("# AI Agent test raporu\n\n**Sonuç: ").append(passed() ? "BAŞARILI" : "BAŞARISIZ").append("**\n\n")
-                .append("%d senaryo %d turda çalıştırıldı, %d tanesi başarısız. Model: `%s`.\n\n"
-                        .formatted(results.size(), rounds, failed, model))
+        out.append("# AI Agent test raporu\n\n**Sonuç: ").append(verdict()).append("**\n\n")
+                .append("%d senaryo çalıştırıldı, %d tanesi başarısız. Model: `%s`.\n\n"
+                        .formatted(results.size(), failed, model))
                 .append("Senaryoları dil modeli tasarladı. Başarılı/başarısız kararını dil modeli değil, ")
                 .append("gereksinimleri kontrol eden kod verdi.\n\n");
 

@@ -1,7 +1,7 @@
 package com.watchtogether.agent;
 
 import com.watchtogether.agent.LogAnalyzer.Diagnosis;
-import com.watchtogether.agent.ScenarioPlanner.Plan;
+import com.watchtogether.agent.ScenarioPlanner.Gap;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -10,12 +10,14 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /**
- * Plans scenarios with a language model, executes them, looks at what is still untested and plans again.
- * Exit codes: 0 passed, 1 defects found, 2 the agent could not run.
+ * Lets a language model design a scenario per requirement, executes it, looks at what is still untested and
+ * asks again with that feedback. Exit codes: 0 passed, 1 defects found, 2 no meaningful result (the agent
+ * could not run or exercised too few requirements).
  */
 public final class TestAgent {
 
     private static final List<String> REQUIREMENTS = List.of("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8");
+    private static final int EXPLORATORY_SCENARIOS = 2;
 
     private TestAgent() {
     }
@@ -35,44 +37,50 @@ public final class TestAgent {
         String markdown = report.toMarkdown();
         Files.writeString(config.report(), markdown);
         System.out.println(markdown);
-        System.exit(report.passed() ? 0 : 1);
+        System.exit(report.defectsFound() ? 1 : report.enoughCoverage() ? 0 : 2);
     }
 
     static Report run(AgentConfig config) throws IOException {
         LlmClient llm = new LlmClient(config);
         ScenarioRunner runner = new ScenarioRunner(new AppClient(config.appUrl()));
-        ScenarioPlanner planner = new ScenarioPlanner(
-                llm, Files.readString(config.requirements()), ExistingTests.in(config.existingTests()));
+        ScenarioPlanner planner = new ScenarioPlanner(llm, Files.readString(config.requirements()));
+        List<Gap> gaps = planner.findGaps(ExistingTests.in(config.existingTests()));
 
         List<ScenarioResult> results = new ArrayList<>();
         Set<String> uncovered = new TreeSet<>(REQUIREMENTS);
-        Plan first = planner.firstPlan();
-        execute(first, runner, results, uncovered);
-        int rounds = 1;
-        while (rounds < config.maxRounds() && !uncovered.isEmpty()
-                && results.stream().allMatch(ScenarioResult::passed)) {
-            rounds++;
-            execute(planner.nextPlan(uncovered, results), runner, results, uncovered);
+        for (int attempt = 1; attempt <= config.attempts() && !uncovered.isEmpty(); attempt++) {
+            for (String requirement : List.copyOf(uncovered)) {
+                if (!uncovered.contains(requirement)) {
+                    continue; // An earlier scenario of this round covered it by chance.
+                }
+                planner.scenarioFor(requirement).ifPresent(scenario -> {
+                    ScenarioResult result = execute(scenario, runner, results, uncovered);
+                    if (!result.exercised().contains(requirement)) {
+                        planner.missed(requirement, result);
+                    }
+                });
+            }
         }
-        if (results.isEmpty()) {
-            throw new AgentException("The language model produced no valid scenario: " + planner.rejected());
+        for (int i = 0; i < EXPLORATORY_SCENARIOS; i++) {
+            planner.exploratoryScenario(results)
+                    .ifPresent(scenario -> execute(scenario, runner, results, uncovered));
         }
 
         LogAnalyzer log = new LogAnalyzer(llm, config.appLog());
         List<ScenarioResult> failures = results.stream().filter(result -> !result.passed()).toList();
         Diagnosis diagnosis = failures.isEmpty() && log.errors().isEmpty() ? null : diagnose(log, failures);
-        return new Report(config.llmModel(), rounds, first.gaps(), results, planner.rejected(), uncovered,
+        boolean enoughCoverage = REQUIREMENTS.size() - uncovered.size() >= config.minCoverage();
+        return new Report(config.llmModel(), enoughCoverage, gaps, results, planner.rejected(), uncovered,
                 log.errors(), diagnosis);
     }
 
-    private static void execute(Plan plan, ScenarioRunner runner, List<ScenarioResult> results,
+    private static ScenarioResult execute(Scenario scenario, ScenarioRunner runner, List<ScenarioResult> results,
             Set<String> uncovered) {
-        for (Scenario scenario : plan.scenarios()) {
-            ScenarioResult result = runner.run(scenario);
-            System.out.println(result.summary());
-            results.add(result);
-            uncovered.removeAll(result.exercised());
-        }
+        ScenarioResult result = runner.run(scenario);
+        System.out.println(result.summary());
+        results.add(result);
+        uncovered.removeAll(result.exercised());
+        return result;
     }
 
     /** Found defects must be reported even when the model cannot explain them. */

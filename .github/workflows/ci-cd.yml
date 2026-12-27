@@ -101,7 +101,7 @@ jobs:
           POSTGRES_DB: watchtogether
           POSTGRES_PASSWORD: postgres
         ports: ["5432:5432"]
-        options: --health-cmd pg_isready --health-interval 2s --health-retries 30
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
     env:
       # Without these the agent uses a local model on the runner, so no account or key is needed.
       LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}

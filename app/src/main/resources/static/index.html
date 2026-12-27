@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WatchTogether</title>
+  <meta name="description" content="Grupça izlenecek filmi birlikte bulun.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23e0303f' d='M7 6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v12H7z'/><path fill='%2317174a' d='M2 14h5v8h18v-8h5v14H2z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="landing" hidden>
+    <section class="pitch">
+      <p class="brand">WatchTogether</p>
+      <h1>Bu akşam ne izliyoruz?</h1>
+      <p class="lead">Bir oda kur, kodu arkadaşlarına gönder. Herkes filmleri tek tek oylasın, hepinizin izlemek istediği film ortaya çıksın.</p>
+      <div class="row-of-seats" aria-hidden="true">
+        <span class="seat like"></span><span class="seat like"></span><span class="seat like"></span><span class="seat empty"></span><span class="seat empty"></span>
+      </div>
+    </section>
+
+    <section class="entry">
+      <form id="join-form" class="stub">
+        <h2>Odaya katıl</h2>
+        <div class="pair">
+          <label>Oda kodu <input name="code" required maxlength="6" autocomplete="off" autocapitalize="characters" data-testid="join-code"></label>
+          <label>Takma adın <input name="nickname" required maxlength="20" autocomplete="nickname" data-testid="join-nickname"></label>
+        </div>
+        <button data-testid="join-submit">Odaya katıl</button>
+        <p class="error" role="alert" data-testid="join-error"></p>
+      </form>
+
+      <form id="create-form">
+        <h2>Yeni oda kur</h2>
+        <div class="pair">
+          <label>Oda adı <input name="name" required maxlength="40" placeholder="Cuma gecesi" autocomplete="off" data-testid="create-name"></label>
+          <label>Takma adın <input name="nickname" required maxlength="20" autocomplete="nickname" data-testid="create-nickname"></label>
+        </div>
+        <div class="filters"></div>
+        <button data-testid="create-submit">Oda kur</button>
+        <p class="error" role="alert" data-testid="create-error"></p>
+      </form>
+    </section>
+  </main>
+
+  <main id="room" hidden>
+    <header class="room-head">
+      <div>
+        <a class="brand" href="#">WatchTogether</a>
+        <h1 data-testid="room-name"></h1>
+      </div>
+      <button id="copy-link" class="code" title="Davet bağlantısını kopyala">
+        <span data-testid="room-code"></span>
+        <small aria-live="polite">Davet bağlantısını kopyala</small>
+      </button>
+      <ul id="members" class="members" aria-label="Odadakiler"></ul>
+    </header>
+
+    <p id="room-error" class="error banner" role="alert"></p>
+
+    <div class="stage">
+      <section class="voting" aria-label="Oylama">
+        <div id="ticket"></div>
+        <button id="undo" class="quiet" data-testid="undo" hidden>Son oyumu geri al</button>
+      </section>
+
+      <section class="standings" aria-labelledby="standings-title">
+        <h2 id="standings-title">Grubun sıralaması</h2>
+        <ol id="results" data-testid="results"></ol>
+        <div id="watched"></div>
+        <details id="filter-panel" hidden>
+          <summary data-testid="filters-toggle">Filtreleri değiştir</summary>
+          <form id="filter-form">
+            <div class="filters"></div>
+            <button data-testid="filters-submit">Filtreleri uygula</button>
+            <p class="error" role="alert"></p>
+          </form>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <template id="filter-fields">
+    <fieldset>
+      <legend>Tür</legend>
+      <div class="chips" data-options="genres"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Platform</legend>
+      <div class="chips" data-options="providers"></div>
+    </fieldset>
+    <div class="pair three">
+      <label>En eski yıl <input name="yearFrom" type="number" min="1900" max="2100" placeholder="Fark etmez"></label>
+      <label>En yeni yıl <input name="yearTo" type="number" min="1900" max="2100" placeholder="Fark etmez"></label>
+      <label>En uzun süre (dk) <input name="maxRuntime" type="number" min="40" max="400" placeholder="Fark etmez"></label>
+    </div>
+  </template>
+
+  <footer id="attribution"></footer>
+</body>
+</html>

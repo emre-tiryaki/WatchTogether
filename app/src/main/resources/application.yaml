@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: watchtogether
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/watchtogether}
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 5
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    commit: ${APP_COMMIT:local}
+
+tmdb:
+  base-url: ${TMDB_BASE_URL:https://api.themoviedb.org/3}
+  token: ${TMDB_TOKEN:}

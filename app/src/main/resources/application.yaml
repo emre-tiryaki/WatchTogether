@@ -7,6 +7,11 @@ spring:
     password: ${DATABASE_PASSWORD:postgres}
     hikari:
       maximum-pool-size: 5
+      schema: watchtogether
+  flyway:
+    # Supabase serves the public schema through its Data API. A schema of its own also keeps Flyway's
+    # history table, which has no row level security, out of reach.
+    default-schema: watchtogether
   mvc:
     problemdetails:
       enabled: true

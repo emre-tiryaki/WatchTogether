@@ -90,15 +90,19 @@ Uygulama:
 |---|---|
 | `TMDB_TOKEN` | TMDB "API Read Access Token". Boşsa demo kataloğu |
 | `DATABASE_URL` | `jdbc:postgresql://<pooler-host>:5432/postgres?sslmode=require` |
-| `DATABASE_USER`, `DATABASE_PASSWORD` | Supabase'de kullanıcı `postgres.<project-ref>` biçimindedir |
+| `DATABASE_USER`, `DATABASE_PASSWORD` | Kullanıcı `postgres.cywtnplyewjlvegzurrm`, parola Supabase veritabanı parolası |
 
-Supabase'de **Connect > Session pooler** bilgilerini kullan. Tablolar ilk açılışta Flyway ile oluşur. Tablolarda
-RLS açıktır ve politika yoktur, yani veriye Supabase'in public API'siyle erişilemez.
+Supabase projesi `watchtogether` (`cywtnplyewjlvegzurrm`, Frankfurt). Bağlantı adresini **Connect > Session pooler**
+ekranından al; doğrudan bağlantı adresi yalnızca IPv6 ile çalışır. Tabloları uygulama ilk açılışta Flyway ile
+`watchtogether` şemasında oluşturur. Bu şema Supabase'in public API'sine kapalıdır, tablolarda ayrıca RLS açıktır.
 
 GitHub deposu (Settings > Secrets and variables > Actions), hepsi isteğe bağlı:
 
 | Ad | Tür | Açıklama |
 |---|---|---|
+| `DATABASE_PASSWORD` | Secret | Supabase veritabanı parolası. Tanımlıysa her deploy önce Supabase şemasını günceller ve bağlantıyı doğrular |
+| `DATABASE_URL` | Variable | `jdbc:postgresql://<pooler-host>:5432/postgres?sslmode=require`. Parola tanımlıysa gereklidir |
+| `DATABASE_USER` | Variable | Varsayılan: `postgres.cywtnplyewjlvegzurrm` |
 | `RENDER_DEPLOY_HOOK_URL` | Secret | Render web servisinin deploy hook adresi |
 | `APP_URL` | Variable | Canlı adres, deploy sonrası doğrulama için. Hook tanımlıysa gereklidir |
 | `LLM_BASE_URL`, `LLM_MODEL` | Variable | OpenAI uyumlu servis. Boşsa runner üzerinde Ollama ile `qwen2.5:3b` |

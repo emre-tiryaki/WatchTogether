@@ -164,7 +164,7 @@ class RoomApiIT {
     }
 
     @Test
-    @DisplayName("Member tokens are stored hashed and row level security is on for every table")
+    @DisplayName("Member tokens are stored hashed and no table is in the public schema or without RLS")
     void databaseSecurity() throws Exception {
         Client host = createRoom("{}");
 
@@ -172,9 +172,11 @@ class RoomApiIT {
                 .isNotEmpty().doesNotContain(host.token());
         assertThat(jdbc.sql("""
                 select tablename from pg_tables
-                where schemaname = 'public' and rowsecurity
+                where schemaname = 'watchtogether' and rowsecurity
                 """).query(String.class).list())
-                .contains("rooms", "members", "movies", "room_movies", "votes");
+                .containsExactlyInAnyOrder("rooms", "members", "movies", "room_movies", "votes");
+        assertThat(jdbc.sql("select tablename from pg_tables where schemaname = 'public'")
+                .query(String.class).list()).isEmpty();
     }
 
     @Test

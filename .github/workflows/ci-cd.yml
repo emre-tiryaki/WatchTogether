@@ -153,6 +153,9 @@ jobs:
       RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
       APP_URL: ${{ vars.APP_URL }}
       APP_COMMIT: ${{ github.sha }}
+      DATABASE_URL: ${{ vars.DATABASE_URL }}
+      DATABASE_USER: ${{ vars.DATABASE_USER || 'postgres.cywtnplyewjlvegzurrm' }}
+      DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -170,6 +173,14 @@ jobs:
           curl -fsS -X POST http://localhost:8080/api/rooms -H 'Content-Type: application/json' \
             -d '{"name":"Smoke test","nickname":"CI"}' | jq -e '.code | length == 6'
           docker compose down
+      - name: Migrate Supabase and verify the connection
+        if: ${{ github.ref == 'refs/heads/main' && env.DATABASE_PASSWORD != '' }}
+        run: |
+          docker run --detach --name supabase-check --publish 8081:8080 \
+            --env DATABASE_URL --env DATABASE_USER --env DATABASE_PASSWORD "$APP_IMAGE"
+          .github/scripts/wait-for-commit.sh http://localhost:8081 "$APP_COMMIT" || { docker logs supabase-check; exit 1; }
+          docker rm --force supabase-check
+          echo "Supabase şeması güncel, bağlantı doğrulandı." >> "$GITHUB_STEP_SUMMARY"
       - name: Publish the image
         if: ${{ github.ref == 'refs/heads/main' }}
         run: |

@@ -54,8 +54,8 @@ create table votes (
 
 create index votes_room on votes (room_id);
 
--- Supabase exposes the public schema through its Data API. With RLS on and no policies, only the
--- table owner (this application) can reach the rows.
+-- Second line of defence on Supabase, in case this schema is ever exposed through the Data API: with RLS on
+-- and no policies, only the table owner (this application) can reach the rows.
 alter table rooms enable row level security;
 alter table members enable row level security;
 alter table movies enable row level security;

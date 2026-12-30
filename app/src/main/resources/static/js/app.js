@@ -1,4 +1,4 @@
-import { api, currentUser, login, logout, onLoginEnded, register } from "./api.js";
+import { api, currentUser, login, logout, register, watchLogin } from "./api.js";
 import { $, onSubmit, whileBusy } from "./dom.js";
 import { openProfile, profileSaved } from "./profile.js";
 import { openRoom } from "./room.js";
@@ -6,7 +6,8 @@ import { openRoom } from "./room.js";
 const MAX_PASSWORD_BYTES = 72;
 const CODE = /^[a-z0-9]{6}$/i;
 
-let user = null;
+/** Null when nobody is logged in, undefined until the server has told. */
+let user;
 let leave = () => {};
 /** Counts screen changes, so that a slow answer cannot bring back a screen the user has left. */
 let visit = 0;
@@ -37,6 +38,17 @@ async function route() {
   const [, page, code] = location.hash.split("/");
   $("#notice").textContent = "";
 
+  if (user === undefined) {
+    show("loading");
+    try {
+      const now = await currentUser();
+      if (!current()) return;
+      user = now;
+    } catch (error) {
+      if (current()) fail(error, route);
+      return;
+    }
+  }
   if (!user) {
     showLanding();
     $("#invite-note").hidden = page !== "room" || !CODE.test(code);
@@ -49,14 +61,16 @@ async function route() {
         leave();
         fail(error, route);
       },
-      loginChanged,
     });
   } else if (page === "room") {
     fail(new Error("Bu bağlantıdaki oda kodu geçersiz."), route);
   } else if (page === "profile") {
     show("loading");
+    const owner = user;
     try {
-      const close = await openProfile();
+      const close = await openProfile(owner, (message) => {
+        if (user === owner) $("#notice").textContent = message;
+      });
       if (!current()) {
         close();
         return;
@@ -80,7 +94,7 @@ function showLanding() {
 
 /** The login ended, or another tab logged in as someone else. Never acts for that user unasked. */
 function loginChanged(now) {
-  if (!user && !now) return;
+  if (user?.id === now?.id) return;
   user = now;
   if (now) goHome();
   else route();
@@ -110,18 +124,17 @@ async function enter(credentials, action) {
   route();
 }
 
-async function start() {
-  show("loading");
+/** Another tab can have switched the user while this one was in the background. */
+async function checkLogin() {
+  const shown = user;
+  if (document.hidden || !shown) return;
   try {
-    user = await currentUser();
-  } catch (error) {
-    fail(error, start);
-    return;
-  }
-  route();
+    const now = await currentUser();
+    if (user === shown) loginChanged(now);
+  } catch { /* Changes check the login again. */ }
 }
 
-onLoginEnded(() => loginChanged(null));
+watchLogin({ user: () => user, loginChanged });
 onSubmit($("#login-form"), (fields) => enter(fields, login));
 onSubmit($("#register-form"), (fields) => {
   // The server hashes bytes, and letters such as ş or ı take two.
@@ -146,7 +159,7 @@ for (const name of ["login", "register"]) {
 }
 $("#logout").onclick = ({ currentTarget }) => whileBusy(currentTarget, async () => {
   try {
-    await profileSaved();
+    await profileSaved(user);
     await logout();
     user = null;
     goHome();
@@ -155,4 +168,5 @@ $("#logout").onclick = ({ currentTarget }) => whileBusy(currentTarget, async () 
   }
 });
 addEventListener("hashchange", route);
-start();
+document.addEventListener("visibilitychange", checkLogin);
+route();

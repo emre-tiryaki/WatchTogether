@@ -34,11 +34,14 @@ export class ApiError extends Error {
   }
 }
 
-let loginEnded = () => {};
+let page = { user: () => null, loginChanged: () => {} };
 
-/** Called whenever a request finds out that the login is over. */
-export function onLoginEnded(callback) {
-  loginEnded = callback;
+/**
+ * All tabs of a browser share one login, so another tab can end or switch it.
+ * @param app {user(): the user the page is showing, loginChanged(now): the login belongs to someone else, or nobody}
+ */
+export function watchLogin(app) {
+  page = app;
 }
 
 function translate(status, message) {
@@ -54,7 +57,9 @@ function csrfToken() {
 async function send(method, path, body) {
   const headers = {};
   if (method !== "GET") {
-    if (!csrfToken()) await fetch("/api/auth/csrf"); // Logout deletes the cookie.
+    if (!csrfToken()) { // Logout deletes the cookie.
+      await fetch("/api/auth/csrf", { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    }
     headers["X-XSRF-TOKEN"] = csrfToken() ?? "";
   }
   if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -80,12 +85,19 @@ async function request(method, path, body) {
   return json;
 }
 
-/** Calls an endpoint that needs a login. Throws an ApiError. */
-export async function api(method, path, body) {
+/** Calls an endpoint that needs a login. Changes are only made for the given user. Throws an ApiError. */
+export async function api(method, path, body, user = page.user()) {
+  if (method !== "GET") {
+    const now = await currentUser();
+    if (now?.id !== user?.id) {
+      page.loginChanged(now);
+      throw new ApiError(401, now ? "Başka bir kullanıcı giriş yaptığı için bu işlem yapılmadı." : BY_STATUS[401]);
+    }
+  }
   try {
     return await request(method, path, body);
   } catch (error) {
-    if (error.status === 401) loginEnded();
+    if (error.status === 401) page.loginChanged(null);
     throw error;
   }
 }
@@ -106,9 +118,12 @@ export const logout = () => request("POST", "/auth/logout");
 
 let genreRequest;
 
-/** All genres, loaded once. */
+/** All genres, loaded once. The list is empty while the movie service is down, so an empty one is not kept. */
 export function genres() {
-  genreRequest ??= api("GET", "/genres").catch((error) => {
+  genreRequest ??= api("GET", "/genres").then((all) => {
+    if (!all.length) genreRequest = undefined;
+    return all;
+  }).catch((error) => {
     genreRequest = undefined;
     throw error;
   });

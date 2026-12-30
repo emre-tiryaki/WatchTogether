@@ -1,4 +1,4 @@
-import { api, currentUser, genres } from "./api.js";
+import { api, genres } from "./api.js";
 import { $, announce, el, whileBusy } from "./dom.js";
 import { movieCard } from "./movie.js";
 import { subscribe } from "./stomp.js";
@@ -24,8 +24,7 @@ function isBehind(view, current) {
 
 /**
  * Joins and shows a room, and keeps it up to date.
- * @param app {fail(error): the room cannot be shown, loginChanged(user): someone else, or nobody, is logged in,
- *             shown(): the first view is on the page}
+ * @param app {fail(error): the room cannot be shown, shown(): the first view is on the page}
  * @returns a function that leaves the screen
  */
 export function openRoom(code, user, app) {
@@ -45,19 +44,11 @@ export function openRoom(code, user, app) {
 
   /**
    * Joining again is a no-op that returns the room. So every attempt also brings the page up to date, even when
-   * live updates do not work at all.
+   * live updates do not work at all, and notices when another tab ended or switched the login.
    */
   async function connect() {
     retryTimer = null;
     try {
-      if (room) { // A lost connection can mean that the login ended, or that another tab switched the user.
-        const now = await currentUser();
-        if (closed) return;
-        if (now?.id !== user.id) {
-          app.loginChanged(now);
-          return;
-        }
-      }
       accept(await api("POST", `${path}/join`));
     } catch (error) {
       if (closed) return;

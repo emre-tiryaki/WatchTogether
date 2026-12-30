@@ -1,5 +1,6 @@
 package com.watchtogether.security;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -9,7 +10,8 @@ import java.util.Collection;
 import java.util.List;
 
 /** Logged-in user, stored in the HTTP session. */
-public record AppUserPrincipal(long id, String username, String passwordHash) implements UserDetails, Serializable {
+public record AppUserPrincipal(long id, String username, @JsonIgnore String passwordHash)
+        implements UserDetails, Serializable {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -17,6 +19,7 @@ public record AppUserPrincipal(long id, String username, String passwordHash) im
     }
 
     @Override
+    @JsonIgnore
     public String getPassword() {
         return passwordHash;
     }
@@ -24,5 +27,11 @@ public record AppUserPrincipal(long id, String username, String passwordHash) im
     @Override
     public String getUsername() {
         return username;
+    }
+
+    /** The generated toString would print the password hash. */
+    @Override
+    public String toString() {
+        return "AppUserPrincipal[id=" + id + ", username=" + username + "]";
     }
 }

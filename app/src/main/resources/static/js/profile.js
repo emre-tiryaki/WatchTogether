@@ -9,8 +9,9 @@ const LISTS = { liked: "beğendiklerimden", watched: "izlediklerimden" };
 const NOT_SAVED = "Değişiklikler kaydedilmedi.";
 
 /**
- * What outlives the screen: `saving` resolves with the failure of the last save, if any, and `taste` holds the choices
- * that are not saved yet. It belongs to one user, so that nobody else sees or saves these choices.
+ * What outlives the screen: `saving` resolves with the failure of the last save when its choices can be saved later, and
+ * `taste` holds the choices that are not saved yet. It belongs to one user, so that nobody else sees or saves these
+ * choices.
  */
 let work = null;
 
@@ -19,7 +20,7 @@ function workOf(user) {
   return work;
 }
 
-/** Waits for the last save. Rejects once when it failed. Asking again gives up the unsaved choices. */
+/** Waits for the last save. Rejects once when it left unsaved choices. Asking again gives up the unsaved choices. */
 export async function profileSaved(user) {
   const mine = workOf(user);
   const failure = await mine.saving;
@@ -91,7 +92,7 @@ export async function openProfile(user, app) {
         showFailure(failure.message, !refused);
         if (refused) render();
       }
-      return failure;
+      if (!refused) return failure;
     } finally {
       busy = false;
     }

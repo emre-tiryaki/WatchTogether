@@ -15,8 +15,11 @@ public class AppUserDetailsService implements UserDetailsService {
         this.users = users;
     }
 
+    /** Trims and ignores case, like registration does. */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        throw new UnsupportedOperationException("not implemented");
+        return users.findByUsernameIgnoreCase(username.trim())
+                .map(user -> new AppUserPrincipal(user.getId(), user.getUsername(), user.getPasswordHash()))
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
     }
 }

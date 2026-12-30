@@ -1,9 +1,12 @@
 package com.watchtogether.web;
 
+import com.watchtogether.error.BadRequestException;
 import com.watchtogether.movie.Movie;
+import com.watchtogether.room.RoomService;
 import com.watchtogether.room.RoomView;
 import com.watchtogether.room.SwipeOutcome;
 import com.watchtogether.security.AppUserPrincipal;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -17,36 +20,45 @@ public class RoomController {
     public record SwipeRequest(Long movieId, Boolean liked) {
     }
 
+    private final RoomService rooms;
+
+    public RoomController(RoomService rooms) {
+        this.rooms = rooms;
+    }
+
     /** 201. */
     @PostMapping
     public ResponseEntity<RoomView> create(@AuthenticationPrincipal AppUserPrincipal user) {
-        throw new UnsupportedOperationException("not implemented");
+        return ResponseEntity.status(HttpStatus.CREATED).body(rooms.create(user.id()));
     }
 
     @GetMapping("/{code}")
     public RoomView get(@AuthenticationPrincipal AppUserPrincipal user, @PathVariable String code) {
-        throw new UnsupportedOperationException("not implemented");
+        return rooms.get(code, user.id());
     }
 
     @PostMapping("/{code}/join")
     public RoomView join(@AuthenticationPrincipal AppUserPrincipal user, @PathVariable String code) {
-        throw new UnsupportedOperationException("not implemented");
+        return rooms.join(code, user.id());
     }
 
     @PostMapping("/{code}/start")
     public RoomView start(@AuthenticationPrincipal AppUserPrincipal user, @PathVariable String code) {
-        throw new UnsupportedOperationException("not implemented");
+        return rooms.start(code, user.id());
     }
 
     @GetMapping("/{code}/deck")
     public List<Movie> deck(@AuthenticationPrincipal AppUserPrincipal user, @PathVariable String code) {
-        throw new UnsupportedOperationException("not implemented");
+        return rooms.remainingDeck(code, user.id());
     }
 
     /** 400 when movieId or liked is missing. */
     @PostMapping("/{code}/swipe")
     public SwipeOutcome swipe(@AuthenticationPrincipal AppUserPrincipal user, @PathVariable String code,
                               @RequestBody SwipeRequest body) {
-        throw new UnsupportedOperationException("not implemented");
+        if (body.movieId() == null || body.liked() == null) {
+            throw new BadRequestException("movieId and liked are required");
+        }
+        return rooms.swipe(code, user.id(), body.movieId(), body.liked());
     }
 }

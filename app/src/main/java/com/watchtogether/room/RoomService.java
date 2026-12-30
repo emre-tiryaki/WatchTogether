@@ -141,7 +141,7 @@ public class RoomService {
         return view(memberRoom(room(code), userId));
     }
 
-    /** Movies of the deck the user has not swiped yet, in deck order. */
+    /** Movies of the deck the user has not swiped yet, in deck order. 503 when the catalog cannot load them now. */
     @Transactional(readOnly = true)
     public List<Movie> remainingDeck(String code, long userId) {
         Room room = memberRoom(room(code), userId);
@@ -151,7 +151,7 @@ public class RoomService {
         Set<Long> swiped = swipedBy(room, userId);
         return room.getDeck().stream()
                 .filter(id -> !swiped.contains(id))
-                .map(catalog::findById)
+                .map(catalog::findByIdOrFail)
                 .flatMap(Optional::stream)
                 .toList();
     }

@@ -3,6 +3,7 @@ package com.watchtogether.movie;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.watchtogether.error.ServiceUnavailableException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.NestedExceptionUtils;
@@ -125,6 +126,15 @@ public class TmdbMovieCatalog implements MovieCatalog {
 
     @Override
     public Optional<Movie> findById(long id) {
+        try {
+            return findByIdOrFail(id);
+        } catch (ServiceUnavailableException e) {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public Optional<Movie> findByIdOrFail(long id) {
         Movie cached = cache.get(id);
         if (cached != null) {
             return Optional.of(cached);
@@ -136,7 +146,10 @@ public class TmdbMovieCatalog implements MovieCatalog {
             return Optional.empty();
         } catch (RestClientException e) {
             logFailure("movie " + id, e);
-            return Optional.empty();
+            if (isBrokenMovie(e)) {
+                return Optional.empty();
+            }
+            throw new ServiceUnavailableException("Movies cannot be loaded right now, try again later");
         }
     }
 
@@ -220,8 +233,12 @@ public class TmdbMovieCatalog implements MovieCatalog {
      * An empty 500 counts because RestClient hides a timeout in an error body and reports the body as empty.
      */
     private static boolean isOutage(RestClientException e) {
+        return e instanceof HttpServerErrorException && !isBrokenMovie(e);
+    }
+
+    private static boolean isBrokenMovie(RestClientException e) {
         return e instanceof HttpServerErrorException error
-                && (error.getStatusCode().value() != 500 || error.getResponseBodyAsByteArray().length == 0);
+                && error.getStatusCode().value() == 500 && error.getResponseBodyAsByteArray().length > 0;
     }
 
     /** The failure that started the pause is already logged, so skipped calls stay silent. */

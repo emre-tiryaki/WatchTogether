@@ -8,6 +8,7 @@ import com.watchtogether.error.BadRequestException;
 import com.watchtogether.error.ConflictException;
 import com.watchtogether.error.ForbiddenException;
 import com.watchtogether.error.NotFoundException;
+import com.watchtogether.error.ServiceUnavailableException;
 import com.watchtogether.movie.Movie;
 import com.watchtogether.movie.MovieCatalog;
 import com.watchtogether.repository.RoomRepository;
@@ -91,6 +92,7 @@ class RoomServiceTest {
         when(catalog.discover(anyCollection())).thenAnswer(inv -> new ArrayList<>(movies.values()));
         when(catalog.similarTo(anyLong())).thenReturn(List.of());
         when(catalog.findById(anyLong())).thenAnswer(inv -> Optional.ofNullable(movies.get(inv.<Long>getArgument(0))));
+        when(catalog.findByIdOrFail(anyLong())).thenCallRealMethod();
     }
 
     private User user(long id, String name) {
@@ -353,6 +355,29 @@ class RoomServiceTest {
 
             assertThat(remaining).extracting(Movie::id).containsExactlyElementsOf(deck.subList(1, deck.size()));
             assertThat(service.remainingDeck(CODE, bob.getId())).hasSize(deck.size());
+        }
+
+        @Test
+        void deckIsUnavailableWhileAnOpenMovieCannotBeLoaded() {
+            Room room = startedRoomWith(alice, bob);
+            long first = room.getDeck().get(0);
+            service.swipe(CODE, alice.getId(), first, false);
+            doThrow(new ServiceUnavailableException("down")).when(catalog).findByIdOrFail(first);
+
+            assertThatThrownBy(() -> service.remainingDeck(CODE, bob.getId()))
+                    .isInstanceOf(ServiceUnavailableException.class);
+            // Alice has voted for that movie, so she does not need it.
+            assertThat(service.remainingDeck(CODE, alice.getId())).hasSize(room.getDeck().size() - 1);
+        }
+
+        @Test
+        void deckSkipsAMovieThatNoLongerExists() {
+            Room room = startedRoomWith(alice, bob);
+            long removed = room.getDeck().get(0);
+            movies.remove(removed);
+
+            assertThat(service.remainingDeck(CODE, alice.getId())).extracting(Movie::id)
+                    .containsExactlyElementsOf(room.getDeck().subList(1, room.getDeck().size()));
         }
 
         @Test

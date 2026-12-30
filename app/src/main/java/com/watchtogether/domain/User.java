@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 import java.time.Instant;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 
 @Entity
@@ -14,8 +15,12 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 20)
+    @Column(nullable = false, length = 20)
     private String username;
+
+    /** Lower-case username, so the database rejects names that differ only in case. */
+    @Column(name = "username_key", nullable = false, unique = true, length = 20)
+    private String usernameKey;
 
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;
@@ -43,6 +48,7 @@ public class User {
 
     public User(String username, String passwordHash) {
         this.username = username;
+        this.usernameKey = username.toLowerCase(Locale.ROOT);
         this.passwordHash = passwordHash;
     }
 

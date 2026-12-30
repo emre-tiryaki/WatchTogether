@@ -177,12 +177,16 @@ export function openRoom(code, user, app) {
       deck.shift();
       accept(outcome.room);
       renderVoting();
+      scrollToCard();
     } catch (error) {
       await exit;
       if (closed) return;
       if (error.status === 409) { // The room finished, or this movie got a vote in another tab.
         await refresh();
-        if (!closed && room.status === "SWIPING") await loadDeck();
+        if (!closed && room.status === "SWIPING") {
+          scrollToCard();
+          await loadDeck();
+        }
       } else {
         $("#vote-error").textContent = error.message;
       }
@@ -194,6 +198,12 @@ export function openRoom(code, user, app) {
       ticket.ariaBusy = null;
       voting = false;
     }
+  }
+
+  /** On a phone the vote buttons also work at the end of a long description, far below the title. */
+  function scrollToCard() {
+    const area = $("#swiping"); // Not the card itself, which is still moved by its leaving animation.
+    if (area.getBoundingClientRect().top < 0) area.scrollIntoView();
   }
 
   /* Rendering */

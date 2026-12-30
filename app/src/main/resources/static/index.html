@@ -96,6 +96,7 @@
         <h1 tabindex="-1">Zevk profilim</h1>
         <p id="save-status" class="hint" role="status">Değişiklikler kendiliğinden kaydedilir.</p>
         <p id="profile-error" class="error" role="alert"></p>
+        <button type="button" id="profile-retry" class="quiet" hidden>Kaydetmeyi tekrar dene</button>
       </div>
       <fieldset class="genres">
         <legend><h2>Sevdiğin türler</h2></legend>
@@ -125,7 +126,7 @@
     <section id="screen-room" class="room" hidden>
       <div class="room-head">
         <h1 id="room-title" tabindex="-1"></h1>
-        <p class="code"><span class="visually-hidden">Oda kodu:</span> <span id="room-code"></span></p>
+        <p>Oda kodu: <span id="room-code" class="code"></span></p>
       </div>
       <div id="offline" class="banner" role="status" hidden>
         <span id="offline-text"></span>

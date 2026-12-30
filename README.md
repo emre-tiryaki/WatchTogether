@@ -29,13 +29,14 @@ All are optional.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `DATABASE_URL` | in-memory H2 | JDBC URL |
+| `DATABASE_URL` | in-memory H2 | Database address. Must be in JDBC form: `jdbc:postgresql://host:5432/name`, not `postgres://...` |
 | `DATABASE_USER` | `sa` | Database user |
 | `DATABASE_PASSWORD` | empty | Database password |
 | `TMDB_API_KEY` | empty | TMDB key. Without it the app uses the bundled movie list |
 | `TMDB_BASE_URL` | `https://api.themoviedb.org/3` | TMDB address |
 | `TMDB_LANGUAGE` | `tr-TR` | Language of the movie data |
 | `PORT` | `8080` | HTTP port |
+| `SERVER_FORWARD_HEADERS_STRATEGY` | not set | Set to `native` behind a proxy that ends TLS, otherwise WebSocket handshakes get 403 and cookies lack `Secure` |
 | `GIT_COMMIT` | `local` | Commit id of the build. `RENDER_GIT_COMMIT` wins when set |
 
 ## Test

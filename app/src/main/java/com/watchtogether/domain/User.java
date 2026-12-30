@@ -48,8 +48,12 @@ public class User {
 
     public User(String username, String passwordHash) {
         this.username = username;
-        this.usernameKey = username.toLowerCase(Locale.ROOT);
+        this.usernameKey = usernameKey(username);
         this.passwordHash = passwordHash;
+    }
+
+    public static String usernameKey(String username) {
+        return username.toLowerCase(Locale.ROOT);
     }
 
     public Long getId() { return id; }

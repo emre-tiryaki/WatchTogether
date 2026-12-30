@@ -95,6 +95,16 @@ abstract class PersistenceContract {
     }
 
     @Test
+    void userIsFoundByUsernameIgnoringCase() {
+        User user = newUser();
+        String upperCase = user.getUsername().toUpperCase(Locale.ROOT);
+
+        assertThat(users.findByUsernameIgnoreCase(upperCase)).get().extracting(User::getId).isEqualTo(user.getId());
+        assertThat(users.existsByUsernameIgnoreCase(upperCase)).isTrue();
+        assertThat(users.existsByUsernameIgnoreCase("no_such_user")).isFalse();
+    }
+
+    @Test
     void userCanBeInARoomOnlyOnce() {
         User host = newUser();
         Room room = newRoom(host);

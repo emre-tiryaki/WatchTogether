@@ -330,7 +330,10 @@ export function openRoom(code, user, app) {
   on($("#pass"), "click", () => vote(false));
   on($("#like"), "click", () => vote(true));
   on($("#deck-retry"), "click", loadDeck);
-  on($("#reconnect"), "click", ({ currentTarget }) => whileBusy(currentTarget, connect));
+  on($("#reconnect"), "click", () => {
+    showOffline("Yeniden bağlanılıyor…"); // Hides the button: a second connection would never be closed.
+    connect();
+  });
   on($("#result-retry"), "click", ({ currentTarget }) => whileBusy(currentTarget, async () => {
     await refresh();
     if (!closed) renderResult();

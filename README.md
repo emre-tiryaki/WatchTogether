@@ -44,4 +44,5 @@ All are optional.
 ```bash
 ./mvnw -B test     # unit tests
 ./mvnw -B verify   # unit and integration tests, needs Docker
+./mvnw -B verify -Pe2e -DskipUTs=true   # browser tests instead of the integration tests, needs Chrome
 ```

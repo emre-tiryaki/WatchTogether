@@ -203,7 +203,11 @@ export function openRoom(code, user, app) {
     if (room.status === "LOBBY") renderLobby();
     if (room.status === "SWIPING") renderVoting();
     if (!phaseChanged) return;
-    if (room.status === "FINISHED") renderResult();
+    if (room.status === "FINISHED") {
+      renderResult();
+      // The heading often has the focus already, so focusing it again says nothing.
+      announce([$("#result-verdict").textContent, room.result?.title].filter(Boolean).join(" "));
+    }
     for (const [status, id] of Object.entries(PHASES)) $(`#${id}`).hidden = status !== room.status;
     $("#room-code").textContent = room.code;
     $("#room-title").textContent = TITLES[room.status];
@@ -276,14 +280,14 @@ export function openRoom(code, user, app) {
 
   function renderResult() {
     const { result, unanimous } = room;
-    // A match without a movie means that the catalog could not load it.
-    const missing = !result && unanimous;
-    $("#result-verdict").textContent = missing ? "Eşleştiniz, ama film bilgisi yüklenemedi."
-      : !result ? "Kimse bir film beğenmedi. Yeni bir oda kurup tekrar deneyin."
+    // Without a movie, nobody liked one or the catalog could not load it. Only a match tells which.
+    $("#result-verdict").textContent = !result && unanimous ? "Eşleştiniz, ama film bilgisi yüklenemedi."
+      : !result ? "Beğenilen bir film çıkmadı. Beğendiğiniz bir film olduysa bilgisi yüklenememiştir, tekrar dene. "
+        + "Olmadıysa yeni bir oda kurun."
         : unanimous ? "Herkes izlemek istiyor!" : "Hepinizin beğendiği bir film çıkmadı. En çok beğenilen film bu:";
     $("#result-movie").hidden = !result;
     $("#result-movie").replaceChildren(...(result ? movieCard(result, genreNames) : []));
-    $("#result-retry").hidden = !missing;
+    $("#result-retry").hidden = Boolean(result);
   }
 
   /* Controls */

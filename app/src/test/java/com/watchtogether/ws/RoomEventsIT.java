@@ -2,7 +2,11 @@ package com.watchtogether.ws;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.watchtogether.domain.RoomStatus;
+import com.watchtogether.room.RoomEvent;
+import com.watchtogether.room.RoomEventPublisher;
 import com.watchtogether.room.RoomService;
+import com.watchtogether.room.RoomView;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -62,6 +66,8 @@ class RoomEventsIT {
     @Autowired
     private RoomService rooms;
     @Autowired
+    private RoomEventPublisher publisher;
+    @Autowired
     private TransactionTemplate transaction;
 
     private final ThreadPoolTaskScheduler scheduler = new ThreadPoolTaskScheduler();
@@ -113,6 +119,23 @@ class RoomEventsIT {
             assertThat(socket.nextEvent("PROGRESS").get("room").get("members").findValuesAsText("swipes"))
                     .containsExactly("1", "1", "0");
             assertThat(socket.nextEvent("FINISHED").get("room")).isEqualTo(alice.get(room));
+        }
+    }
+
+    /** Many events at once, because the outbound threads only swap events that wait at the same time. */
+    @Test
+    void aBurstOfEventsArrivesInOrder() throws Exception {
+        Browser alice = new Browser("alice");
+        String code = alice.createRoom();
+        Socket socket = connect(alice).subscribe(code);
+
+        for (int i = 0; i < 200; i++) {
+            publisher.publish(new RoomEvent(RoomEvent.Type.PROGRESS, code,
+                    new RoomView(code, RoomStatus.SWIPING, alice.username, List.of(), i, null, false)));
+        }
+
+        for (int i = 0; i < 200; i++) {
+            assertThat(socket.nextEvent("PROGRESS").get("room").get("deckSize").asInt()).isEqualTo(i);
         }
     }
 

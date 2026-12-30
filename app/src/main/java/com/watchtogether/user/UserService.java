@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -25,6 +26,7 @@ public class UserService {
 
     public static final String USERNAME_PATTERN = "^[A-Za-z0-9_]{3,20}$";
     public static final int MIN_PASSWORD = 6;
+    /** In UTF-8 bytes: BCrypt ignores everything after them. */
     public static final int MAX_PASSWORD = 72;
     public static final int MAX_GENRES = 19;
     public static final int MAX_MOVIES = 100;
@@ -47,6 +49,10 @@ public class UserService {
         }
         if (password == null || password.length() < MIN_PASSWORD || password.length() > MAX_PASSWORD) {
             throw new BadRequestException("Password must be " + MIN_PASSWORD + "-" + MAX_PASSWORD + " characters");
+        }
+        if (password.getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD) {
+            throw new BadRequestException("Password must be at most " + MAX_PASSWORD
+                    + " bytes long; letters such as ş and emoji take 2-4 bytes each");
         }
         if (users.existsByUsernameIgnoreCase(name)) {
             throw new ConflictException("Username is already taken");

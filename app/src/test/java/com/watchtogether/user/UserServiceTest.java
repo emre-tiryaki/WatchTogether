@@ -99,6 +99,17 @@ class UserServiceTest {
     }
 
     @Test
+    void passwordLimitCountsUtf8Bytes() {
+        service.register("alice", "ş".repeat(36)); // 72 bytes
+
+        for (String tooLong : List.of("ş".repeat(36) + "x", "😀".repeat(18) + "x")) {
+            assertThatThrownBy(() -> service.register("bob", tooLong))
+                    .isInstanceOf(BadRequestException.class).hasMessageContaining("72 bytes");
+        }
+        verify(users, times(1)).save(any());
+    }
+
+    @Test
     void rejectsTakenUsernameIgnoringCase() {
         when(users.existsByUsernameIgnoreCase("ALICE")).thenReturn(true);
 

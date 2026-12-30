@@ -25,8 +25,9 @@ class Browser implements AutoCloseable {
     private static final Duration TIMEOUT = Duration.ofSeconds(15);
 
     /**
-     * Lets a test drop the live connection, lose messages, or fail the requests of one path with a 503, and speed
-     * up the timers of a minute or more. Runs in the page before its own scripts.
+     * Lets a test drop the live connection, lose messages, fail the requests of one path with a 503, hold back
+     * one answer, ignore events of the window, and speed up the timers of a minute or more. Runs in the page
+     * before its own scripts.
      */
     private static final String TEST_HOOKS = """
             const RealSocket = WebSocket;
@@ -40,11 +41,29 @@ class Browser implements AutoCloseable {
                 });
               }
             };
+            for (const type of ["visibilitychange", "focus"]) {
+              window.addEventListener(type, (event) => {
+                if (window.ignored?.includes(type)) event.stopImmediatePropagation();
+              }, true);
+            }
             const realInterval = window.setInterval;
             window.setInterval = (action, ms) => realInterval(action, window.hurry && ms >= 60000 ? 200 : ms);
             const realFetch = window.fetch;
-            window.fetch = (url, options) => window.failing && url.includes(window.failing)
-              ? Promise.resolve(new Response("{}", { status: 503 })) : realFetch(url, options);
+            window.fetch = async (url, options) => {
+              if (window.failing && url.includes(window.failing)) return new Response("{}", { status: 503 });
+              const held = window.holding && url.endsWith(window.holding) && options?.method === "GET";
+              if (held) window.holding = null;
+              const response = await realFetch(url, options);
+              if (held) {
+                await new Promise((resolve) => window.release = resolve);
+                const text = await response.text();
+                response.text = async () => {
+                  setTimeout(() => window.released = true); // Runs after the page has handled the answer.
+                  return text;
+                };
+              }
+              return response;
+            };
             """;
 
     final String username;
@@ -56,6 +75,8 @@ class Browser implements AutoCloseable {
         this.username = username;
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--lang=tr");
+        // Chrome warns about leaked passwords in a dialog that swallows clicks. Some test accounts trigger it.
+        options.setExperimentalOption("prefs", Map.of("profile.password_manager_leak_detection", false));
         driver = new ChromeDriver(options);
         driver.manage().window().setSize(new Dimension(1280, 900));
         driver.executeCdpCommand("Page.addScriptToEvaluateOnNewDocument", Map.of("source", TEST_HOOKS));
@@ -161,6 +182,22 @@ class Browser implements AutoCloseable {
         submitCredentials("#register-form", name, PASSWORD);
         waitForText("#current-user", name);
         see("#home");
+    }
+
+    /** Keeps back the answer to the next GET of this path until release(). */
+    void hold(String path) {
+        run("window.holding = '" + path + "'");
+    }
+
+    /** Waits until the server has answered the held request. */
+    void waitUntilHeld() {
+        until(d -> run("return Boolean(window.release)").equals(true));
+    }
+
+    /** Gives the held answer to the page, and waits until the page has handled it. */
+    void release() {
+        run("window.release()");
+        until(d -> run("return Boolean(window.released)").equals(true));
     }
 
     WebElement see(String selector) {

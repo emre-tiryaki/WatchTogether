@@ -200,8 +200,7 @@ class WatchTogetherE2E extends BrowserTest {
         String bob = uniqueName("bob");
         alice.click("#nav-profile");
         alice.see("#genres");
-        // As with two windows side by side: the page does not notice that it was left.
-        alice.run("window.addEventListener('visibilitychange', (event) => event.stopImmediatePropagation(), true)");
+        alice.run("window.ignored = ['visibilitychange', 'focus']"); // The page does not notice the other tab.
         String oldTab = alice.openNewTab();
         alice.switchUser(bob);
         alice.driver.switchTo().window(oldTab);
@@ -213,6 +212,85 @@ class WatchTogetherE2E extends BrowserTest {
         alice.click("#nav-profile");
         alice.see("#genres");
         assertThat(alice.texts("#genres :checked + span")).isEmpty();
+    }
+
+    @Test
+    void profileOfAnotherUserIsNotOpened() {
+        Browser alice = browser("alice").registered();
+        String bob = uniqueName("bob");
+        alice.run("window.ignored = ['visibilitychange', 'focus']"); // The page does not notice the other tab.
+        String oldTab = alice.openNewTab();
+        alice.switchUser(bob);
+        alice.driver.switchTo().window(oldTab);
+        assertThat(alice.text("#current-user")).isEqualTo(alice.username);
+
+        alice.click("#nav-profile");
+
+        alice.waitForText("#notice", bob);
+        alice.waitForText("#current-user", bob);
+        alice.see("#home");
+    }
+
+    @Test
+    void aWindowThatWasAlwaysVisibleCatchesUpWhenItGetsTheFocus() {
+        Browser alice = browser("alice").registered();
+        String bob = uniqueName("bob");
+        alice.click("#nav-profile");
+        alice.see("#genres");
+        alice.run("window.ignored = ['visibilitychange']"); // As with two windows side by side.
+        String oldWindow = alice.openNewTab();
+        String newWindow = alice.driver.getWindowHandle();
+        alice.click("#nav-profile");
+        alice.click(COMEDY);
+        alice.waitForText("#save-status", "Kaydedildi");
+
+        alice.driver.switchTo().window(oldWindow);
+        alice.run("window.dispatchEvent(new Event('focus'))");
+        alice.waitForTexts("#genres :checked + span", "Komedi");
+
+        alice.driver.switchTo().window(newWindow);
+        alice.switchUser(bob);
+        alice.driver.switchTo().window(oldWindow);
+        alice.run("window.dispatchEvent(new Event('focus'))");
+        alice.waitForText("#current-user", bob);
+    }
+
+    @Test
+    void aLateAnswerDoesNotReplaceTheOpenProfile() {
+        Browser alice = browser("alice").registered();
+        alice.hold("/api/profile");
+        alice.click("#nav-profile");
+        alice.waitUntilHeld();
+        alice.click(".brand");
+        alice.see("#home");
+        alice.click("#nav-profile");
+        alice.click(COMEDY);
+        alice.waitForText("#save-status", "Kaydedildi");
+
+        alice.release();
+
+        alice.waitForTexts("#genres :checked + span", "Komedi");
+        alice.click(COMEDY);
+        alice.waitForText("#save-status", "Kaydedildi");
+        alice.reload();
+        alice.see("#genres");
+        assertThat(alice.texts("#genres :checked + span")).isEmpty();
+    }
+
+    @Test
+    void homeLinksWorkWhenTheAddressIsAlreadyHome() {
+        Browser alice = browser("alice").registered();
+        alice.driver.executeCdpCommand("Network.enable", Map.of());
+        for (String link : List.of("#screen-error a", ".brand")) {
+            alice.driver.executeCdpCommand("Network.setBlockedURLs", Map.of("urls", List.of("*/api/auth/me")));
+            alice.open("/?" + uniqueName("again") + "#/");
+            alice.waitForText("#error-text", "Sunucuya ulaşılamıyor");
+
+            alice.driver.executeCdpCommand("Network.setBlockedURLs", Map.of("urls", List.of()));
+            alice.click(link);
+
+            alice.see("#home");
+        }
     }
 
     @Test
@@ -241,6 +319,43 @@ class WatchTogetherE2E extends BrowserTest {
         alice.run("window.failing = null");
         alice.click("#deck-retry");
         alice.see(TITLE);
+    }
+
+    @Test
+    void anEmptyDeckIsNotTheEndOfTheVotes() {
+        Browser alice = browser("alice").registered();
+        Browser bob = browser("bob").registered();
+        bob.joinRoom(alice.createRoom());
+        alice.run("""
+                window.realFetch = window.fetch;
+                window.fetch = (url, options) => url.endsWith("/deck")
+                  ? Promise.resolve(new Response("[]")) : window.realFetch(url, options);""");
+        alice.click("#start");
+        alice.waitForText("#deck-error", "Kalan filmler yüklenemedi");
+        assertThat(alice.driver.findElement(By.id("waiting")).isDisplayed()).isFalse();
+
+        alice.run("window.fetch = window.realFetch");
+        alice.click("#deck-retry");
+        alice.see(TITLE);
+    }
+
+    @Test
+    void aLateRoomViewDoesNotBringBackTheLobby() {
+        Browser alice = browser("alice").registered();
+        Browser bob = browser("bob").registered();
+        String code = alice.createRoom();
+        bob.joinRoom(code);
+        alice.waitForTexts(MEMBER_NAMES, alice.username, bob.username);
+        alice.hold("/api/rooms/" + code);
+        alice.run("window.dispatchEvent(new Event('online'))"); // Makes the page read the room.
+        alice.waitUntilHeld();
+        alice.click("#start");
+        alice.see(TITLE);
+
+        alice.release();
+
+        assertThat(alice.driver.findElement(By.cssSelector(TITLE)).isDisplayed()).isTrue();
+        assertThat(alice.driver.findElement(By.id("lobby")).isDisplayed()).isFalse();
     }
 
     @Test
@@ -409,6 +524,20 @@ class WatchTogetherE2E extends BrowserTest {
     }
 
     @Test
+    void reconnectingByHandOpensOneConnection() {
+        Browser alice = browser("alice").registered();
+        alice.createRoom();
+        alice.run("window.sockets.at(-1).dispatchEvent(new MessageEvent('message', { data: 'ERROR\\n\\n\\0' }))");
+        alice.see("#reconnect");
+        alice.run("window.muted = true"); // The next connection stays unfinished.
+        alice.click("#reconnect");
+        alice.until(d -> alice.run("return window.sockets.length").equals(2L));
+
+        assertThat(alice.driver.findElement(By.id("reconnect")).isDisplayed()).isFalse();
+        alice.waitForText("#offline-text", "Yeniden bağlanılıyor");
+    }
+
+    @Test
     void waitingInARoomKeepsTheLoginAlive() {
         Browser alice = browser("alice").registered();
         alice.run("window.hurry = true"); // Speeds up the timer. Each request extends the login on the server.
@@ -437,7 +566,7 @@ class WatchTogetherE2E extends BrowserTest {
     @Test
     void unknownRoomsAreExplained() {
         Browser alice = browser("alice").registered();
-        alice.type("#join-form [name=code]", "ZZZZZZ");
+        alice.type("#join-form [name=code]", " ZZZZZZ "); // Pasted codes can have spaces around them.
         alice.click("#join-form button");
         alice.waitForText("#join-form .error", "Bu kodla bir oda yok");
 

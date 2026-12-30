@@ -68,11 +68,15 @@ async function route() {
     show("loading");
     const owner = user;
     try {
-      const close = await openProfile(owner, (message) => {
-        if (user === owner) $("#notice").textContent = message;
+      const close = await openProfile(owner, {
+        current,
+        loginChanged,
+        failedLater: (message) => {
+          if (user === owner) $("#notice").textContent = message;
+        },
       });
       if (!current()) {
-        close();
+        close?.();
         return;
       }
       leave = close;
@@ -168,5 +172,13 @@ $("#logout").onclick = ({ currentTarget }) => whileBusy(currentTarget, async () 
   }
 });
 addEventListener("hashchange", route);
+for (const link of document.querySelectorAll('a[href="#/"]')) {
+  link.addEventListener("click", () => {
+    if (location.hash === link.hash) route(); // The address stays the same, so there is no hashchange.
+  });
+}
 document.addEventListener("visibilitychange", checkLogin);
+// shortcut: a window that is visible but not focused notices another login only at its next change or focus,
+// upgrade to a BroadcastChannel if people use windows side by side.
+addEventListener("focus", checkLogin);
 route();

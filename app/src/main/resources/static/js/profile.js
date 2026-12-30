@@ -32,13 +32,19 @@ export async function profileSaved(user) {
 
 /**
  * Shows the taste profile. Every change is saved at once.
- * @param failedLater called with a message when a save fails after the screen was left
- * @returns a function that stops the screen
+ * @param app {current(): whether the user still waits for this screen, loginChanged(now): the login belongs to someone
+ *            else, failedLater(message): a save failed after the screen was left}
+ * @returns a function that stops the screen, or nothing when the screen was not opened
  */
-export async function openProfile(user, failedLater) {
+export async function openProfile(user, app) {
   const mine = workOf(user);
   const lastFailure = await mine.saving; // Without waiting, the profile read below could be older than the last change.
   const [allGenres, profile] = await Promise.all([genres(), api("GET", "/profile")]);
+  if (!app.current()) return; // A later visit can own the page by now.
+  if (profile.id !== user.id) {
+    app.loginChanged(profile);
+    return;
+  }
   const byId = (movies) => new Map(movies.map((movie) => [movie.id, movie]));
   const tasteOf = (view) => ({ genres: new Set(view.genres), liked: byId(view.liked), watched: byId(view.watched) });
   let saved = tasteOf(profile);
@@ -80,7 +86,7 @@ export async function openProfile(user, failedLater) {
         mine.taste = null;
       }
       if (closed) {
-        failedLater(`Zevk profilindeki son değişiklikler kaydedilmedi. ${failure.message}`);
+        app.failedLater(`Zevk profilindeki son değişiklikler kaydedilmedi. ${failure.message}`);
       } else {
         showFailure(failure.message, !refused);
         if (refused) render();
@@ -212,6 +218,9 @@ export async function openProfile(user, failedLater) {
   });
   on("#profile-retry", "click", change);
   document.addEventListener("visibilitychange", refresh, { signal: listeners.signal });
+  // shortcut: a click that also focuses the window saves before the refresh, and undoes changes made in another window,
+  // upgrade to a version check on the server if people edit side by side.
+  addEventListener("focus", refresh, { signal: listeners.signal });
   return () => {
     closed = true;
     clearTimeout(searchTimer);

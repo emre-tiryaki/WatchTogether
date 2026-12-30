@@ -63,7 +63,10 @@ public class AuthController {
         return me((AppUserPrincipal) authentication.getPrincipal());
     }
 
-    /** Public. Any response carries the XSRF-TOKEN cookie, so there is no body. 204. */
+    /**
+     * Public. Sets the XSRF-TOKEN cookie if the browser has none, so there is no body. 204.
+     * Logout clears that cookie: call this again before the next POST, such as a new login.
+     */
     @GetMapping("/csrf")
     public ResponseEntity<Void> csrf() {
         return ResponseEntity.noContent().build();

@@ -16,3 +16,10 @@ management:
     web:
       exposure:
         include: health,info
+tmdb:
+  api-key: ${TMDB_API_KEY:}
+  base-url: ${TMDB_BASE_URL:https://api.themoviedb.org/3}
+  language: ${TMDB_LANGUAGE:tr-TR}
+app:
+  version: '@project.version@'
+  commit: ${RENDER_GIT_COMMIT:${GIT_COMMIT:local}}

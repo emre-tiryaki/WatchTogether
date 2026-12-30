@@ -9,7 +9,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.boot.test.mock.mockito.SpyBean;
 import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -25,6 +27,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.doThrow;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -52,7 +55,7 @@ class AuthIT {
     private MockMvc mvc;
     @Autowired
     private TestRestTemplate http;
-    @Autowired
+    @SpyBean
     private UserRepository users;
 
     @Test
@@ -131,6 +134,16 @@ class AuthIT {
         expectError(send(LOGIN, body, session), 401, "Unauthorized", LOGIN);
 
         mvc.perform(get(ME).session(session)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void databaseFailureDuringLoginIsAServerErrorWithoutDetails() throws Exception {
+        doThrow(new DataAccessResourceFailureException("db-host refused"))
+                .when(users).findByUsernameIgnoreCase("db_down");
+
+        expectError(send(LOGIN, credentials("db_down", "secret1"), new MockHttpSession()),
+                500, "Internal Server Error", LOGIN)
+                .andExpect(jsonPath("$.message").value("Login is unavailable, try again later"));
     }
 
     @ParameterizedTest

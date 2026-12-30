@@ -4,9 +4,12 @@ import com.watchtogether.security.AppUserPrincipal;
 import com.watchtogether.user.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -28,6 +31,8 @@ public class AuthController {
 
     public record Me(long id, String username) {
     }
+
+    private static final Logger log = LoggerFactory.getLogger(AuthController.class);
 
     private final UserService users;
     private final AuthenticationManager authenticationManager;
@@ -79,8 +84,18 @@ public class AuthController {
 
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ApiError> badCredentials(HttpServletRequest request) {
-        HttpStatus status = HttpStatus.UNAUTHORIZED;
+        return error(HttpStatus.UNAUTHORIZED, "Wrong username or password", request);
+    }
+
+    /** The user lookup itself failed, for example the database is down. Unhandled, it would become a 401. */
+    @ExceptionHandler(AuthenticationServiceException.class)
+    public ResponseEntity<ApiError> loginUnavailable(AuthenticationServiceException e, HttpServletRequest request) {
+        log.error("Login failed because the user lookup failed", e);
+        return error(HttpStatus.INTERNAL_SERVER_ERROR, "Login is unavailable, try again later", request);
+    }
+
+    private static ResponseEntity<ApiError> error(HttpStatus status, String message, HttpServletRequest request) {
         return ResponseEntity.status(status).body(new ApiError(status.value(), status.getReasonPhrase(),
-                "Wrong username or password", request.getRequestURI(), Instant.now()));
+                message, request.getRequestURI(), Instant.now()));
     }
 }

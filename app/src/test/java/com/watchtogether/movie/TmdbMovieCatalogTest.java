@@ -2,6 +2,8 @@ package com.watchtogether.movie;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -15,6 +17,7 @@ import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.client.ExpectedCount.once;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.*;
@@ -111,6 +114,28 @@ class TmdbMovieCatalogTest {
         assertThat(bare.posterUrl()).isNull();
         assertThat(bare.year()).isNull();
         assertThat(bare.genreIds()).isEmpty();
+        server.verify();
+    }
+
+    @ParameterizedTest
+    @CsvSource({"{x},%7Bx%7D", "C++,C%2B%2B", "a&b=c,a%26b%3Dc", "100%,100%25", "yeşil yol,ye%C5%9Fil%20yol"})
+    void searchTextIsStrictlyEncoded(String text, String encoded) {
+        server.expect(requestTo(BASE + "/search/movie?language=tr-TR&api_key=KEY&query=" + encoded))
+                .andRespond(withSuccess(page(movie(1, "A")), MediaType.APPLICATION_JSON));
+
+        assertThat(catalog.search(text)).hasSize(1);
+        server.verify();
+    }
+
+    @Test
+    void discoverSeparatorIsEncodedOnce() {
+        server.expect(requestTo(endsWith("&with_genres=28%7C35")))
+                .andRespond(withSuccess(page(), MediaType.APPLICATION_JSON));
+        server.expect(requestTo(endsWith("&with_genres=28%7C35")))
+                .andRespond(withSuccess(page(), MediaType.APPLICATION_JSON));
+
+        catalog.discover(Set.of(35, 28));
+
         server.verify();
     }
 

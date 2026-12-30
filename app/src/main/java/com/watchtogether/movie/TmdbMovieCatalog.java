@@ -91,7 +91,7 @@ public class TmdbMovieCatalog implements MovieCatalog {
         if (query == null || query.isBlank()) {
             return List.of();
         }
-        return page(b -> b.path("/search/movie").queryParam("query", query.trim())).stream()
+        return page(b -> b.path("/search/movie").queryParam("query", "{query}").build(query.trim())).stream()
                 .limit(SEARCH_LIMIT)
                 .toList();
     }
@@ -127,7 +127,7 @@ public class TmdbMovieCatalog implements MovieCatalog {
                 if (!withGenres.isEmpty()) {
                     b.queryParam("with_genres", withGenres);
                 }
-                return b;
+                return b.build();
             });
             if (results == null) {
                 break;
@@ -139,21 +139,21 @@ public class TmdbMovieCatalog implements MovieCatalog {
 
     @Override
     public List<Movie> similarTo(long movieId) {
-        return page(b -> b.path("/movie/" + movieId + "/similar")).stream()
+        return page(b -> b.path("/movie/{id}/similar").build(movieId)).stream()
                 .filter(m -> m.id() != movieId)
                 .limit(SEARCH_LIMIT)
                 .toList();
     }
 
-    private List<Movie> page(Function<UriBuilder, UriBuilder> request) {
+    private List<Movie> page(Function<UriBuilder, URI> request) {
         List<Movie> movies = pageOrNull(request);
         return movies == null ? List.of() : movies;
     }
 
     /** One result page, or null when the request failed. */
-    private List<Movie> pageOrNull(Function<UriBuilder, UriBuilder> request) {
+    private List<Movie> pageOrNull(Function<UriBuilder, URI> request) {
         try {
-            Page page = get(b -> request.apply(b).build(), Page.class);
+            Page page = get(request, Page.class);
             if (page == null || page.results() == null) {
                 return List.of();
             }

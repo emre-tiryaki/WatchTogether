@@ -16,7 +16,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -119,6 +118,11 @@ public class UserService {
     }
 
     private List<Movie> movies(Collection<Long> ids) {
-        return ids.stream().sorted().map(catalog::findById).flatMap(Optional::stream).toList();
+        return ids.stream().sorted().map(id -> catalog.findById(id).orElseGet(() -> placeholder(id))).toList();
+    }
+
+    /** Clients send the profile back as a whole, so a movie that is left out would be deleted. */
+    private static Movie placeholder(long id) {
+        return new Movie(id, "Film #" + id, "", null, null, List.of(), 0);
     }
 }

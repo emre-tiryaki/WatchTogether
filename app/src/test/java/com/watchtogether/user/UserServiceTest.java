@@ -118,7 +118,7 @@ class UserServiceTest {
     }
 
     @Test
-    void profileResolvesMoviesAndSkipsUnknownOnes() {
+    void profileKeepsMoviesTheCatalogCannotResolve() {
         User u = existing();
         u.updateTaste(Set.of(28), Set.of(5L, 1001L), Set.of(7L));
 
@@ -126,7 +126,8 @@ class UserServiceTest {
 
         assertThat(view.username()).isEqualTo("alice");
         assertThat(view.genres()).containsExactly(28);
-        assertThat(view.liked()).extracting(Movie::id).containsExactly(5L);
+        assertThat(view.liked()).containsExactly(new Movie(5, "Movie 5", "", null, 2000, List.of(28), 7),
+                new Movie(1001, "Film #1001", "", null, null, List.of(), 0));
         assertThat(view.watched()).extracting(Movie::id).containsExactly(7L);
     }
 
@@ -147,6 +148,25 @@ class UserServiceTest {
         assertThat(u.getWatchedMovies()).isEmpty();
         assertThat(view.liked()).extracting(Movie::id).containsExactly(3L, 4L);
         verify(users).save(u);
+    }
+
+    /** Clients send the lists of the profile back, so a missing movie would be deleted. */
+    @Test
+    void sendingTheProfileBackDuringAnOutageLosesNothing() {
+        User u = existing();
+        u.updateTaste(Set.of(28), Set.of(3L, 4L), Set.of(5L));
+        when(catalog.findById(anyLong())).thenReturn(Optional.empty());
+        ProfileView read = service.profile(1L);
+
+        ProfileView saved = service.updateProfile(1L, read.genres(), ids(read.liked()), ids(read.watched()));
+
+        assertThat(u.getLikedMovies()).containsExactlyInAnyOrder(3L, 4L);
+        assertThat(u.getWatchedMovies()).containsExactly(5L);
+        assertThat(saved).isEqualTo(read);
+    }
+
+    private static Set<Long> ids(List<Movie> movies) {
+        return movies.stream().map(Movie::id).collect(Collectors.toSet());
     }
 
     @Test

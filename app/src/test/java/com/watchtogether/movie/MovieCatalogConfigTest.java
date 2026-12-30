@@ -6,6 +6,8 @@ import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.autoconfigure.http.HttpMessageConvertersAutoConfiguration;
 import org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration;
@@ -69,16 +71,17 @@ class MovieCatalogConfigTest {
         assertEverythingIsEmpty(tmdb.baseUrl());
     }
 
-    @Test
+    @ParameterizedTest
+    @ValueSource(ints = {200, 500, 503})
     @Timeout(value = 10, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
-    void stalledBodyDegradesToEmptyResults() throws IOException {
+    void stalledBodyDegradesToEmptyResults(int status) throws IOException {
         // Not WireMock: its dribble delay holds back the headers too.
         AtomicInteger requests = new AtomicInteger();
         HttpServer stalling = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
         stalling.createContext("/", exchange -> {
             requests.incrementAndGet();
             exchange.getResponseHeaders().set("Content-Type", "application/json");
-            exchange.sendResponseHeaders(200, 100);
+            exchange.sendResponseHeaders(status, 100);
             exchange.getResponseBody().write('{');
             exchange.getResponseBody().flush();
         });

@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -201,7 +202,7 @@ public class TmdbMovieCatalog implements MovieCatalog {
                     .retrieve()
                     .body(type);
         } catch (RestClientException e) {
-            if (isConnectionFailure(e)) {
+            if (isConnectionFailure(e) || isOutage(e)) {
                 retryAt = nanoTime.getAsLong() + FAILURE_PAUSE.toNanos();
             }
             throw e;
@@ -212,6 +213,15 @@ public class TmdbMovieCatalog implements MovieCatalog {
     private static boolean isConnectionFailure(RestClientException e) {
         Throwable cause = NestedExceptionUtils.getMostSpecificCause(e);
         return cause instanceof IOException && !(cause instanceof JsonProcessingException);
+    }
+
+    /**
+     * Any 5xx, except a 500 with a body: TMDB also sends that for one bad movie id.
+     * An empty 500 counts because RestClient hides a timeout in an error body and reports the body as empty.
+     */
+    private static boolean isOutage(RestClientException e) {
+        return e instanceof HttpServerErrorException error
+                && (error.getStatusCode().value() != 500 || error.getResponseBodyAsByteArray().length == 0);
     }
 
     /** The failure that started the pause is already logged, so skipped calls stay silent. */

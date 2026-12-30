@@ -223,15 +223,17 @@ class TmdbMovieCatalogTest {
     @Test
     void serverErrorsDegradeToEmptyResults() {
         server.expect(requestTo(startsWith(BASE + "/discover/movie")))
-                .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));
-        server.expect(requestTo(startsWith(BASE + "/movie/603/similar")))
-                .andRespond(withStatus(HttpStatus.SERVICE_UNAVAILABLE));
+                .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR).body("{}"));
         server.expect(requestTo(startsWith(BASE + "/search/movie")))
                 .andRespond(withStatus(HttpStatus.UNAUTHORIZED));
+        // Last, because it starts the pause.
+        server.expect(requestTo(startsWith(BASE + "/movie/603/similar")))
+                .andRespond(withStatus(HttpStatus.SERVICE_UNAVAILABLE));
 
         assertThat(catalog.discover(Set.of(28))).isEmpty();
-        assertThat(catalog.similarTo(603)).isEmpty();
         assertThat(catalog.search("x")).isEmpty();
+        assertThat(catalog.similarTo(603)).isEmpty();
+        server.verify();
     }
 
     @Test
@@ -255,12 +257,24 @@ class TmdbMovieCatalogTest {
         server.verify();
     }
 
+    @ParameterizedTest
+    @CsvSource({"502,{}", "503,{}", "504,{}", "500,''"})
+    void unavailableTmdbStartsThePause(int status, String body) {
+        server.expect(once(), requestTo(startsWith(BASE + "/movie/1")))
+                .andRespond(withStatus(HttpStatus.valueOf(status)).body(body));
+
+        assertThat(catalog.findById(1)).isEmpty();
+        // A request in the pause would fail the test: the mock server throws an AssertionError for it.
+        assertThat(catalog.findById(2)).isEmpty();
+        server.verify();
+    }
+
     @Test
     void answersFromTmdbDoNotStartThePause() {
         server.expect(requestTo(startsWith(BASE + "/movie/1"))).andRespond(withStatus(HttpStatus.NOT_FOUND));
         server.expect(requestTo(startsWith(BASE + "/movie/1"))).andRespond(withStatus(HttpStatus.UNAUTHORIZED));
         server.expect(requestTo(startsWith(BASE + "/movie/1")))
-                .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));
+                .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR).body("{\"status_code\":44}"));
         server.expect(requestTo(startsWith(BASE + "/movie/1")))
                 .andRespond(withSuccess("{broken", MediaType.APPLICATION_JSON));
         server.expect(requestTo(startsWith(BASE + "/movie/1")))

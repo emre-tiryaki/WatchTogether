@@ -1,8 +1,12 @@
 package com.watchtogether.e2e;
 
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
-import org.openqa.selenium.WindowType;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -10,6 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class WatchTogetherE2E extends BrowserTest {
 
     private static final String TITLE = "#ticket h2";
+    private static final String COMEDY = "//*[@id='genres']//label[normalize-space()='Komedi']";
     private static final String MEMBER_NAMES = "#members .name";
     private static final String MEMBER_STATES = "#members .state";
 
@@ -48,7 +53,7 @@ class WatchTogetherE2E extends BrowserTest {
     void profileIsSavedAndRestored() {
         Browser alice = browser("alice").registered();
         alice.click("#nav-profile");
-        alice.click("//*[@id='genres']//label[normalize-space()='Komedi']");
+        alice.click(COMEDY);
         alice.type("#movie-search", "matrix");
         alice.click("//*[@id='search-results']//button[normalize-space()='Beğendim']");
         alice.type("#movie-search", "titanic");
@@ -77,7 +82,7 @@ class WatchTogetherE2E extends BrowserTest {
         alice.click("#nav-profile");
         alice.see("#genres");
         alice.run("window.failing = '/api/profile'");
-        alice.click("//*[@id='genres']//label[normalize-space()='Komedi']");
+        alice.click(COMEDY);
         alice.waitForText("#profile-error", "Film servisi şu anda yanıt vermiyor");
         alice.waitForTexts("#genres :checked + span", "Komedi");
 
@@ -86,6 +91,142 @@ class WatchTogetherE2E extends BrowserTest {
         alice.waitForText("#save-status", "Kaydedildi");
         alice.reload();
         alice.waitForTexts("#genres :checked + span", "Komedi");
+    }
+
+    @Test
+    void failedSaveIsNotLostAfterLeavingTheProfile() {
+        Browser alice = browser("alice").registered();
+        alice.click("#nav-profile");
+        alice.see("#genres");
+        alice.run("""
+                const realFetch = window.fetch;
+                window.fetch = (url, options) => options?.method !== "PUT" ? realFetch(url, options)
+                  : new Promise((resolve) => window.failSave = () => {
+                      window.fetch = realFetch;
+                      resolve(new Response("{}", { status: 503 }));
+                    });""");
+        alice.click(COMEDY);
+        alice.until(d -> alice.run("return Boolean(window.failSave)").equals(true));
+        alice.click(".brand");
+        alice.see("#home");
+        alice.run("window.failSave()");
+        alice.waitForText("#notice", "son değişiklikler kaydedilmedi");
+
+        alice.click("#logout");
+        alice.waitForText("#notice", "tekrar çıkış yap");
+        alice.click("#nav-profile");
+        alice.see("#profile-retry");
+        alice.waitForTexts("#genres :checked + span", "Komedi");
+
+        alice.switchUser(uniqueName("bob"));
+        alice.click("#nav-profile");
+        alice.see("#genres");
+        assertThat(alice.texts("#genres :checked + span")).isEmpty();
+        assertThat(alice.driver.findElement(By.id("profile-retry")).isDisplayed()).isFalse();
+    }
+
+    @Test
+    void unsavedChoicesCanBeSavedAfterReopeningTheProfile() {
+        Browser alice = browser("alice").registered();
+        alice.click("#nav-profile");
+        alice.see("#genres");
+        alice.run("window.failing = '/api/profile'");
+        alice.click(COMEDY);
+        alice.see("#profile-retry");
+        alice.click(".brand");
+        alice.see("#home");
+        alice.run("window.failing = null");
+
+        alice.click("#nav-profile");
+        alice.waitForText("#profile-error", "Film servisi şu anda yanıt vermiyor");
+        alice.click("#profile-retry");
+        alice.waitForText("#save-status", "Kaydedildi");
+        alice.reload();
+        alice.waitForTexts("#genres :checked + span", "Komedi");
+    }
+
+    @Test
+    void genresAreLoadedAgainAfterAnEmptyList() {
+        Browser alice = browser("alice").registered();
+        alice.run("""
+                window.realFetch = window.fetch;
+                window.fetch = (url, options) => url.includes("/genres")
+                  ? Promise.resolve(new Response("[]")) : window.realFetch(url, options);""");
+        alice.click("#nav-profile");
+        alice.waitForText("#genres", "Türler şu anda yüklenemedi");
+
+        alice.run("window.fetch = window.realFetch");
+        alice.click(".brand");
+        alice.see("#home");
+        alice.click("#nav-profile");
+        alice.see(COMEDY);
+    }
+
+    @Test
+    void profileShowsWhatAnotherTabAdded() {
+        Browser alice = browser("alice").registered();
+        alice.click("#nav-profile");
+        alice.see("#genres");
+        String oldTab = alice.openNewTab();
+        alice.click("#nav-profile");
+        alice.type("#movie-search", "matrix");
+        alice.click("//*[@id='search-results']//button[normalize-space()='Beğendim']");
+        alice.waitForText("#save-status", "Kaydedildi");
+
+        alice.driver.switchTo().window(oldTab);
+        alice.waitForTexts("#liked .title", "The Matrix");
+        alice.click(COMEDY);
+        alice.waitForText("#save-status", "Kaydedildi");
+        alice.reload();
+        alice.waitForTexts("#liked .title", "The Matrix");
+    }
+
+    @Test
+    void anOldTabShowsTheUserWhoLoggedInElsewhere() {
+        Browser alice = browser("alice").registered();
+        String bob = uniqueName("bob");
+        String oldTab = alice.openNewTab();
+        alice.switchUser(bob);
+
+        alice.driver.switchTo().window(oldTab);
+
+        alice.waitForText("#current-user", bob);
+        alice.waitForText("#notice", bob);
+    }
+
+    @Test
+    void anOldTabCannotChangeTheProfileOfAnotherUser() {
+        Browser alice = browser("alice").registered();
+        String bob = uniqueName("bob");
+        alice.click("#nav-profile");
+        alice.see("#genres");
+        // As with two windows side by side: the page does not notice that it was left.
+        alice.run("window.addEventListener('visibilitychange', (event) => event.stopImmediatePropagation(), true)");
+        String oldTab = alice.openNewTab();
+        alice.switchUser(bob);
+        alice.driver.switchTo().window(oldTab);
+        assertThat(alice.text("#current-user")).isEqualTo(alice.username);
+
+        alice.click(COMEDY);
+
+        alice.waitForText("#notice", bob);
+        alice.click("#nav-profile");
+        alice.see("#genres");
+        assertThat(alice.texts("#genres :checked + span")).isEmpty();
+    }
+
+    @Test
+    void homeLinkAfterAFailedStartKeepsTheLogin() {
+        Browser alice = browser("alice").registered();
+        alice.driver.executeCdpCommand("Network.enable", Map.of());
+        alice.driver.executeCdpCommand("Network.setBlockedURLs", Map.of("urls", List.of("*/api/auth/me")));
+        alice.open("/?again#/profile");
+        alice.waitForText("#error-text", "Sunucuya ulaşılamıyor");
+
+        alice.driver.executeCdpCommand("Network.setBlockedURLs", Map.of("urls", List.of()));
+        alice.click("#screen-error a");
+
+        alice.see("#home");
     }
 
     @Test
@@ -126,6 +267,8 @@ class WatchTogetherE2E extends BrowserTest {
             browser.waitForText("#result-verdict", "Herkes izlemek istiyor");
             assertThat(browser.text("#result-movie h2")).isEqualTo(movie);
             assertThat(browser.run("return window.notReloaded")).isEqualTo(true);
+            assertThat(browser.run("return document.querySelector('#live').textContent"))
+                    .isEqualTo("Herkes izlemek istiyor! " + movie);
         }
         bob.reload();
         bob.waitForText("#result-movie h2", movie);
@@ -178,8 +321,9 @@ class WatchTogetherE2E extends BrowserTest {
         alice.see("#waiting");
         passAll(bob);
 
-        alice.waitForText("#result-verdict", "Kimse bir film beğenmedi");
-        bob.waitForText("#result-verdict", "Kimse bir film beğenmedi");
+        alice.waitForText("#result-verdict", "Beğenilen bir film çıkmadı");
+        bob.waitForText("#result-verdict", "Beğenilen bir film çıkmadı");
+        bob.see("#result-retry"); // The page cannot tell this from a movie that could not be loaded.
         assertThat(alice.texts("#result-movie h2")).isEmpty();
     }
 
@@ -193,7 +337,7 @@ class WatchTogetherE2E extends BrowserTest {
         String movie = alice.text(TITLE);
         alice.click("#like");
         alice.until(d -> !alice.text(TITLE).equals(movie));
-        alice.click("#pass");
+        alice.vote("#pass");
         passAll(bob);
 
         bob.waitForText("#result-verdict", "En çok beğenilen film");
@@ -206,9 +350,12 @@ class WatchTogetherE2E extends BrowserTest {
         Browser bob = browser("bob").registered();
         startRoom(alice, bob);
 
-        alice.doubleClick("#pass");
+        alice.doubleClick("#pass", Duration.ZERO);
         alice.waitForText("#ticket .position", "2 / 20");
-        alice.click("#pass");
+        alice.see("#ticket:not([aria-busy])");
+        alice.doubleClick("#pass", Duration.ofMillis(400)); // The next card is there already.
+        alice.see("#ticket:not([aria-busy])");
+        assertThat(alice.text("#ticket .position")).isEqualTo("3 / 20");
         bob.waitForTexts(MEMBER_STATES, "2 / 20", "0 / 20");
     }
 
@@ -238,7 +385,7 @@ class WatchTogetherE2E extends BrowserTest {
         alice.run("window.muted = true");
         bob.click("#like");
         bob.see("#result");
-        alice.click("#like");
+        alice.vote("#like");
 
         alice.waitForText("#result-verdict", "Herkes izlemek istiyor");
     }
@@ -276,9 +423,7 @@ class WatchTogetherE2E extends BrowserTest {
     void endOfTheLoginLeadsBackToTheRoomAfterANewLogin() {
         Browser alice = browser("alice").registered();
         String code = alice.createRoom();
-        String roomTab = alice.driver.getWindowHandle();
-        alice.driver.switchTo().newWindow(WindowType.TAB);
-        alice.open("/");
+        String roomTab = alice.openNewTab();
         alice.click("#logout");
         alice.see("#login-form");
         alice.driver.switchTo().window(roomTab);
@@ -312,6 +457,6 @@ class WatchTogetherE2E extends BrowserTest {
         browser.waitForText("#ticket .position", "1 / 2");
         browser.click("#pass");
         browser.waitForText("#ticket .position", "2 / 2");
-        browser.click("#pass");
+        browser.vote("#pass");
     }
 }

@@ -28,7 +28,12 @@ abstract class BrowserTest {
 
     /** A new browser session. The username is unique, and is not registered yet. */
     Browser browser(String prefix) {
-        return browserOf(prefix + SEQUENCE.incrementAndGet());
+        return browserOf(uniqueName(prefix));
+    }
+
+    /** A username that nobody has yet. */
+    static String uniqueName(String prefix) {
+        return prefix + SEQUENCE.incrementAndGet();
     }
 
     Browser browserOf(String username) {

@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WindowType;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.interactions.Actions;
@@ -123,8 +124,15 @@ class Browser implements AutoCloseable {
         new Actions(driver).sendKeys(key).perform();
     }
 
-    void doubleClick(String selector) {
-        new Actions(driver).doubleClick(see(selector)).perform();
+    /** The pause is the time between the two clicks. */
+    void doubleClick(String selector, Duration pause) {
+        new Actions(driver).click(see(selector)).pause(pause).click().perform();
+    }
+
+    /** Votes as soon as the page takes the next vote. */
+    void vote(String selector) {
+        see("#ticket:not([aria-busy])");
+        click(selector);
     }
 
     /** Drags a finger over the element, by a number of pixels to the right (or left when negative). */
@@ -136,6 +144,23 @@ class Browser implements AutoCloseable {
                 .addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()))
                 .addAction(finger.createPointerMove(Duration.ofMillis(200), element, distance, 0))
                 .addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()))));
+    }
+
+    /** Opens the start page in a new tab, which shares the login. Returns the handle of the tab left behind. */
+    String openNewTab() {
+        String left = driver.getWindowHandle();
+        driver.switchTo().newWindow(WindowType.TAB);
+        open("/");
+        return left;
+    }
+
+    /** Ends the login and creates another account in this tab. */
+    void switchUser(String name) {
+        click("#logout");
+        click("#show-register");
+        submitCredentials("#register-form", name, PASSWORD);
+        waitForText("#current-user", name);
+        see("#home");
     }
 
     WebElement see(String selector) {

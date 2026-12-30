@@ -7,8 +7,10 @@ import { trackSwipes } from "./swipe.js";
 const RETRY_MAX_MS = 15000;
 /** Live updates do not extend the login, which ends after 30 idle minutes. Requests do. */
 const KEEP_ALIVE_MS = 5 * 60 * 1000;
-/** Shortest time a card takes to leave, so that a double click cannot vote for the next movie too. */
+/** Shortest time a card takes to leave. */
 const CARD_EXIT_MS = 300;
+/** Systems accept double clicks up to about this slow. The second click must not vote for the next movie. */
+const DOUBLE_CLICK_MS = 500;
 const MIN_MEMBERS = 2;
 const STATUSES = ["LOBBY", "SWIPING", "FINISHED"];
 const PHASES = { LOBBY: "lobby", SWIPING: "swiping", FINISHED: "result" };
@@ -164,7 +166,10 @@ export function openRoom(code, user, app) {
     const ticket = $("#ticket");
     ticket.style.transform = "";
     ticket.classList.add(liked ? "leave-right" : "leave-left");
-    const exit = new Promise((resolve) => setTimeout(resolve, CARD_EXIT_MS));
+    ticket.ariaBusy = "true";
+    const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const exit = pause(CARD_EXIT_MS);
+    const doubleClick = pause(DOUBLE_CLICK_MS);
     try {
       const outcome = await api("POST", `${path}/swipe`, { movieId: deck[0].id, liked });
       await exit;
@@ -185,6 +190,8 @@ export function openRoom(code, user, app) {
       ticket.classList.remove("leave-right", "leave-left");
       // Without this the next card would fly in from where the last one went.
       ticket.animate([{ opacity: 0, transform: "none" }, { opacity: 1, transform: "none" }], CARD_EXIT_MS);
+      await doubleClick;
+      ticket.ariaBusy = null;
       voting = false;
     }
   }

@@ -167,8 +167,10 @@ $("#logout").onclick = ({ currentTarget }) => whileBusy(currentTarget, async () 
   }
 });
 addEventListener("hashchange", route);
-for (const link of document.querySelectorAll('a[href="#/"]')) {
+for (const link of document.querySelectorAll('a[href^="#/"]')) {
   link.addEventListener("click", () => {
+    // Opening the profile again would clear the typed search.
+    if (!$("#screen-profile").hidden) return;
     if (location.hash === link.hash) route(); // The address stays the same, so there is no hashchange.
   });
 }

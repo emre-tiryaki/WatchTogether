@@ -14,6 +14,9 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
 
     boolean existsByCode(String code);
 
+    /** Whether the user is a member of the room with this code. */
+    boolean existsByCodeAndMembersUserId(String code, long userId);
+
     /** Locks the room row so concurrent joins/swipes in one room are serialized. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select r from Room r where r.code = :code")

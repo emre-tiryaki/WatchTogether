@@ -4,6 +4,7 @@ import com.watchtogether.domain.User;
 import com.watchtogether.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Keys;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -350,6 +351,23 @@ class WatchTogetherE2E extends BrowserTest {
     }
 
     @Test
+    void profileLinkOpensTheProfileAfterAFailureAndLeavesAnOpenOneAlone() {
+        Browser alice = browser("alice").registered();
+        alice.run("window.failing = '/api/profile'");
+        alice.click("#nav-profile");
+        alice.waitForText("#error-text", "Film servisi şu anda yanıt vermiyor");
+        alice.run("window.failing = null");
+
+        alice.click("#nav-profile");
+        alice.see("#genres");
+
+        alice.type("#movie-search", "matrix");
+        alice.click("#nav-profile");
+        assertThat(alice.driver.findElement(By.id("screen-profile")).isDisplayed()).isTrue();
+        alice.waitForTexts("#search-results .title", "The Matrix");
+    }
+
+    @Test
     void homeLinkAfterAFailedStartKeepsTheLogin() {
         Browser alice = browser("alice").registered();
         alice.driver.executeCdpCommand("Network.enable", Map.of());
@@ -546,6 +564,30 @@ class WatchTogetherE2E extends BrowserTest {
     }
 
     @Test
+    void theNextMovieStartsAtItsTopOnAPhone() {
+        Browser alice = browser("alice").registered();
+        Browser bob = browser("bob").registered();
+        alice.driver.manage().window().setSize(new Dimension(500, 700));
+        alice.run("""
+                const realFetch = window.fetch;
+                window.fetch = async (url, options) => {
+                  const response = await realFetch(url, options);
+                  if (!url.endsWith("/deck")) return response;
+                  const movies = await response.json();
+                  return new Response(JSON.stringify(movies.map((movie) =>
+                    ({ ...movie, overview: "Uzun bir özet. ".repeat(100) }))));
+                };""");
+        startRoom(alice, bob);
+        alice.run("document.querySelector('#ticket .overview').scrollIntoView(false)");
+        assertThat(titleIsOnTheScreen(alice)).isFalse();
+
+        alice.click("#like");
+
+        alice.waitForText("#ticket .position", "2 / 20");
+        assertThat(titleIsOnTheScreen(alice)).isTrue();
+    }
+
+    @Test
     void votingInAFinishedRoomShowsTheResult() {
         Browser alice = browser("alice").registered();
         Browser bob = browser("bob").registered();
@@ -635,6 +677,14 @@ class WatchTogetherE2E extends BrowserTest {
         host.click("#start");
         host.see(TITLE);
         guest.see(TITLE);
+    }
+
+    /** The vote buttons cover the lower end of a small screen. */
+    private static boolean titleIsOnTheScreen(Browser browser) {
+        return (boolean) browser.run("""
+                const title = document.querySelector("#ticket h2").getBoundingClientRect();
+                return title.top >= 0 && title.bottom <= document.querySelector(".choices").getBoundingClientRect().top;
+                """);
     }
 
     /** Votes against both movies of a short deck. */

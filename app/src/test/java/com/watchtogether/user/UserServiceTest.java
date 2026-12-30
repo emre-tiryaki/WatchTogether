@@ -4,6 +4,7 @@ import com.watchtogether.domain.User;
 import com.watchtogether.error.BadRequestException;
 import com.watchtogether.error.ConflictException;
 import com.watchtogether.error.NotFoundException;
+import com.watchtogether.error.ServiceUnavailableException;
 import com.watchtogether.movie.Genre;
 import com.watchtogether.movie.Movie;
 import com.watchtogether.movie.MovieCatalog;
@@ -99,6 +100,17 @@ class UserServiceTest {
     }
 
     @Test
+    void passwordLimitCountsUtf8Bytes() {
+        service.register("alice", "ş".repeat(36)); // 72 bytes
+
+        for (String tooLong : List.of("ş".repeat(36) + "x", "😀".repeat(18) + "x")) {
+            assertThatThrownBy(() -> service.register("bob", tooLong))
+                    .isInstanceOf(BadRequestException.class).hasMessageContaining("72 bytes");
+        }
+        verify(users, times(1)).save(any());
+    }
+
+    @Test
     void rejectsTakenUsernameIgnoringCase() {
         when(users.existsByUsernameIgnoreCase("ALICE")).thenReturn(true);
 
@@ -106,7 +118,7 @@ class UserServiceTest {
     }
 
     @Test
-    void profileResolvesMoviesAndSkipsUnknownOnes() {
+    void profileKeepsMoviesTheCatalogCannotResolve() {
         User u = existing();
         u.updateTaste(Set.of(28), Set.of(5L, 1001L), Set.of(7L));
 
@@ -114,7 +126,8 @@ class UserServiceTest {
 
         assertThat(view.username()).isEqualTo("alice");
         assertThat(view.genres()).containsExactly(28);
-        assertThat(view.liked()).extracting(Movie::id).containsExactly(5L);
+        assertThat(view.liked()).containsExactly(new Movie(5, "Movie 5", "", null, 2000, List.of(28), 7),
+                new Movie(1001, "Film #1001", "", null, null, List.of(), 0));
         assertThat(view.watched()).extracting(Movie::id).containsExactly(7L);
     }
 
@@ -137,6 +150,25 @@ class UserServiceTest {
         verify(users).save(u);
     }
 
+    /** Clients send the lists of the profile back, so a missing movie would be deleted. */
+    @Test
+    void sendingTheProfileBackDuringAnOutageLosesNothing() {
+        User u = existing();
+        u.updateTaste(Set.of(28), Set.of(3L, 4L), Set.of(5L));
+        when(catalog.findById(anyLong())).thenReturn(Optional.empty());
+        ProfileView read = service.profile(1L);
+
+        ProfileView saved = service.updateProfile(1L, read.genres(), ids(read.liked()), ids(read.watched()));
+
+        assertThat(u.getLikedMovies()).containsExactlyInAnyOrder(3L, 4L);
+        assertThat(u.getWatchedMovies()).containsExactly(5L);
+        assertThat(saved).isEqualTo(read);
+    }
+
+    private static Set<Long> ids(List<Movie> movies) {
+        return movies.stream().map(Movie::id).collect(Collectors.toSet());
+    }
+
     @Test
     void updateTreatsNullAsEmpty() {
         User u = existing();
@@ -155,6 +187,31 @@ class UserServiceTest {
 
         assertThatThrownBy(() -> service.updateProfile(1L, Set.of(28, 99999), Set.of(), Set.of()))
                 .isInstanceOf(BadRequestException.class);
+    }
+
+    @Test
+    void newGenresAreUnavailableWhileTheGenreListIsMissing() {
+        existing();
+        when(catalog.genres()).thenReturn(List.of());
+
+        assertThatThrownBy(() -> service.updateProfile(1L, Set.of(28), Set.of(), Set.of()))
+                .isInstanceOf(ServiceUnavailableException.class);
+        verify(users, never()).save(any());
+    }
+
+    @Test
+    void savedGenresAndMoviesCanBeUpdatedWhileTheGenreListIsMissing() {
+        User u = existing();
+        u.updateTaste(Set.of(28, 35), Set.of(), Set.of());
+        when(catalog.genres()).thenReturn(List.of());
+
+        service.updateProfile(1L, Set.of(28), Set.of(3L), Set.of());
+        assertThat(u.getFavoriteGenres()).containsExactly(28);
+        assertThat(u.getLikedMovies()).containsExactly(3L);
+
+        service.updateProfile(1L, Set.of(), Set.of(3L), Set.of(4L));
+        assertThat(u.getFavoriteGenres()).isEmpty();
+        assertThat(u.getWatchedMovies()).containsExactly(4L);
     }
 
     @Test

@@ -1,5 +1,6 @@
 package com.watchtogether.movie;
 
+import com.watchtogether.error.ServiceUnavailableException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,6 +22,7 @@ import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.client.ExpectedCount.once;
@@ -172,6 +174,36 @@ class TmdbMovieCatalogTest {
                 .andRespond(withStatus(HttpStatus.NOT_FOUND));
 
         assertThat(catalog.findById(1)).isEmpty();
+    }
+
+    /** 404: removed. A 500 with a body is TMDB's answer for one broken movie, not an outage. */
+    @ParameterizedTest
+    @CsvSource({"404, {}", "500, {}"})
+    void findByIdOrFailIsEmptyWhenOnlyThatMovieHasAProblem(int status, String body) {
+        server.expect(requestTo(startsWith(BASE + "/movie/1"))).andRespond(withStatus(HttpStatus.valueOf(status)).body(body));
+
+        assertThat(catalog.findByIdOrFail(1)).isEmpty();
+    }
+
+    @ParameterizedTest
+    @CsvSource({"401, {}", "429, {}", "500, ''", "503, {}"})
+    void findByIdOrFailFailsWhenTmdbDoesNotServeMovies(int status, String body) {
+        server.expect(requestTo(startsWith(BASE + "/movie/1"))).andRespond(withStatus(HttpStatus.valueOf(status)).body(body));
+
+        assertThatThrownBy(() -> catalog.findByIdOrFail(1)).isInstanceOf(ServiceUnavailableException.class);
+    }
+
+    @Test
+    void findByIdOrFailUsesTheCacheDuringThePauseAndFailsForOtherMovies() {
+        server.expect(requestTo(startsWith(BASE + "/movie/1")))
+                .andRespond(withSuccess(movie(1, "A"), MediaType.APPLICATION_JSON));
+        server.expect(requestTo(startsWith(BASE + "/movie/2"))).andRespond(withException(new IOException("timed out")));
+        catalog.findById(1);
+        assertThat(catalog.findById(2)).isEmpty();
+
+        assertThat(catalog.findByIdOrFail(1)).isPresent();
+        assertThatThrownBy(() -> catalog.findByIdOrFail(3)).isInstanceOf(ServiceUnavailableException.class);
+        server.verify();
     }
 
     @Test

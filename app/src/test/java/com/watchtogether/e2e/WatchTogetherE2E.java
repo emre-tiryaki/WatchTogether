@@ -1,12 +1,16 @@
 package com.watchtogether.e2e;
 
+import com.watchtogether.domain.User;
+import com.watchtogether.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -17,6 +21,9 @@ class WatchTogetherE2E extends BrowserTest {
     private static final String COMEDY = "//*[@id='genres']//label[normalize-space()='Komedi']";
     private static final String MEMBER_NAMES = "#members .name";
     private static final String MEMBER_STATES = "#members .state";
+
+    @Autowired
+    private UserRepository users;
 
     @Test
     void registersLogsOutAndLogsInAgain() {
@@ -74,6 +81,22 @@ class WatchTogetherE2E extends BrowserTest {
         alice.waitForTexts("#watched .title", "Titanic");
         alice.see("#liked-empty");
         alice.waitForTexts("#genres :checked + span", "Komedi");
+    }
+
+    @Test
+    void aMovieTheCatalogCannotLoadStaysSaved() {
+        Browser alice = browser("alice").registered();
+        User user = users.findByUsernameIgnoreCase(alice.username).orElseThrow();
+        user.updateTaste(Set.of(), Set.of(999999L), Set.of());
+        users.save(user);
+        alice.click("#nav-profile");
+        alice.waitForTexts("#liked .title", "Film #999999");
+
+        alice.click(COMEDY);
+        alice.waitForText("#save-status", "Kaydedildi");
+        alice.reload();
+        alice.waitForTexts("#genres :checked + span", "Komedi");
+        alice.waitForTexts("#liked .title", "Film #999999");
     }
 
     @Test

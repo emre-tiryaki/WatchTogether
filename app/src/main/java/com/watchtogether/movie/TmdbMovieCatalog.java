@@ -2,15 +2,20 @@ package com.watchtogether.movie;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.NestedExceptionUtils;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.util.UriBuilder;
 
+import java.io.IOException;
 import java.net.URI;
+import java.time.Duration;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -18,6 +23,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
+import java.util.function.LongSupplier;
 import java.util.stream.Collectors;
 
 /** Catalog backed by the TMDB v3 REST API. Failures degrade to empty results so the app stays up. */
@@ -27,6 +33,8 @@ public class TmdbMovieCatalog implements MovieCatalog {
     public static final int SEARCH_LIMIT = 20;
     public static final int DISCOVER_LIMIT = 40;
     private static final int DISCOVER_PAGES = 2;
+    /** Callers make many calls in a row, some holding a DB lock: they must not wait for a timeout each time. */
+    static final Duration FAILURE_PAUSE = Duration.ofSeconds(5);
 
     private static final Logger log = LoggerFactory.getLogger(TmdbMovieCatalog.class);
 
@@ -53,12 +61,30 @@ public class TmdbMovieCatalog implements MovieCatalog {
     private final String language;
     private final Map<Long, Movie> cache = new ConcurrentHashMap<>();
     private volatile List<Genre> genres;
+    private final LongSupplier nanoTime;
+    /** No request before this {@code nanoTime}. */
+    private volatile long retryAt;
+
+    /** Thrown instead of asking TMDB during the pause. */
+    private static class PausedException extends ResourceAccessException {
+        PausedException() {
+            super("TMDB did not answer a moment ago");
+        }
+    }
 
     /**
      * @param builder RestClient builder (base URL is set here)
      * @param apiKey  TMDB v3 API key, or a v4 read access token (sent as Bearer)
      */
     public TmdbMovieCatalog(RestClient.Builder builder, String baseUrl, String apiKey, String language) {
+        this(builder, baseUrl, apiKey, language, System::nanoTime);
+    }
+
+    /** The clock is a parameter so tests can skip the pause without sleeping. */
+    TmdbMovieCatalog(RestClient.Builder builder, String baseUrl, String apiKey, String language,
+                     LongSupplier nanoTime) {
+        this.nanoTime = nanoTime;
+        this.retryAt = nanoTime.getAsLong();
         this.apiKey = apiKey;
         this.language = language;
         this.bearer = apiKey.startsWith("eyJ");
@@ -81,7 +107,7 @@ public class TmdbMovieCatalog implements MovieCatalog {
             genres = loaded;
             return loaded;
         } catch (RestClientException e) {
-            log.warn("TMDB genre request failed: {}", e.getMessage());
+            logFailure("genre", e);
             return List.of();
         }
     }
@@ -108,7 +134,7 @@ public class TmdbMovieCatalog implements MovieCatalog {
         } catch (HttpClientErrorException.NotFound e) {
             return Optional.empty();
         } catch (RestClientException e) {
-            log.warn("TMDB movie {} request failed: {}", id, e.getMessage());
+            logFailure("movie " + id, e);
             return Optional.empty();
         }
     }
@@ -159,16 +185,40 @@ public class TmdbMovieCatalog implements MovieCatalog {
             }
             return page.results().stream().map(this::remember).toList();
         } catch (RestClientException e) {
-            log.warn("TMDB list request failed: {}", e.getMessage());
+            logFailure("list", e);
             return null;
         }
     }
 
     private <T> T get(Function<UriBuilder, URI> uri, Class<T> type) {
-        return client.get()
-                .uri(b -> uri.apply(withAuth(b)))
-                .retrieve()
-                .body(type);
+        // Compare the difference, not the values: nanoTime may overflow.
+        if (nanoTime.getAsLong() - retryAt < 0) {
+            throw new PausedException();
+        }
+        try {
+            return client.get()
+                    .uri(b -> uri.apply(withAuth(b)))
+                    .retrieve()
+                    .body(type);
+        } catch (RestClientException e) {
+            if (isConnectionFailure(e)) {
+                retryAt = nanoTime.getAsLong() + FAILURE_PAUSE.toNanos();
+            }
+            throw e;
+        }
+    }
+
+    /** Looks at the cause: a timeout in the body is not a ResourceAccessException, and bad JSON is an IOException. */
+    private static boolean isConnectionFailure(RestClientException e) {
+        Throwable cause = NestedExceptionUtils.getMostSpecificCause(e);
+        return cause instanceof IOException && !(cause instanceof JsonProcessingException);
+    }
+
+    /** The failure that started the pause is already logged, so skipped calls stay silent. */
+    private static void logFailure(String request, RestClientException e) {
+        if (!(e instanceof PausedException)) {
+            log.warn("TMDB {} request failed: {}", request, e.getMessage());
+        }
     }
 
     private UriBuilder withAuth(UriBuilder builder) {

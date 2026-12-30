@@ -2,8 +2,11 @@ package com.watchtogether.movie;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -11,6 +14,7 @@ import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.test.web.client.RequestMatcher;
 import org.springframework.web.client.RestClient;
 
+import java.io.IOException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -21,6 +25,7 @@ import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.client.ExpectedCount.once;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.*;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withException;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
@@ -30,12 +35,14 @@ class TmdbMovieCatalogTest {
 
     private MockRestServiceServer server;
     private TmdbMovieCatalog catalog;
+    /** Starts just below the overflow, because nanoTime may have any value. */
+    private long now = Long.MAX_VALUE;
 
     @BeforeEach
     void setUp() {
         RestClient.Builder builder = RestClient.builder();
         server = MockRestServiceServer.bindTo(builder).build();
-        catalog = new TmdbMovieCatalog(builder, BASE, "KEY", "tr-TR");
+        catalog = new TmdbMovieCatalog(builder, BASE, "KEY", "tr-TR", () -> now);
     }
 
     private static RequestMatcher query(String name, String value) {
@@ -225,5 +232,44 @@ class TmdbMovieCatalogTest {
         assertThat(catalog.discover(Set.of(28))).isEmpty();
         assertThat(catalog.similarTo(603)).isEmpty();
         assertThat(catalog.search("x")).isEmpty();
+    }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void unreachableTmdbIsLeftAloneUntilThePauseEnds(CapturedOutput output) {
+        server.expect(once(), requestTo(startsWith(BASE + "/movie/1")))
+                .andRespond(withException(new IOException("timed out")));
+        server.expect(once(), requestTo(startsWith(BASE + "/movie/2")))
+                .andRespond(withSuccess(movie(2, "B"), MediaType.APPLICATION_JSON));
+
+        assertThat(catalog.findById(1)).isEmpty();
+        now += TmdbMovieCatalog.FAILURE_PAUSE.toNanos() - 1;
+        // A request in the pause would fail the test: the mock server throws an AssertionError for it.
+        assertThat(catalog.findById(2)).isEmpty();
+        assertThat(catalog.similarTo(2)).isEmpty();
+        assertThat(catalog.genres()).isEmpty();
+        assertThat(output.getOut().split("request failed", -1)).as("one warning, not one per call").hasSize(2);
+
+        now++;
+        assertThat(catalog.findById(2)).isPresent();
+        server.verify();
+    }
+
+    @Test
+    void answersFromTmdbDoNotStartThePause() {
+        server.expect(requestTo(startsWith(BASE + "/movie/1"))).andRespond(withStatus(HttpStatus.NOT_FOUND));
+        server.expect(requestTo(startsWith(BASE + "/movie/1"))).andRespond(withStatus(HttpStatus.UNAUTHORIZED));
+        server.expect(requestTo(startsWith(BASE + "/movie/1")))
+                .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));
+        server.expect(requestTo(startsWith(BASE + "/movie/1")))
+                .andRespond(withSuccess("{broken", MediaType.APPLICATION_JSON));
+        server.expect(requestTo(startsWith(BASE + "/movie/1")))
+                .andRespond(withSuccess(movie(1, "A"), MediaType.APPLICATION_JSON));
+
+        for (int i = 0; i < 4; i++) {
+            assertThat(catalog.findById(1)).isEmpty();
+        }
+        assertThat(catalog.findById(1)).isPresent();
+        server.verify();
     }
 }

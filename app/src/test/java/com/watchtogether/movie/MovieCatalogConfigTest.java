@@ -16,7 +16,10 @@ import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.util.List;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Function;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.any;
 import static com.github.tomakehurst.wiremock.client.WireMock.anyUrl;
@@ -70,8 +73,10 @@ class MovieCatalogConfigTest {
     @Timeout(value = 10, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void stalledBodyDegradesToEmptyResults() throws IOException {
         // Not WireMock: its dribble delay holds back the headers too.
+        AtomicInteger requests = new AtomicInteger();
         HttpServer stalling = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
         stalling.createContext("/", exchange -> {
+            requests.incrementAndGet();
             exchange.getResponseHeaders().set("Content-Type", "application/json");
             exchange.sendResponseHeaders(200, 100);
             exchange.getResponseBody().write('{');
@@ -79,20 +84,30 @@ class MovieCatalogConfigTest {
         });
         stalling.start();
         try {
-            assertEverythingIsEmpty("http://localhost:" + stalling.getAddress().getPort());
+            String baseUrl = "http://localhost:" + stalling.getAddress().getPort();
+            assertEverythingIsEmpty(baseUrl);
+
+            requests.set(0);
+            tmdbContext(baseUrl).withPropertyValues("tmdb.timeout=100ms").run(c -> {
+                MovieCatalog catalog = c.getBean(MovieCatalog.class);
+                assertThat(catalog.findById(1)).isEmpty();
+                assertThat(catalog.similarTo(1)).isEmpty();
+            });
+            assertThat(requests).as("no second wait right after a timeout").hasValue(1);
         } finally {
             stalling.stop(0);
         }
     }
 
     private void assertEverythingIsEmpty(String baseUrl) {
-        tmdbContext(baseUrl).withPropertyValues("tmdb.timeout=100ms").run(c -> {
-            MovieCatalog catalog = c.getBean(MovieCatalog.class);
-            assertThat(catalog.search("a")).isEmpty();
-            assertThat(catalog.discover(Set.of(28))).isEmpty();
-            assertThat(catalog.similarTo(2)).isEmpty();
-            assertThat(catalog.findById(1)).isEmpty();
-            assertThat(catalog.genres()).isEmpty();
-        });
+        // A new catalog per call: after one timeout a catalog answers without asking TMDB.
+        List<Function<MovieCatalog, Object>> calls = List.of(
+                catalog -> catalog.search("a"),
+                catalog -> catalog.discover(Set.of(28)),
+                catalog -> catalog.similarTo(2),
+                catalog -> catalog.findById(1).stream().toList(),
+                MovieCatalog::genres);
+        calls.forEach(call -> tmdbContext(baseUrl).withPropertyValues("tmdb.timeout=100ms")
+                .run(c -> assertThat(call.apply(c.getBean(MovieCatalog.class))).isEqualTo(List.of())));
     }
 }

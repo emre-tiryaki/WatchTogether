@@ -15,10 +15,12 @@ import com.watchtogether.repository.RoomRepository;
 import com.watchtogether.repository.SwipeRepository;
 import com.watchtogether.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionOperations;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -33,6 +35,8 @@ public class RoomService {
 
     public static final int MIN_MEMBERS_TO_START = 2;
     public static final int DECK_SIZE = 20;
+    /** Each liked movie costs two catalog calls. Enough for two movies of every member in a full room. */
+    public static final int MAX_LIKED_LOOKUPS = 2 * Room.MAX_MEMBERS;
 
     private final RoomRepository rooms;
     private final UserRepository users;
@@ -42,10 +46,11 @@ public class RoomService {
     private final MatchCalculator matcher;
     private final RoomCodeGenerator codes;
     private final RoomEventPublisher events;
+    private final TransactionOperations transaction;
 
     public RoomService(RoomRepository rooms, UserRepository users, SwipeRepository swipes, MovieCatalog catalog,
                        RecommendationEngine engine, MatchCalculator matcher, RoomCodeGenerator codes,
-                       RoomEventPublisher events) {
+                       RoomEventPublisher events, TransactionOperations transaction) {
         this.rooms = rooms;
         this.users = users;
         this.swipes = swipes;
@@ -54,6 +59,7 @@ public class RoomService {
         this.matcher = matcher;
         this.codes = codes;
         this.events = events;
+        this.transaction = transaction;
     }
 
     /** Creates a room in LOBBY; the creator is host and first member. */
@@ -83,9 +89,26 @@ public class RoomService {
         return view;
     }
 
-    /** Host only. Needs MIN_MEMBERS_TO_START members. Builds the deck and moves to SWIPING. */
+    /**
+     * Host only. Needs MIN_MEMBERS_TO_START members. Builds the deck and moves to SWIPING.
+     *
+     * <p>The movie catalog can be slow, so it is asked outside of any transaction: no room lock and no database
+     * connection is held meanwhile. The room can change during that time, so it is read again under the lock and
+     * the deck is built for the members it has then.
+     */
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public RoomView start(String code, long userId) {
-        Room room = lockedRoom(code);
+        List<MemberTaste> tastes = transaction.execute(tx -> tastes(startable(room(code), userId)));
+        List<Movie> candidates = candidates(tastes);
+        List<MemberTaste> newTastes = transaction.execute(tx -> tastes(startable(room(code), userId)));
+        if (!newTastes.equals(tastes)) {
+            // Only once, so that a changing room cannot delay its start forever.
+            candidates.addAll(candidates(newTastes));
+        }
+        return transaction.execute(tx -> startWith(startable(lockedRoom(code), userId), candidates));
+    }
+
+    private Room startable(Room room, long userId) {
         if (!room.isHost(user(userId))) {
             throw new ForbiddenException("Only the host can start the room");
         }
@@ -95,8 +118,11 @@ public class RoomService {
         if (room.getMembers().size() < MIN_MEMBERS_TO_START) {
             throw new ConflictException("At least " + MIN_MEMBERS_TO_START + " members are needed to start");
         }
+        return room;
+    }
 
-        List<Movie> deck = engine.buildDeck(tastes(room), candidates(room), DECK_SIZE);
+    private RoomView startWith(Room room, List<Movie> candidates) {
+        List<Movie> deck = engine.buildDeck(tastes(room), candidates, DECK_SIZE);
         if (deck.isEmpty()) {
             throw new ConflictException("No movies available for this group");
         }
@@ -174,19 +200,34 @@ public class RoomService {
                 .toList();
     }
 
-    private List<Movie> candidates(Room room) {
-        Set<Integer> genres = new HashSet<>();
-        Set<Long> liked = new HashSet<>();
-        for (RoomMember member : room.getMembers()) {
-            genres.addAll(member.getUser().getFavoriteGenres());
-            liked.addAll(member.getUser().getLikedMovies());
-        }
+    private List<Movie> candidates(List<MemberTaste> tastes) {
+        Set<Integer> genres = tastes.stream().flatMap(t -> t.genres().stream()).collect(Collectors.toSet());
         List<Movie> candidates = new ArrayList<>(catalog.discover(genres));
-        for (long id : liked) {
+        for (long id : likedToLookUp(tastes)) {
             catalog.findById(id).ifPresent(candidates::add);
             candidates.addAll(catalog.similarTo(id));
         }
         return candidates;
+    }
+
+    /** At most MAX_LIKED_LOOKUPS movies: those liked by most members first, then the members take turns. */
+    private static List<Long> likedToLookUp(List<MemberTaste> tastes) {
+        List<List<Long>> likes = tastes.stream().map(t -> t.liked().stream().sorted().toList()).toList();
+        int longest = likes.stream().mapToInt(List::size).max().orElse(0);
+        Map<Long, Integer> likers = new LinkedHashMap<>();
+        for (int turn = 0; turn < longest; turn++) {
+            for (List<Long> liked : likes) {
+                if (turn < liked.size()) {
+                    likers.merge(liked.get(turn), 1, Integer::sum);
+                }
+            }
+        }
+        // The sort is stable, so movies with equally many likers stay in turn order.
+        return likers.entrySet().stream()
+                .sorted(Map.Entry.<Long, Integer>comparingByValue().reversed())
+                .limit(MAX_LIKED_LOOKUPS)
+                .map(Map.Entry::getKey)
+                .toList();
     }
 
     private Set<Long> swipedBy(Room room, long userId) {

@@ -16,8 +16,11 @@ import com.watchtogether.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.springframework.transaction.support.TransactionOperations;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -50,7 +53,7 @@ class RoomServiceTest {
     @BeforeEach
     void setUp() {
         service = new RoomService(rooms, users, swipes, catalog, new RecommendationEngine(), new MatchCalculator(),
-                codes, published::add);
+                codes, published::add, TransactionOperations.withoutTransaction());
 
         alice = user(1, "alice");
         bob = user(2, "bob");
@@ -245,6 +248,44 @@ class RoomServiceTest {
             verify(catalog).discover(argThat((Collection<Integer> g) -> g.containsAll(Set.of(28, 35, 18))));
             verify(catalog).similarTo(5L);
             verify(catalog).findById(5L);
+        }
+
+        @Test
+        void looksUpALimitedNumberOfLikedMovies() {
+            Set<Long> aliceLikes = LongStream.rangeClosed(1, 100).boxed().collect(Collectors.toSet());
+            alice.updateTaste(Set.of(), aliceLikes, Set.of());
+            bob.updateTaste(Set.of(), Set.of(100L, 200L), Set.of());
+            roomWith(alice, bob);
+
+            service.start(CODE, alice.getId());
+
+            verify(catalog, times(RoomService.MAX_LIKED_LOOKUPS)).similarTo(anyLong());
+            verify(catalog, times(RoomService.MAX_LIKED_LOOKUPS)).findById(anyLong());
+            verify(catalog).similarTo(100L); // liked by both
+            verify(catalog).similarTo(200L); // one member with many likes must not push out the others
+        }
+
+        @Test
+        void aStartThatCannotSucceedMakesNoCatalogCalls() {
+            roomWith(alice);
+
+            assertThatThrownBy(() -> service.start(CODE, alice.getId())).isInstanceOf(ConflictException.class);
+            verifyNoInteractions(catalog);
+        }
+
+        @Test
+        void fetchesMoviesAgainOnlyOnceWhenTastesKeepChanging() {
+            roomWith(alice, bob);
+            AtomicLong nextWatched = new AtomicLong(30);
+            when(catalog.discover(anyCollection())).thenAnswer(inv -> {
+                bob.getWatchedMovies().add(nextWatched.getAndDecrement());
+                return new ArrayList<>(movies.values());
+            });
+
+            service.start(CODE, alice.getId());
+
+            verify(catalog, times(2)).discover(anyCollection());
+            assertThat(storedRooms.get(CODE).getDeck()).startsWith(28L);
         }
 
         @Test

@@ -23,6 +23,7 @@ import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfAuthenticationStrategy;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 import java.util.List;
 
@@ -56,11 +57,20 @@ public class SecurityConfig {
         return CookieCsrfTokenRepository.withHttpOnlyFalse();
     }
 
+    @Bean
+    public CsrfTokenRequestAttributeHandler csrfTokenRequestHandler() {
+        CsrfTokenRequestAttributeHandler handler = new CsrfTokenRequestAttributeHandler();
+        // Null opts out of deferred tokens: every request loads the token, which is what writes the cookie.
+        handler.setCsrfRequestAttributeName(null);
+        return handler;
+    }
+
     /** Run by AuthController at login: new session id against session fixation, and a new CSRF token. */
     @Bean
-    public SessionAuthenticationStrategy sessionAuthenticationStrategy(CsrfTokenRepository csrfTokens) {
+    public SessionAuthenticationStrategy sessionAuthenticationStrategy(
+            CsrfTokenRepository csrfTokens, CsrfTokenRequestAttributeHandler csrfHandler) {
         CsrfAuthenticationStrategy newCsrfToken = new CsrfAuthenticationStrategy(csrfTokens);
-        newCsrfToken.setRequestHandler(new SpaCsrfTokenRequestHandler());
+        newCsrfToken.setRequestHandler(csrfHandler);
         return new CompositeSessionAuthenticationStrategy(
                 List.of(new ChangeSessionIdAuthenticationStrategy(), newCsrfToken));
     }
@@ -73,12 +83,13 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, ObjectMapper json, CsrfTokenRepository csrfTokens,
+                                           CsrfTokenRequestAttributeHandler csrfHandler,
                                            SecurityContextRepository contexts) throws Exception {
         JsonSecurityErrors errors = new JsonSecurityErrors(json);
         return http
                 .csrf(csrf -> csrf
                         .csrfTokenRepository(csrfTokens)
-                        .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler()))
+                        .csrfTokenRequestHandler(csrfHandler))
                 .securityContext(context -> context.securityContextRepository(contexts))
                 .requestCache(RequestCacheConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth

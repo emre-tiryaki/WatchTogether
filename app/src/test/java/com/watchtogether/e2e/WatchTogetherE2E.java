@@ -11,6 +11,8 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.LongStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -97,6 +99,23 @@ class WatchTogetherE2E extends BrowserTest {
         alice.reload();
         alice.waitForTexts("#genres :checked + span", "Komedi");
         alice.waitForTexts("#liked .title", "Film #999999");
+    }
+
+    @Test
+    void aRefusedChangeIsUndoneAndDoesNotBlockTheLogout() {
+        Browser alice = browser("alice").registered();
+        User user = users.findByUsernameIgnoreCase(alice.username).orElseThrow();
+        user.updateTaste(Set.of(), LongStream.range(900000, 900100).boxed().collect(Collectors.toSet()), Set.of());
+        users.save(user);
+        alice.click("#nav-profile");
+        alice.type("#movie-search", "matrix");
+        alice.click("//*[@id='search-results']//button[normalize-space()='Beğendim']");
+        alice.waitForText("#profile-error", "Bir listeye en fazla 100 film ekleyebilirsin");
+        assertThat(alice.texts("#liked .title")).hasSize(100).doesNotContain("The Matrix");
+
+        alice.click("#logout");
+
+        alice.see("#login-form");
     }
 
     @Test
@@ -298,6 +317,20 @@ class WatchTogetherE2E extends BrowserTest {
         alice.reload();
         alice.see("#genres");
         assertThat(alice.texts("#genres :checked + span")).isEmpty();
+    }
+
+    @Test
+    void aLateRoomDoesNotReplaceTheOpenProfile() {
+        Browser alice = browser("alice").registered();
+        alice.hold("/api/rooms");
+        alice.click("#create-form button");
+        alice.waitUntilHeld();
+        alice.click("#nav-profile");
+        alice.see("#genres");
+
+        alice.release();
+
+        assertThat(alice.run("return location.hash")).isEqualTo("#/profile");
     }
 
     @Test

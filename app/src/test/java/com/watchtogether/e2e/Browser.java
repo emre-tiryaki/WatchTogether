@@ -51,7 +51,7 @@ class Browser implements AutoCloseable {
             const realFetch = window.fetch;
             window.fetch = async (url, options) => {
               if (window.failing && url.includes(window.failing)) return new Response("{}", { status: 503 });
-              const held = window.holding && url.endsWith(window.holding) && options?.method === "GET";
+              const held = window.holding && url.endsWith(window.holding);
               if (held) window.holding = null;
               const response = await realFetch(url, options);
               if (held) {
@@ -184,7 +184,7 @@ class Browser implements AutoCloseable {
         see("#home");
     }
 
-    /** Keeps back the answer to the next GET of this path until release(). */
+    /** Keeps back the answer to the next request of this path until release(). */
     void hold(String path) {
         run("window.holding = '" + path + "'");
     }

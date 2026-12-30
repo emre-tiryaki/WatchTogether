@@ -4,6 +4,7 @@ import com.watchtogether.domain.User;
 import com.watchtogether.error.BadRequestException;
 import com.watchtogether.error.ConflictException;
 import com.watchtogether.error.NotFoundException;
+import com.watchtogether.error.ServiceUnavailableException;
 import com.watchtogether.movie.Genre;
 import com.watchtogether.movie.Movie;
 import com.watchtogether.movie.MovieCatalog;
@@ -166,6 +167,31 @@ class UserServiceTest {
 
         assertThatThrownBy(() -> service.updateProfile(1L, Set.of(28, 99999), Set.of(), Set.of()))
                 .isInstanceOf(BadRequestException.class);
+    }
+
+    @Test
+    void newGenresAreUnavailableWhileTheGenreListIsMissing() {
+        existing();
+        when(catalog.genres()).thenReturn(List.of());
+
+        assertThatThrownBy(() -> service.updateProfile(1L, Set.of(28), Set.of(), Set.of()))
+                .isInstanceOf(ServiceUnavailableException.class);
+        verify(users, never()).save(any());
+    }
+
+    @Test
+    void savedGenresAndMoviesCanBeUpdatedWhileTheGenreListIsMissing() {
+        User u = existing();
+        u.updateTaste(Set.of(28, 35), Set.of(), Set.of());
+        when(catalog.genres()).thenReturn(List.of());
+
+        service.updateProfile(1L, Set.of(28), Set.of(3L), Set.of());
+        assertThat(u.getFavoriteGenres()).containsExactly(28);
+        assertThat(u.getLikedMovies()).containsExactly(3L);
+
+        service.updateProfile(1L, Set.of(), Set.of(3L), Set.of(4L));
+        assertThat(u.getFavoriteGenres()).isEmpty();
+        assertThat(u.getWatchedMovies()).containsExactly(4L);
     }
 
     @Test

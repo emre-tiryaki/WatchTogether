@@ -4,6 +4,7 @@ import com.watchtogether.domain.User;
 import com.watchtogether.error.BadRequestException;
 import com.watchtogether.error.ConflictException;
 import com.watchtogether.error.NotFoundException;
+import com.watchtogether.error.ServiceUnavailableException;
 import com.watchtogether.movie.Genre;
 import com.watchtogether.movie.Movie;
 import com.watchtogether.movie.MovieCatalog;
@@ -65,22 +66,38 @@ public class UserService {
         return view(user(userId));
     }
 
-    /** Replaces the user's taste. 400 on unknown genres, invalid movie ids or too many entries. */
+    /**
+     * Replaces the user's taste. 400 on unknown genres, invalid movie ids or too many entries, 503 when new genres
+     * cannot be checked because the catalog is down.
+     */
     public ProfileView updateProfile(long userId, Set<Integer> genres, Set<Long> liked, Set<Long> watched) {
         User user = user(userId);
         Set<Integer> genreIds = genres == null ? Set.of() : genres;
         Set<Long> likedIds = liked == null ? Set.of() : liked;
         Set<Long> watchedIds = watched == null ? Set.of() : watched;
 
-        Set<Integer> known = catalog.genres().stream().map(Genre::id).collect(Collectors.toSet());
-        if (genreIds.size() > MAX_GENRES || !known.containsAll(genreIds)) {
+        if (genreIds.size() > MAX_GENRES) {
             throw new BadRequestException("Unknown genre");
+        }
+        // Saved genres were checked before, so they need no catalog.
+        if (!user.getFavoriteGenres().containsAll(genreIds)) {
+            validateGenres(genreIds);
         }
         validateMovies(likedIds);
         validateMovies(watchedIds);
 
         user.updateTaste(genreIds, likedIds, watchedIds);
         return view(users.save(user));
+    }
+
+    private void validateGenres(Set<Integer> ids) {
+        Set<Integer> known = catalog.genres().stream().map(Genre::id).collect(Collectors.toSet());
+        if (known.isEmpty()) {
+            throw new ServiceUnavailableException("Genres cannot be checked right now, try again later");
+        }
+        if (!known.containsAll(ids)) {
+            throw new BadRequestException("Unknown genre");
+        }
     }
 
     private static void validateMovies(Collection<Long> ids) {

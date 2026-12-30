@@ -7,7 +7,10 @@ function blankPoster(movie) {
 /** The poster, or the title on a plain ground when there is none or it does not load. */
 export function poster(movie) {
   if (!movie.posterUrl?.startsWith("https://")) return blankPoster(movie);
-  const image = el("img", { className: "poster", src: movie.posterUrl, alt: "", draggable: false });
+  // The profile can show 200 posters. `loading` only works when it is set before `src`.
+  const image = el("img", {
+    className: "poster", loading: "lazy", src: movie.posterUrl, alt: "", draggable: false,
+  });
   image.onerror = () => image.replaceWith(blankPoster(movie));
   return image;
 }

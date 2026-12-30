@@ -102,6 +102,12 @@
                         <exclude>**/*IT.java</exclude>
                         <exclude>**/*E2E.java</exclude>
                     </excludes>
+                    <!-- Tests must never reach the developer's own database. -->
+                    <excludedEnvironmentVariables>
+                        <excludedEnvironmentVariable>DATABASE_URL</excludedEnvironmentVariable>
+                        <excludedEnvironmentVariable>DATABASE_USER</excludedEnvironmentVariable>
+                        <excludedEnvironmentVariable>DATABASE_PASSWORD</excludedEnvironmentVariable>
+                    </excludedEnvironmentVariables>
                 </configuration>
             </plugin>
             <plugin>
@@ -111,6 +117,12 @@
                     <includes>
                         <include>**/*IT.java</include>
                     </includes>
+                    <!-- Tests must never reach the developer's own database. -->
+                    <excludedEnvironmentVariables>
+                        <excludedEnvironmentVariable>DATABASE_URL</excludedEnvironmentVariable>
+                        <excludedEnvironmentVariable>DATABASE_USER</excludedEnvironmentVariable>
+                        <excludedEnvironmentVariable>DATABASE_PASSWORD</excludedEnvironmentVariable>
+                    </excludedEnvironmentVariables>
                 </configuration>
                 <executions>
                     <execution>

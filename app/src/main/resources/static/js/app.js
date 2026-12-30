@@ -3,7 +3,6 @@ import { $, onSubmit, whileBusy } from "./dom.js";
 import { openProfile, profileSaved } from "./profile.js";
 import { openRoom } from "./room.js";
 
-const MAX_PASSWORD_BYTES = 72;
 const CODE = /^[a-z0-9]{6}$/i;
 
 /** Null when nobody is logged in, undefined until the server has told. */
@@ -140,13 +139,7 @@ async function checkLogin() {
 
 watchLogin({ user: () => user, loginChanged });
 onSubmit($("#login-form"), (fields) => enter(fields, login));
-onSubmit($("#register-form"), (fields) => {
-  // The server hashes bytes, and letters such as ş or ı take two.
-  if (new TextEncoder().encode(fields.password.value).length > MAX_PASSWORD_BYTES) {
-    throw new Error("Parola çok uzun. Türkçe harfler ve emojiler birden çok karakter sayılır.");
-  }
-  return enter(fields, register);
-});
+onSubmit($("#register-form"), (fields) => enter(fields, register));
 onSubmit($("#join-form"), async (fields) => {
   const code = fields.code.value.trim().toUpperCase();
   if (!CODE.test(code)) throw new Error("Oda kodu 6 harf ve rakamdan oluşur.");

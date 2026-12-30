@@ -6,7 +6,7 @@ const MESSAGES = [
   [/^Login is unavailable/, "Şu anda giriş yapılamıyor. Biraz sonra tekrar dene."],
   [/^Username is already taken/, "Bu kullanıcı adı alınmış. Başka bir ad dene."],
   [/^Username must be/, "Kullanıcı adı 3-20 karakter olmalı ve yalnızca İngilizce harf, rakam veya _ içermeli."],
-  [/^Password must be .*byte/i, "Parola çok uzun. Daha kısa bir parola seç."],
+  [/^Password must be .*byte/i, "Parola çok uzun. Türkçe harfler ve emojiler birden çok karakter sayılır."],
   [/^Password must be/, "Parola 6-72 karakter olmalı."],
   [/^Room not found/, "Bu kodla bir oda yok. Kodu kontrol et."],
   [/^Room is full/, "Bu oda dolu."],

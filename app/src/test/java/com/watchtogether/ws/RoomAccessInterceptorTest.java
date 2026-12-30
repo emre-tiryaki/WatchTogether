@@ -7,15 +7,20 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.http.server.ServletServerHttpRequest;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
 import org.springframework.messaging.MessageDeliveryException;
 import org.springframework.messaging.simp.stomp.StompCommand;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.messaging.support.MessageBuilder;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 
 import java.security.Principal;
+import java.util.HashMap;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -31,6 +36,8 @@ class RoomAccessInterceptorTest {
 
     private final RoomRepository rooms = mock(RoomRepository.class);
     private final RoomAccessInterceptor interceptor = new RoomAccessInterceptor(rooms);
+    private final MockHttpSession session = new MockHttpSession();
+    private final Map<String, Object> socketAttributes = handshake(session.getId());
 
     @Test
     void aMemberMaySubscribe() {
@@ -51,6 +58,41 @@ class RoomAccessInterceptorTest {
         allowEveryRoom();
 
         assertRejected(frame(StompCommand.SUBSCRIBE, TOPIC, null));
+    }
+
+    @Test
+    void aSocketMayNotSubscribeAfterItsLoginSessionEnded() {
+        allowEveryRoom();
+
+        session.invalidate();
+
+        assertRejected(frame(StompCommand.SUBSCRIBE, TOPIC, ALICE));
+    }
+
+    @Test
+    void aSocketMayNotSubscribeAfterAnotherLoginInItsSession() {
+        allowEveryRoom();
+
+        session.changeSessionId();
+
+        assertRejected(frame(StompCommand.SUBSCRIBE, TOPIC, ALICE));
+    }
+
+    /** The session already has its new id when the handshake is seen, but the user is still the previous one. */
+    @Test
+    void aSocketMayNotSubscribeWhenAnotherLoginCameDuringItsHandshake() {
+        allowEveryRoom();
+        socketAttributes.putAll(handshake("id-before-the-login"));
+
+        assertRejected(frame(StompCommand.SUBSCRIBE, TOPIC, ALICE));
+    }
+
+    @Test
+    void aSocketWithoutALoginSessionMayNotSubscribe() {
+        allowEveryRoom();
+        socketAttributes.clear();
+
+        assertRejected(frame(StompCommand.SUBSCRIBE, TOPIC, ALICE));
     }
 
     @ParameterizedTest
@@ -100,12 +142,22 @@ class RoomAccessInterceptorTest {
                 .hasMessage("Not allowed");
     }
 
-    private static Message<byte[]> frame(StompCommand command, String destination, Principal user) {
+    private Map<String, Object> handshake(String requestedSessionId) {
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.setSession(session);
+        request.setRequestedSessionId(requestedSessionId);
+        Map<String, Object> attributes = new HashMap<>();
+        new LoginSession.Recorder().beforeHandshake(new ServletServerHttpRequest(request), null, null, attributes);
+        return attributes;
+    }
+
+    private Message<byte[]> frame(StompCommand command, String destination, Principal user) {
         StompHeaderAccessor headers = StompHeaderAccessor.create(command);
         if (destination != null) {
             headers.setDestination(destination);
         }
         headers.setUser(user);
+        headers.setSessionAttributes(socketAttributes);
         return MessageBuilder.createMessage(new byte[0], headers.getMessageHeaders());
     }
 

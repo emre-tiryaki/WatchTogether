@@ -43,7 +43,7 @@ class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/ws");
+        registry.addEndpoint("/ws").addInterceptors(new LoginSession.Recorder());
     }
 
     /** The broker drops a client that agreed to send heartbeats and is silent for three intervals. */

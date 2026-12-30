@@ -110,8 +110,12 @@ function goHome() {
   route();
 }
 
-/** Changes the address, which opens the room. */
-function goToRoom(code) {
+/** Waits for a new or joined room and opens it, unless the user has gone to another screen meanwhile. */
+async function goToRoom(request) {
+  const number = visit;
+  const { code } = await request;
+  if (number !== visit) return;
+  $("#join-form").reset();
   location.hash = `#/room/${code}`;
 }
 
@@ -143,11 +147,9 @@ onSubmit($("#register-form"), (fields) => enter(fields, register));
 onSubmit($("#join-form"), async (fields) => {
   const code = fields.code.value.trim().toUpperCase();
   if (!CODE.test(code)) throw new Error("Oda kodu 6 harf ve rakamdan oluşur.");
-  await api("POST", `/rooms/${code}/join`);
-  fields.code.value = "";
-  goToRoom(code);
+  await goToRoom(api("POST", `/rooms/${code}/join`));
 });
-onSubmit($("#create-form"), async () => goToRoom((await api("POST", "/rooms")).code));
+onSubmit($("#create-form"), () => goToRoom(api("POST", "/rooms")));
 for (const name of ["login", "register"]) {
   $(`#show-${name}`).onclick = () => {
     showForm(name);

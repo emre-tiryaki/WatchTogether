@@ -1,2 +1,46 @@
 # WatchTogether
 Group movie finder
+
+## Run
+
+Needs JDK 17.
+
+```bash
+./mvnw -B package
+java -jar app/target/watchtogether.jar   # http://localhost:8080
+```
+
+By default the data is in an in-memory H2 database and is lost on restart. To keep it, use PostgreSQL. With Docker:
+
+```bash
+docker compose up -d --wait
+export DATABASE_URL=jdbc:postgresql://localhost:5432/watchtogether
+export DATABASE_USER=watchtogether
+export DATABASE_PASSWORD=watchtogether
+java -jar app/target/watchtogether.jar
+```
+
+If port 5432 is taken, set `POSTGRES_PORT` for `docker compose` and use the same port in `DATABASE_URL`.
+Flyway creates the tables when the app starts.
+
+## Environment variables
+
+All are optional.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DATABASE_URL` | in-memory H2 | JDBC URL |
+| `DATABASE_USER` | `sa` | Database user |
+| `DATABASE_PASSWORD` | empty | Database password |
+| `TMDB_API_KEY` | empty | TMDB key. Without it the app uses the bundled movie list |
+| `TMDB_BASE_URL` | `https://api.themoviedb.org/3` | TMDB address |
+| `TMDB_LANGUAGE` | `tr-TR` | Language of the movie data |
+| `PORT` | `8080` | HTTP port |
+| `GIT_COMMIT` | `local` | Commit id of the build. `RENDER_GIT_COMMIT` wins when set |
+
+## Test
+
+```bash
+./mvnw -B test     # unit tests
+./mvnw -B verify   # unit and integration tests, needs Docker
+```

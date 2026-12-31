@@ -32,6 +32,7 @@ class WatchTogetherE2E extends BrowserTest {
     private static final String WATCHED = "[data-choice=WATCHED]";
     private static final String NO = "[data-choice=NO]";
     private static final String COMEDY = "//*[@id='genres']//label[normalize-space()='Komedi']";
+    private static final String WELCOME_WESTERN = "//*[@id='welcome-genres']//label[normalize-space()='Vahşi Batı']";
     private static final String MEMBER_NAMES = "#members .name";
     private static final String MEMBER_STATES = "#members .state";
 
@@ -77,6 +78,65 @@ class WatchTogetherE2E extends BrowserTest {
         alice.waitForText("#register-form .error", "Parola 6-72 karakter olmalı");
         alice.submitCredentials("#register-form", "somebody", "ş".repeat(37)); // 74 bytes
         alice.waitForText("#register-form .error", "Parola çok uzun");
+    }
+
+    @Test
+    void aNewUserTellsTheirTaste() {
+        Browser alice = browser("alice").askedForTaste();
+        alice.click(WELCOME_WESTERN);
+        alice.click("#welcome-genres-step button:not([type])");
+        alice.see("#welcome-movies li");
+        assertThat(alice.texts("#welcome-movies .title"))
+                .containsExactlyInAnyOrder("The Good, the Bad and the Ugly", "Django Unchained");
+
+        alice.click(welcomeButton("Django Unchained", "Beğendim"));
+        alice.click(welcomeButton("The Good, the Bad and the Ugly", "İzledim"));
+        alice.waitForText("#welcome-status", "2 film");
+        alice.click("#welcome-more");
+        alice.see("#welcome-movies [aria-pressed=true]");
+        alice.click("#welcome-movies-step button:not([type])");
+
+        alice.see("#home");
+        alice.click("#nav-profile");
+        alice.waitForTexts("#genres :checked + span", "Vahşi Batı");
+        alice.waitForTexts("#liked .title", "Django Unchained");
+        alice.waitForTexts("#watched .title", "The Good, the Bad and the Ugly");
+    }
+
+    @Test
+    void theTasteIsAskedOnlyAfterTheRegistration() {
+        Browser alice = browser("alice").registered();
+        alice.click("#logout");
+        alice.submitCredentials("#login-form", alice.username, Browser.PASSWORD);
+        alice.see("#home");
+    }
+
+    @Test
+    void chosenGenresAreKeptWhenTheMoviesAreSkipped() {
+        Browser alice = browser("alice").askedForTaste();
+        alice.click(WELCOME_WESTERN);
+        alice.click("#welcome-genres-step button:not([type])");
+        alice.click("#welcome-movies-step [data-skip]");
+
+        alice.see("#home");
+        alice.click("#nav-profile");
+        alice.waitForTexts("#genres :checked + span", "Vahşi Batı");
+    }
+
+    @Test
+    void theTasteCanBeSentAgainAfterAFailure() {
+        Browser alice = browser("alice").askedForTaste();
+        alice.click(WELCOME_WESTERN);
+        alice.run("window.failing = '/api/profile'");
+        alice.click("#welcome-genres-step button:not([type])");
+        alice.waitForText("#welcome-genres-step .error", "Film servisi şu anda yanıt vermiyor");
+
+        alice.run("window.failing = '/suggestions'");
+        alice.click("#welcome-genres-step button:not([type])");
+        alice.waitForText("#welcome-status", "Film servisi şu anda yanıt vermiyor");
+        alice.run("window.failing = null");
+        alice.click("#welcome-more");
+        alice.see("#welcome-movies li");
     }
 
     @Test
@@ -211,6 +271,8 @@ class WatchTogetherE2E extends BrowserTest {
     @Test
     void genresAreLoadedAgainAfterAnEmptyList() {
         Browser alice = browser("alice").registered();
+        alice.reload(); // Forgets the genres that the questions after the registration have loaded.
+        alice.see("#home");
         alice.run("""
                 window.realFetch = window.fetch;
                 window.fetch = (url, options) => url.includes("/genres")
@@ -565,6 +627,11 @@ class WatchTogetherE2E extends BrowserTest {
         bob.waitForText("#invite-note", code);
         bob.click("#show-register");
         bob.submitCredentials("#register-form", bob.username, Browser.PASSWORD);
+        bob.see("#welcome-genres-step");
+        // Bob is in the room already, so a start does not shut out a slow answer.
+        alice.waitForTexts(MEMBER_NAMES, alice.username, bob.username);
+        bob.reload();
+        bob.skipTaste();
 
         bob.waitForTexts(MEMBER_NAMES, alice.username, bob.username);
         alice.waitForTexts(MEMBER_NAMES, alice.username, bob.username);
@@ -828,6 +895,11 @@ class WatchTogetherE2E extends BrowserTest {
         host.click("#start");
         host.see(TITLE);
         guest.see(TITLE);
+    }
+
+    private static String welcomeButton(String title, String text) {
+        return "//*[@id='welcome-movies']/li[.//*[normalize-space()='" + title + "']]//button[normalize-space()='"
+                + text + "']";
     }
 
     /** Votes in a new room with two movies until the result is there. Returns the only movie somebody wants. */

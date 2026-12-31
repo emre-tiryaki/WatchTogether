@@ -95,6 +95,36 @@
       </div>
     </section>
 
+    <section id="screen-welcome" class="profile" hidden>
+      <div class="profile-head">
+        <h1 tabindex="-1">Zevkini tanıyalım</h1>
+        <p>Odalardaki öneriler buna göre seçilir. Sonra zevk profilinden değiştirebilirsin.</p>
+      </div>
+      <form id="welcome-genres-step" novalidate>
+        <fieldset>
+          <legend><h2>1 / 2: Hangi türleri seversin?</h2></legend>
+          <div id="welcome-genres" class="chips"></div>
+        </fieldset>
+        <p class="error" role="alert"></p>
+        <div class="actions">
+          <button>Devam et</button>
+          <button type="button" class="quiet" data-skip>Şimdilik geç</button>
+        </div>
+      </form>
+      <form id="welcome-movies-step" novalidate hidden>
+        <h2 id="welcome-movies-title" tabindex="-1">2 / 2: Hangi filmleri biliyorsun?</h2>
+        <p class="hint">İzledim dediğin filmler odalarda önerilmez.</p>
+        <p id="welcome-status" class="hint" role="status"></p>
+        <ul id="welcome-movies" class="picks"></ul>
+        <button type="button" id="welcome-more" class="quiet">Başka filmler göster</button>
+        <p class="error" role="alert"></p>
+        <div class="actions">
+          <button>Bitir</button>
+          <button type="button" class="quiet" data-skip>Şimdilik geç</button>
+        </div>
+      </form>
+    </section>
+
     <section id="screen-profile" class="profile" hidden>
       <div class="profile-head">
         <h1 tabindex="-1">Zevk profilim</h1>

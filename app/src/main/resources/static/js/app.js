@@ -3,6 +3,7 @@ import { $, onSubmit, whileBusy } from "./dom.js";
 import { openProfile, profileSaved } from "./profile.js";
 import { openRoom } from "./room.js";
 import { showRooms } from "./rooms.js";
+import { openWelcome } from "./welcome.js";
 
 const CODE = /^[a-z0-9]{6}$/i;
 
@@ -29,7 +30,7 @@ function fail(error, retry) {
   show("error", "Bir sorun çıktı");
 }
 
-/** The address decides the screen: #/room/CODE, #/profile, or the home screen. */
+/** The address decides the screen: #/room/CODE, #/profile, #/welcome or #/welcome/CODE, or the home screen. */
 async function route() {
   leave();
   leave = () => {};
@@ -85,6 +86,21 @@ async function route() {
     } catch (error) {
       if (current()) fail(error, route);
     }
+  } else if (page === "welcome") {
+    show("loading");
+    try {
+      await openWelcome(user, {
+        current,
+        loginChanged,
+        done: () => {
+          history.replaceState(null, "", CODE.test(code) ? `#/room/${code}` : "#/");
+          route();
+        },
+      });
+      if (current()) show("welcome", "Zevkini tanıyalım");
+    } catch (error) {
+      if (current()) fail(error, route);
+    }
   } else {
     showLanding();
   }
@@ -135,6 +151,17 @@ async function enter(credentials, action) {
   route();
 }
 
+/** Creates the account and asks for the taste before the user goes on to the home screen or the room of the invite. */
+async function signUp(username, password) {
+  const created = await register(username, password);
+  const [, page, code] = location.hash.split("/");
+  const invited = page === "room" && CODE.test(code);
+  // Joins now, because nobody can join once the host has started. The room screen joins again and shows any failure.
+  if (invited) api("POST", `/rooms/${code.toUpperCase()}/join`, undefined, created).catch(() => {});
+  history.replaceState(null, "", invited ? `#/welcome/${code}` : "#/welcome");
+  return created;
+}
+
 /** Another tab can have switched the user while this one was in the background. */
 async function checkLogin() {
   const shown = user;
@@ -147,7 +174,7 @@ async function checkLogin() {
 
 watchLogin({ user: () => user, loginChanged });
 onSubmit($("#login-form"), (fields) => enter(fields, login));
-onSubmit($("#register-form"), (fields) => enter(fields, register));
+onSubmit($("#register-form"), (fields) => enter(fields, signUp));
 onSubmit($("#join-form"), async (fields) => {
   const code = fields.code.value.trim().toUpperCase();
   if (!CODE.test(code)) throw new Error("Oda kodu 6 harf ve rakamdan oluşur.");

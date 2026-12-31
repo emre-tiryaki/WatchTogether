@@ -193,6 +193,15 @@ legend { padding: 0; margin-bottom: .75rem; }
 .movies .seat { justify-self: center; }
 .movies button.quiet { padding: .3rem 0; }
 
+/* Questions for a new user */
+#screen-welcome form { display: grid; gap: 1.25rem; justify-items: start; }
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.75rem 1.25rem; width: 100%; }
+.picks li { display: grid; gap: .3rem; align-content: start; }
+.picks .poster { border-radius: 6px; }
+.picks .poster.blank { font-size: 1.25rem; line-height: 1.05; }
+.picks .title { font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.picks .actions { gap: .5rem; margin-top: .2rem; }
+
 /* Room */
 .room { align-content: start; display: grid; min-width: 0; }
 .room-head {

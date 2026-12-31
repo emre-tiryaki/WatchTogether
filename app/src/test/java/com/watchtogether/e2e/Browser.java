@@ -95,13 +95,25 @@ class Browser implements AutoCloseable {
         driver.navigate().refresh();
     }
 
-    /** Opens the start page, creates the account and ends on the home screen. */
+    /** Opens the start page, creates the account and ends on the home screen, without telling any taste. */
     Browser registered() {
+        askedForTaste();
+        skipTaste();
+        see("#home");
+        return this;
+    }
+
+    /** Opens the start page, creates the account and ends on the questions about the taste. */
+    Browser askedForTaste() {
         open("/");
         click("#show-register");
         submitCredentials("#register-form", username, PASSWORD);
-        see("#home");
+        see("#welcome-genres-step");
         return this;
+    }
+
+    void skipTaste() {
+        click("#welcome-genres-step [data-skip]");
     }
 
     void submitCredentials(String form, String name, String password) {
@@ -181,6 +193,7 @@ class Browser implements AutoCloseable {
         click("#show-register");
         submitCredentials("#register-form", name, PASSWORD);
         waitForText("#current-user", name);
+        skipTaste();
         see("#home");
     }
 

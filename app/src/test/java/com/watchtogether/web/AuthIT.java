@@ -1,6 +1,7 @@
 package com.watchtogether.web;
 
 import com.watchtogether.repository.UserRepository;
+import com.watchtogether.security.LoginThrottle;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -134,6 +135,17 @@ class AuthIT {
         expectError(send(LOGIN, body, session), 401, "Unauthorized", LOGIN);
 
         mvc.perform(get(ME).session(session)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void guessingAPasswordIsStopped() throws Exception {
+        register("guess_me");
+        for (int i = 0; i < LoginThrottle.MAX_FAILURES; i++) {
+            send(LOGIN, credentials("guess_me", "wrong-" + i), new MockHttpSession()).andExpect(status().isUnauthorized());
+        }
+
+        expectError(send(LOGIN, credentials("guess_me", "secret1"), new MockHttpSession()),
+                429, "Too Many Requests", LOGIN);
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.watchtogether.web;
 
 import com.watchtogether.security.AppUserPrincipal;
+import com.watchtogether.security.LoginThrottle;
 import com.watchtogether.user.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -38,13 +39,16 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final SessionAuthenticationStrategy sessionStrategy;
     private final SecurityContextRepository contexts;
+    private final LoginThrottle throttle;
 
     public AuthController(UserService users, AuthenticationManager authenticationManager,
-                          SessionAuthenticationStrategy sessionStrategy, SecurityContextRepository contexts) {
+                          SessionAuthenticationStrategy sessionStrategy, SecurityContextRepository contexts,
+                          LoginThrottle throttle) {
         this.users = users;
         this.authenticationManager = authenticationManager;
         this.sessionStrategy = sessionStrategy;
         this.contexts = contexts;
+        this.throttle = throttle;
     }
 
     /** Creates the account and logs in. 201. */
@@ -55,17 +59,29 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.CREATED).body(login(body, request, response));
     }
 
-    /** 200 with the user, 401 on bad credentials. */
+    /** 200 with the user, 401 on bad credentials, 429 after too many of them. */
     @PostMapping("/login")
     public Me login(@RequestBody Credentials body, HttpServletRequest request, HttpServletResponse response) {
-        Authentication authentication = authenticationManager.authenticate(
-                UsernamePasswordAuthenticationToken.unauthenticated(body.username(), body.password()));
+        Authentication authentication = authenticate(body, request.getRemoteAddr());
         sessionStrategy.onAuthentication(authentication, request, response);
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authentication);
         SecurityContextHolder.setContext(context);
         contexts.saveContext(context, request, response);
         return me((AppUserPrincipal) authentication.getPrincipal());
+    }
+
+    private Authentication authenticate(Credentials body, String address) {
+        throttle.check(body.username(), address);
+        try {
+            Authentication authentication = authenticationManager.authenticate(
+                    UsernamePasswordAuthenticationToken.unauthenticated(body.username(), body.password()));
+            throttle.succeeded(body.username(), address);
+            return authentication;
+        } catch (BadCredentialsException e) {
+            throttle.failed(body.username(), address);
+            throw e;
+        }
     }
 
     /**

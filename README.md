@@ -43,7 +43,7 @@ All are optional.
 | `TMDB_BASE_URL` | `https://api.themoviedb.org/3` | TMDB address |
 | `TMDB_LANGUAGE` | `tr-TR` | Language of the movie data |
 | `PORT` | `8080` | HTTP port |
-| `SERVER_FORWARD_HEADERS_STRATEGY` | not set | Set to `native` behind a proxy that ends TLS, otherwise WebSocket handshakes get 403 and cookies lack `Secure` |
+| `SERVER_FORWARD_HEADERS_STRATEGY` | not set | Set to `native` behind a proxy that ends TLS, otherwise WebSocket handshakes get 403, cookies lack `Secure` and the login limit cannot tell clients apart |
 | `GIT_COMMIT` | `local` | Commit id of the build. `RENDER_GIT_COMMIT` wins when set |
 
 ## Test

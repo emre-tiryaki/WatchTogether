@@ -6,6 +6,13 @@ Group movie finder
 Needs JDK 17.
 
 ```bash
+make run      # build, start and open http://localhost:8080
+make run-db   # same, but keep the data in PostgreSQL (needs Docker)
+```
+
+`make` lists all commands. Without make:
+
+```bash
 ./mvnw -B package
 java -jar app/target/watchtogether.jar   # http://localhost:8080
 ```

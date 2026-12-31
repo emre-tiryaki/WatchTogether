@@ -22,7 +22,7 @@ help: ## Show the commands
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "make %-9s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 run: check-port build ## Start the app and open it in the browser, data is lost on exit
-	@$(call start)
+	@unset DATABASE_URL DATABASE_USER DATABASE_PASSWORD; $(call start)
 
 run-db: export DATABASE_URL := jdbc:postgresql://localhost:$(POSTGRES_PORT)/watchtogether
 run-db: export DATABASE_USER := watchtogether

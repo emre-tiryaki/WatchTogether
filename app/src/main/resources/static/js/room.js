@@ -1,6 +1,7 @@
 import { api, genres } from "./api.js";
 import { $, announce, el, whileBusy } from "./dom.js";
 import { movieCard } from "./movie.js";
+import { roll } from "./reel.js";
 import { subscribe } from "./stomp.js";
 import { trackSwipes } from "./swipe.js";
 
@@ -24,6 +25,7 @@ export function openRoom(code, user, app) {
   const path = `/rooms/${code}`;
   let room = null;
   let deck = null; // Movies still to vote for. Null until loaded.
+  const seen = new Map(); // Movies of the deck by id, to roll before the result.
   let genreNames = new Map();
   let closed = false;
   let voting = false;
@@ -152,6 +154,7 @@ export function openRoom(code, user, app) {
       const movies = await api("GET", `${path}/deck`);
       if (closed) return;
       deck = movies;
+      for (const movie of movies) seen.set(movie.id, movie);
       renderVoting();
     } catch (error) {
       if (!closed) showDeckError(error.message);
@@ -213,16 +216,13 @@ export function openRoom(code, user, app) {
     if (room.status === "LOBBY") renderLobby();
     if (room.status === "SWIPING") renderVoting();
     if (!phaseChanged) return;
-    if (room.status === "FINISHED") {
-      renderResult();
-      // The heading often has the focus already, so focusing it again says nothing.
-      announce([$("#result-verdict").textContent, room.result?.title].filter(Boolean).join(" "));
-    }
+    if (room.status === "FINISHED") renderResult();
     for (const [status, id] of Object.entries(PHASES)) $(`#${id}`).hidden = status !== room.status;
     $("#room-code").textContent = room.code;
     $("#room-title").textContent = TITLES[room.status];
     document.title = `${TITLES[room.status]} | WatchTogether`;
     $("#room-title").focus();
+    if (room.status === "FINISHED") revealResult(); // Last, because the roll measures what is on the page.
   }
 
   function renderMembers() {
@@ -306,6 +306,27 @@ export function openRoom(code, user, app) {
     $("#result-retry").hidden = Boolean(result);
   }
 
+  /** Someone who opens a finished room has seen no movies, so they get the result at once. */
+  async function revealResult() {
+    if (room.result) {
+      const skip = new AbortController();
+      on($("#reel-skip"), "click", () => skip.abort());
+      $("#outcome").hidden = true;
+      await roll([...seen.values()], room.result, AbortSignal.any([skip.signal, listeners.signal]));
+      if (closed) return;
+    }
+    const skipped = document.activeElement === $("#reel-skip");
+    showOutcome();
+    if (skipped) $("#room-title").focus(); // The button is gone.
+    // The heading often has the focus already, so focusing it again says nothing.
+    announce([$("#result-verdict").textContent, room.result?.title].filter(Boolean).join(" "));
+  }
+
+  function showOutcome() {
+    $("#reel").hidden = true;
+    $("#outcome").hidden = false;
+  }
+
   /* Controls */
 
   async function start() {
@@ -360,6 +381,7 @@ export function openRoom(code, user, app) {
   $("#invite-link").value = `${location.origin}/#/room/${code}`;
   for (const id of ["copy-status", "start-error", "vote-error", "member-error"]) $(`#${id}`).textContent = "";
   showOffline(null);
+  showOutcome(); // The last room may have been left during the roll.
   delete $("#ticket").dataset.key;
   on($("#start"), "click", ({ currentTarget }) => whileBusy(currentTarget, start));
   on($("#copy-link"), "click", copyLink);

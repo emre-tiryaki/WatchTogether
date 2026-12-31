@@ -177,11 +177,18 @@
           </div>
 
           <div id="result" hidden>
-            <p id="result-verdict" class="verdict"></p>
-            <article id="result-movie" class="ticket"></article>
-            <div class="actions">
-              <button type="button" id="result-retry" hidden>Tekrar dene</button>
-              <a class="button" href="#/">Yeni oda kur</a>
+            <div id="reel" hidden>
+              <p class="verdict">Filminiz seçiliyor…</p>
+              <div class="window" aria-hidden="true"></div>
+              <button type="button" id="reel-skip" class="quiet">Geç</button>
+            </div>
+            <div id="outcome">
+              <p id="result-verdict" class="verdict"></p>
+              <article id="result-movie" class="ticket"></article>
+              <div class="actions">
+                <button type="button" id="result-retry" hidden>Tekrar dene</button>
+                <a class="button" href="#/">Yeni oda kur</a>
+              </div>
             </div>
           </div>
         </div>

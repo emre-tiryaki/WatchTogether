@@ -489,6 +489,56 @@ class WatchTogetherE2E extends BrowserTest {
     }
 
     @Test
+    void theMoviesRollByAndStopAtTheResult() {
+        Browser alice = browser("alice").registered();
+        Browser bob = browser("bob").registered();
+        String movie = finishWithAWish(alice, bob);
+
+        alice.see("#reel .track");
+        // Stands still at the end of the roll, however slow the test is.
+        alice.run("""
+                window.roll = document.querySelector("#reel .track").getAnimations()[0];
+                window.roll.pause();
+                window.roll.currentTime = window.roll.effect.getComputedTiming().endTime;""");
+        assertThat(alice.driver.findElement(By.id("outcome")).isDisplayed()).isFalse();
+        assertThat(alice.run("""
+                const frame = document.querySelector("#reel .window").getBoundingClientRect();
+                const middle = frame.left + frame.width / 2;
+                return [...document.querySelectorAll("#reel .poster")].find((poster) => {
+                  const { left, right } = poster.getBoundingClientRect();
+                  return left < middle && middle < right;
+                }).textContent;""")).isEqualTo(movie);
+
+        alice.run("window.roll.play()");
+        alice.waitForText("#result-movie h2", movie);
+        assertThat(alice.driver.findElement(By.id("reel")).isDisplayed()).isFalse();
+    }
+
+    @Test
+    void theRollCanBeSkipped() {
+        Browser alice = browser("alice").registered();
+        String movie = finishWithAWish(alice, browser("bob").registered());
+        alice.see("#reel .track");
+        alice.run("document.querySelector('#reel .track').getAnimations()[0].pause()"); // Never ends by itself.
+
+        alice.click("#reel-skip");
+
+        alice.waitForText("#result-movie h2", movie);
+        assertThat(alice.run("return document.activeElement.id")).isEqualTo("room-title");
+    }
+
+    @Test
+    void nothingRollsForUsersWhoWantLessMotion() {
+        Browser alice = browser("alice").registered();
+        alice.driver.executeCdpCommand("Emulation.setEmulatedMedia", Map.of("features",
+                List.of(Map.of("name", "prefers-reduced-motion", "value", "reduce"))));
+        String movie = finishWithAWish(alice, browser("bob").registered());
+
+        alice.waitForText("#result-movie h2", movie);
+        assertThat(alice.driver.findElements(By.cssSelector("#reel .track"))).isEmpty();
+    }
+
+    @Test
     void reloadWhileSwipingKeepsThePlace() {
         Browser alice = browser("alice").registered();
         startRoom(alice, browser("bob").registered());
@@ -778,6 +828,18 @@ class WatchTogetherE2E extends BrowserTest {
         host.click("#start");
         host.see(TITLE);
         guest.see(TITLE);
+    }
+
+    /** Votes in a new room with two movies until the result is there. Returns the only movie somebody wants. */
+    private static String finishWithAWish(Browser host, Browser guest) {
+        host.chooseOnlyWesterns();
+        startRoom(host, guest);
+        passAll(guest);
+        String movie = host.text(TITLE);
+        host.vote(WANT);
+        host.waitForText("#ticket .position", "2 / 2");
+        host.vote(NO);
+        return movie;
     }
 
     /** Wants the favorite, and would not mind the others. */

@@ -46,6 +46,12 @@ All are optional.
 | `SERVER_FORWARD_HEADERS_STRATEGY` | not set | Set to `native` behind a proxy that ends TLS, otherwise WebSocket handshakes get 403, cookies lack `Secure` and the login limit cannot tell clients apart |
 | `GIT_COMMIT` | `local` | Commit id of the build. `RENDER_GIT_COMMIT` wins when set |
 
+## Movie data
+
+Without a TMDB key the app uses the 546 movies in `app/src/main/resources/movies-seed.json`. Titles, genres and poster
+addresses come from TMDB (through the Meilisearch movie dataset), ratings of the newer entries from Wikidata. The browser
+loads the posters from `image.tmdb.org`, so they need an internet connection.
+
 ## Test
 
 ```bash

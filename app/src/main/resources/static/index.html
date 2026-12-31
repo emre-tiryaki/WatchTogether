@@ -158,10 +158,12 @@
               <article id="ticket" class="ticket"></article>
               <p id="vote-error" class="error" role="alert"></p>
               <div class="choices">
-                <button type="button" id="pass" class="pass">Geç</button>
-                <button type="button" id="like" class="like">İzlerim</button>
+                <button type="button" data-choice="NO">İzlemek istemiyorum</button>
+                <button type="button" data-choice="WANT" class="want">İzlemek istiyorum</button>
+                <button type="button" data-choice="WATCHED">İzledim</button>
+                <button type="button" data-choice="MAYBE">İzlemedim, olabilir</button>
               </div>
-              <p class="hint keys">Klavyeden: sol ok geçer, sağ ok izlerim der.</p>
+              <p class="hint keys">Klavyeden: sol ok istemiyorum, sağ ok istiyorum der. İzledim dediğin film profiline eklenir.</p>
             </div>
             <div id="waiting" class="panel" hidden>
               <h2>Oyların tamam</h2>

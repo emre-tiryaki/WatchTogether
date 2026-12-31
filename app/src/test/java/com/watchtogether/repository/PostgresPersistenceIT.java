@@ -1,5 +1,6 @@
 package com.watchtogether.repository;
 
+import com.watchtogether.domain.Choice;
 import com.watchtogether.domain.Room;
 import com.watchtogether.domain.RoomStatus;
 import com.watchtogether.domain.User;
@@ -121,7 +122,7 @@ class PostgresPersistenceIT extends PersistenceContract {
         room.setStatus(RoomStatus.SWIPING);
         rooms.save(room);
         List<Callable<RoomStatus>> votes = members.stream().map(User::getId)
-                .<Callable<RoomStatus>>map(id -> () -> service.swipe(room.getCode(), id, 42L, true).room().status())
+                .<Callable<RoomStatus>>map(id -> () -> service.swipe(room.getCode(), id, 42L, Choice.WANT).room().status())
                 .toList();
 
         List<RoomStatus> statuses = new ArrayList<>();

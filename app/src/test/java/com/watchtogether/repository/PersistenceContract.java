@@ -1,5 +1,6 @@
 package com.watchtogether.repository;
 
+import com.watchtogether.domain.Choice;
 import com.watchtogether.domain.Room;
 import com.watchtogether.domain.RoomMember;
 import com.watchtogether.domain.RoomStatus;
@@ -117,10 +118,12 @@ abstract class PersistenceContract {
     void userCanVoteOnlyOncePerMovieInARoom() {
         User host = newUser();
         long roomId = rooms.save(newRoom(host)).getId();
-        swipes.save(new Swipe(roomId, host.getId(), 1L, true));
-        swipes.save(new Swipe(roomId, host.getId(), 2L, true));
+        swipes.save(new Swipe(roomId, host.getId(), 1L, Choice.WANT));
+        swipes.save(new Swipe(roomId, host.getId(), 2L, Choice.WATCHED));
 
-        assertThatThrownBy(() -> swipes.save(new Swipe(roomId, host.getId(), 1L, false)))
+        assertThat(swipes.findByRoomId(roomId)).extracting(Swipe::getChoice)
+                .containsExactlyInAnyOrder(Choice.WANT, Choice.WATCHED);
+        assertThatThrownBy(() -> swipes.save(new Swipe(roomId, host.getId(), 1L, Choice.NO)))
                 .isInstanceOf(DataIntegrityViolationException.class);
     }
 }

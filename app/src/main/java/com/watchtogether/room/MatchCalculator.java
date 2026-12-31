@@ -1,5 +1,6 @@
 package com.watchtogether.room;
 
+import com.watchtogether.domain.Choice;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
@@ -26,7 +27,7 @@ public class MatchCalculator {
         }
         Map<Long, Set<Long>> likers = new HashMap<>();
         for (Vote vote : votes) {
-            if (vote.liked() && deck.contains(vote.movieId())) {
+            if (vote.choice() == Choice.WANT && deck.contains(vote.movieId())) {
                 likers.computeIfAbsent(vote.movieId(), id -> new HashSet<>()).add(vote.userId());
             }
         }

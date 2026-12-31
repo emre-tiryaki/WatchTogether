@@ -102,7 +102,7 @@ class RoomEventsIT {
 
         carol.post(room + "/join", "");
         alice.post(room + "/start", "");
-        String vote = "{\"movieId\":" + alice.get(room + "/deck").get(0).get("id") + ",\"liked\":true}";
+        String vote = "{\"movieId\":" + alice.get(room + "/deck").get(0).get("id") + ",\"choice\":\"WANT\"}";
         alice.post(room + "/swipe", vote);
         bob.post(room + "/swipe", vote);
         carol.post(room + "/swipe", vote);

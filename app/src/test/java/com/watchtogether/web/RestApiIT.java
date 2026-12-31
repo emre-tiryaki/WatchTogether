@@ -49,7 +49,7 @@ class RestApiIT {
     private ResultActions swipe(AppUserPrincipal user, String room, int movieId) throws Exception {
         return mvc.perform(post(room + "/swipe").with(user(user)).with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"movieId\":" + movieId + ",\"liked\":true}"));
+                .content("{\"movieId\":" + movieId + ",\"choice\":\"WANT\"}"));
     }
 
     private static <T> T read(ResultActions result, String path) throws Exception {

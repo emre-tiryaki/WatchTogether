@@ -21,6 +21,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 class WatchTogetherE2E extends BrowserTest {
 
     private static final String TITLE = "#ticket h2";
+    private static final String WANT = "[data-choice=WANT]";
+    private static final String MAYBE = "[data-choice=MAYBE]";
+    private static final String WATCHED = "[data-choice=WATCHED]";
+    private static final String NO = "[data-choice=NO]";
     private static final String COMEDY = "//*[@id='genres']//label[normalize-space()='Komedi']";
     private static final String MEMBER_NAMES = "#members .name";
     private static final String MEMBER_STATES = "#members .state";
@@ -448,9 +452,9 @@ class WatchTogetherE2E extends BrowserTest {
 
         String movie = alice.text(TITLE);
         bob.waitForText(TITLE, movie);
-        alice.click("#like");
+        alice.click(WANT);
         bob.waitForTexts(MEMBER_STATES, "1 / 20", "0 / 20");
-        bob.click("#like");
+        bob.click(WANT);
 
         for (Browser browser : new Browser[]{alice, bob}) {
             browser.waitForText("#result-verdict", "Herkes izlemek istiyor");
@@ -524,13 +528,30 @@ class WatchTogetherE2E extends BrowserTest {
         startRoom(alice, bob);
 
         String movie = alice.text(TITLE);
-        alice.click("#like");
+        alice.click(WANT);
         alice.until(d -> !alice.text(TITLE).equals(movie));
-        alice.vote("#pass");
+        alice.vote(NO);
         passAll(bob);
 
         bob.waitForText("#result-verdict", "En çok beğenilen film");
         assertThat(bob.text("#result-movie h2")).isEqualTo(movie);
+    }
+
+    @Test
+    void aMovieVotedAsWatchedAppearsInTheProfile() {
+        Browser alice = browser("alice").registered();
+        startRoom(alice, browser("bob").registered());
+        assertThat(alice.texts(".choices button")).containsExactly("İzlemek istemiyorum", "İzlemek istiyorum",
+                "İzledim", "İzlemedim, olabilir");
+        alice.vote(MAYBE);
+        alice.waitForText("#ticket .position", "2 / 20");
+        String movie = alice.text(TITLE);
+        alice.vote(WATCHED);
+        alice.waitForText("#ticket .position", "3 / 20");
+
+        alice.click("#nav-profile");
+
+        alice.waitForTexts("#watched .title", movie);
     }
 
     @Test
@@ -539,10 +560,10 @@ class WatchTogetherE2E extends BrowserTest {
         Browser bob = browser("bob").registered();
         startRoom(alice, bob);
 
-        alice.doubleClick("#pass", Duration.ZERO);
+        alice.doubleClick(NO, Duration.ZERO);
         alice.waitForText("#ticket .position", "2 / 20");
         alice.see("#ticket:not([aria-busy])");
-        alice.doubleClick("#pass", Duration.ofMillis(400)); // The next card is there already.
+        alice.doubleClick(NO, Duration.ofMillis(400)); // The next card is there already.
         alice.see("#ticket:not([aria-busy])");
         assertThat(alice.text("#ticket .position")).isEqualTo("3 / 20");
         bob.waitForTexts(MEMBER_STATES, "2 / 20", "0 / 20");
@@ -558,7 +579,7 @@ class WatchTogetherE2E extends BrowserTest {
         alice.swipe("#ticket", 30); // Too short, so the card returns.
         alice.swipe("#ticket", 300);
         alice.waitForText("#ticket .position", "2 / 20");
-        bob.click("#like");
+        bob.click(WANT);
 
         alice.waitForText("#result-movie h2", movie);
     }
@@ -581,7 +602,7 @@ class WatchTogetherE2E extends BrowserTest {
         alice.run("document.querySelector('#ticket .overview').scrollIntoView(false)");
         assertThat(titleIsOnTheScreen(alice)).isFalse();
 
-        alice.click("#like");
+        alice.click(WANT);
 
         alice.waitForText("#ticket .position", "2 / 20");
         assertThat(titleIsOnTheScreen(alice)).isTrue();
@@ -592,13 +613,13 @@ class WatchTogetherE2E extends BrowserTest {
         Browser alice = browser("alice").registered();
         Browser bob = browser("bob").registered();
         startRoom(alice, bob);
-        alice.click("#like");
+        alice.click(WANT);
         alice.waitForText("#ticket .position", "2 / 20");
 
         alice.run("window.muted = true");
-        bob.click("#like");
+        bob.click(WANT);
         bob.see("#result");
-        alice.vote("#like");
+        alice.vote(WANT);
 
         alice.waitForText("#result-verdict", "Herkes izlemek istiyor");
     }
@@ -617,7 +638,7 @@ class WatchTogetherE2E extends BrowserTest {
         alice.waitForTexts(MEMBER_NAMES, alice.username, bob.username);
         alice.click("#start");
         alice.see(TITLE);
-        bob.click("#like");
+        bob.click(WANT);
         alice.waitForTexts(MEMBER_STATES, "0 / 20", "1 / 20");
     }
 
@@ -690,8 +711,8 @@ class WatchTogetherE2E extends BrowserTest {
     /** Votes against both movies of a short deck. */
     private static void passAll(Browser browser) {
         browser.waitForText("#ticket .position", "1 / 2");
-        browser.click("#pass");
+        browser.click(NO);
         browser.waitForText("#ticket .position", "2 / 2");
-        browser.vote("#pass");
+        browser.vote(NO);
     }
 }

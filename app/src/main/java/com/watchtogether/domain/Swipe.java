@@ -21,8 +21,9 @@ public class Swipe {
     @Column(name = "movie_id", nullable = false)
     private Long movieId;
 
-    @Column(nullable = false)
-    private boolean liked;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private Choice choice;
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
@@ -30,17 +31,17 @@ public class Swipe {
     protected Swipe() {
     }
 
-    public Swipe(Long roomId, Long userId, Long movieId, boolean liked) {
+    public Swipe(Long roomId, Long userId, Long movieId, Choice choice) {
         this.roomId = roomId;
         this.userId = userId;
         this.movieId = movieId;
-        this.liked = liked;
+        this.choice = choice;
     }
 
     public Long getId() { return id; }
     public Long getRoomId() { return roomId; }
     public Long getUserId() { return userId; }
     public Long getMovieId() { return movieId; }
-    public boolean isLiked() { return liked; }
+    public Choice getChoice() { return choice; }
     public Instant getCreatedAt() { return createdAt; }
 }

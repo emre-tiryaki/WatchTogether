@@ -1,5 +1,6 @@
 package com.watchtogether.room;
 
+import com.watchtogether.domain.Choice;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -14,11 +15,11 @@ class MatchCalculatorTest {
     private final MatchCalculator calculator = new MatchCalculator();
 
     private static Vote like(long user, long movie) {
-        return new Vote(user, movie, true);
+        return new Vote(user, movie, Choice.WANT);
     }
 
     private static Vote pass(long user, long movie) {
-        return new Vote(user, movie, false);
+        return new Vote(user, movie, Choice.NO);
     }
 
     @Test

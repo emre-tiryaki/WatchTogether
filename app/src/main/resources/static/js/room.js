@@ -159,19 +159,20 @@ export function openRoom(code, user, app) {
     }
   }
 
-  async function vote(liked) {
+  /** @param choice WANT, MAYBE, WATCHED or NO */
+  async function vote(choice) {
     if (voting || room.status !== "SWIPING" || !deck?.length) return;
     voting = true;
     $("#vote-error").textContent = "";
     const ticket = $("#ticket");
     ticket.style.transform = "";
-    ticket.classList.add(liked ? "leave-right" : "leave-left");
+    ticket.classList.add(choice === "WANT" || choice === "MAYBE" ? "leave-right" : "leave-left");
     ticket.ariaBusy = "true";
     const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     const exit = pause(CARD_EXIT_MS);
     const doubleClick = pause(DOUBLE_CLICK_MS);
     try {
-      const outcome = await api("POST", `${path}/swipe`, { movieId: deck[0].id, liked });
+      const outcome = await api("POST", `${path}/swipe`, { movieId: deck[0].id, choice });
       await exit;
       if (closed) return;
       deck.shift();
@@ -328,7 +329,7 @@ export function openRoom(code, user, app) {
   function onKey(event) {
     if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    vote(event.key === "ArrowRight");
+    vote(event.key === "ArrowRight" ? "WANT" : "NO");
   }
 
   $("#invite-link").value = `${location.origin}/#/room/${code}`;
@@ -337,8 +338,9 @@ export function openRoom(code, user, app) {
   delete $("#ticket").dataset.key;
   on($("#start"), "click", ({ currentTarget }) => whileBusy(currentTarget, start));
   on($("#copy-link"), "click", copyLink);
-  on($("#pass"), "click", () => vote(false));
-  on($("#like"), "click", () => vote(true));
+  for (const button of document.querySelectorAll("[data-choice]")) {
+    on(button, "click", () => vote(button.dataset.choice));
+  }
   on($("#deck-retry"), "click", loadDeck);
   on($("#reconnect"), "click", () => {
     showOffline("Yeniden bağlanılıyor…"); // Hides the button: a second connection would never be closed.
@@ -351,7 +353,7 @@ export function openRoom(code, user, app) {
   on(document, "keydown", onKey);
   on(document, "visibilitychange", wake);
   on(window, "online", wake);
-  trackSwipes($("#ticket"), vote, listeners.signal);
+  trackSwipes($("#ticket"), (right) => vote(right ? "WANT" : "NO"), listeners.signal);
   const keepAlive = setInterval(refresh, KEEP_ALIVE_MS);
 
   genres().then((all) => {

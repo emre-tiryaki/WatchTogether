@@ -1,5 +1,6 @@
 package com.watchtogether.room;
 
+import com.watchtogether.domain.Choice;
 import com.watchtogether.domain.Room;
 import com.watchtogether.domain.RoomMember;
 import com.watchtogether.domain.RoomStatus;
@@ -14,6 +15,7 @@ import com.watchtogether.movie.MovieCatalog;
 import com.watchtogether.repository.RoomRepository;
 import com.watchtogether.repository.SwipeRepository;
 import com.watchtogether.repository.UserRepository;
+import com.watchtogether.user.UserService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -157,7 +159,7 @@ public class RoomService {
     }
 
     /** Records one vote and finishes the room when a match is found or everyone is done. */
-    public SwipeOutcome swipe(String code, long userId, long movieId, boolean liked) {
+    public SwipeOutcome swipe(String code, long userId, long movieId, Choice choice) {
         Room room = memberRoom(lockedRoom(code), userId);
         if (room.getStatus() != RoomStatus.SWIPING) {
             throw new ConflictException("Room is not accepting votes");
@@ -168,7 +170,10 @@ public class RoomService {
         if (swipes.existsByRoomIdAndUserIdAndMovieId(room.getId(), userId, movieId)) {
             throw new ConflictException("You already voted for this movie");
         }
-        swipes.save(new Swipe(room.getId(), userId, movieId, liked));
+        swipes.save(new Swipe(room.getId(), userId, movieId, choice));
+        if (choice == Choice.WATCHED) {
+            addToWatched(user(userId), movieId);
+        }
 
         int remaining = room.getDeck().size() - swipedBy(room, userId).size();
         if (remaining == 0) {
@@ -177,7 +182,7 @@ public class RoomService {
 
         boolean everyoneFinished = room.getMembers().stream().allMatch(RoomMember::isFinished);
         List<Vote> votes = swipes.findByRoomId(room.getId()).stream()
-                .map(s -> new Vote(s.getUserId(), s.getMovieId(), s.isLiked()))
+                .map(s -> new Vote(s.getUserId(), s.getMovieId(), s.getChoice()))
                 .toList();
         Optional<MatchResult> match = matcher.evaluate(room.getDeck(), votes, room.getMembers().size(),
                 everyoneFinished);
@@ -191,6 +196,13 @@ public class RoomService {
         RoomView view = view(rooms.save(room));
         publish(finished ? RoomEvent.Type.FINISHED : RoomEvent.Type.PROGRESS, view);
         return new SwipeOutcome(remaining, view);
+    }
+
+    /** Later rooms then leave the movie out. A full list stays as it is, because the profile accepts no longer one. */
+    private static void addToWatched(User user, long movieId) {
+        if (user.getWatchedMovies().size() < UserService.MAX_MOVIES) {
+            user.getWatchedMovies().add(movieId);
+        }
     }
 
     private List<MemberTaste> tastes(Room room) {

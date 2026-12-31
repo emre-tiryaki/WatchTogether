@@ -1,5 +1,6 @@
 package com.watchtogether.web;
 
+import com.watchtogether.domain.Choice;
 import com.watchtogether.error.BadRequestException;
 import com.watchtogether.movie.Movie;
 import com.watchtogether.room.RoomService;
@@ -17,7 +18,7 @@ import java.util.List;
 @RequestMapping("/api/rooms")
 public class RoomController {
 
-    public record SwipeRequest(Long movieId, Boolean liked) {
+    public record SwipeRequest(Long movieId, Choice choice) {
     }
 
     private final RoomService rooms;
@@ -52,13 +53,13 @@ public class RoomController {
         return rooms.remainingDeck(code, user.id());
     }
 
-    /** 400 when movieId or liked is missing. */
+    /** 400 when movieId or choice is missing, or the choice is unknown. */
     @PostMapping("/{code}/swipe")
     public SwipeOutcome swipe(@AuthenticationPrincipal AppUserPrincipal user, @PathVariable String code,
                               @RequestBody SwipeRequest body) {
-        if (body.movieId() == null || body.liked() == null) {
-            throw new BadRequestException("movieId and liked are required");
+        if (body.movieId() == null || body.choice() == null) {
+            throw new BadRequestException("movieId and choice are required");
         }
-        return rooms.swipe(code, user.id(), body.movieId(), body.liked());
+        return rooms.swipe(code, user.id(), body.movieId(), body.choice());
     }
 }

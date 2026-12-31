@@ -68,9 +68,9 @@ class UntrustedTextE2E extends BrowserTest {
         evil.waitForText("#ticket h2", TITLE);
         assertThat(evil.text("#ticket")).contains(OVERVIEW, GENRE);
         assertInert(evil);
-        evil.click("#like");
+        evil.click("[data-choice=WANT]");
         evil.see("#waiting");
-        bob.click("#like");
+        bob.click("[data-choice=WANT]");
 
         bob.waitForText("#result-movie h2", TITLE);
         assertInert(bob);

@@ -1,5 +1,6 @@
 package com.watchtogether.web;
 
+import com.watchtogether.domain.Choice;
 import com.watchtogether.domain.RoomStatus;
 import com.watchtogether.error.BadRequestException;
 import com.watchtogether.error.ConflictException;
@@ -13,6 +14,7 @@ import com.watchtogether.room.SwipeOutcome;
 import com.watchtogether.security.AppUserPrincipal;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -24,7 +26,6 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -146,12 +147,12 @@ class RoomControllerTest {
     }
 
     @ParameterizedTest
-    @ValueSource(booleans = {true, false})
-    void swipeRecordsTheVote(boolean liked) throws Exception {
-        when(rooms.swipe(CODE, 7, 27205, liked))
+    @EnumSource(Choice.class)
+    void swipeRecordsTheVote(Choice choice) throws Exception {
+        when(rooms.swipe(CODE, 7, 27205, choice))
                 .thenReturn(new SwipeOutcome(3, view(RoomStatus.FINISHED, MOVIE)));
 
-        mvc.perform(swipe("{\"movieId\":27205,\"liked\":" + liked + "}"))
+        mvc.perform(swipe("{\"movieId\":27205,\"choice\":\"" + choice + "\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.remaining").value(3))
                 .andExpect(jsonPath("$.room.result.id").value(27205))
@@ -159,8 +160,8 @@ class RoomControllerTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"{}", "{\"movieId\":1}", "{\"liked\":true}", "{\"movieId\":null,\"liked\":true}",
-            "{\"movieId\":1,\"liked\":null}", "{\"movieId\":\"abc\",\"liked\":true}", "null", "", "{not json"})
+    @ValueSource(strings = {"{}", "{\"movieId\":1}", "{\"choice\":\"WANT\"}", "{\"movieId\":null,\"choice\":\"WANT\"}",
+            "{\"movieId\":1,\"choice\":null}", "{\"movieId\":\"abc\",\"choice\":\"WANT\"}", "{\"movieId\":1,\"choice\":\"LOVE\"}", "null", "", "{not json"})
     void swipeReturns400ForAnIncompleteOrMalformedBody(String json) throws Exception {
         mvc.perform(swipe(json))
                 .andExpect(status().isBadRequest())
@@ -171,10 +172,10 @@ class RoomControllerTest {
 
     @Test
     void swipeReturns400ForAMovieOutsideTheDeck() throws Exception {
-        when(rooms.swipe(any(), anyLong(), anyLong(), anyBoolean()))
+        when(rooms.swipe(any(), anyLong(), anyLong(), any()))
                 .thenThrow(new BadRequestException("Movie is not in this room's deck"));
 
-        mvc.perform(swipe("{\"movieId\":1,\"liked\":true}"))
+        mvc.perform(swipe("{\"movieId\":1,\"choice\":\"WANT\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("Movie is not in this room's deck"));
     }

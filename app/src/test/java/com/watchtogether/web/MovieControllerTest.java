@@ -4,6 +4,7 @@ import com.watchtogether.movie.Genre;
 import com.watchtogether.movie.Movie;
 import com.watchtogether.movie.MovieCatalog;
 import com.watchtogether.security.AppUserPrincipal;
+import com.watchtogether.user.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -12,6 +13,10 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.LongStream;
 
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -76,6 +81,36 @@ class MovieControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.path").value("/api/movies/search"));
+        verifyNoInteractions(catalog);
+    }
+
+    @Test
+    void suggestsMoviesOfTheGenres() throws Exception {
+        when(catalog.discover(Set.of(28, 35))).thenReturn(List.of(MOVIE));
+
+        mvc.perform(get("/api/movies/suggestions").param("genres", "28,35").with(user(ALICE)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(27205));
+    }
+
+    @Test
+    void suggestsMoviesOfAnyGenreWithoutGenres() throws Exception {
+        when(catalog.discover(Set.of())).thenReturn(LongStream.rangeClosed(1, 50)
+                .mapToObj(id -> new Movie(id, "Movie " + id, "", null, 2000, List.of(28), 7)).toList());
+
+        mvc.perform(get("/api/movies/suggestions").param("genres", "").with(user(ALICE)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(MovieController.SUGGESTIONS));
+    }
+
+    @Test
+    void suggestionsReturn400ForTooManyGenres() throws Exception {
+        String genres = IntStream.rangeClosed(1, UserService.MAX_GENRES + 1).mapToObj(String::valueOf)
+                .collect(Collectors.joining(","));
+
+        mvc.perform(get("/api/movies/suggestions").param("genres", genres).with(user(ALICE)))
+                .andExpect(status().isBadRequest());
         verifyNoInteractions(catalog);
     }
 

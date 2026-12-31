@@ -98,14 +98,14 @@ public class RecommendationEngine {
     }
 
     /**
-     * How well a movie fits one member: 1 for a movie they like, 0.5 to 1 when it has a favorite genre, depending on
+     * How well a movie fits one member: 1 for a movie they like, 0.8 to 1 when it has a favorite genre, depending on
      * its other genres. Earlier votes move that by up to 1 in both directions.
      */
     private static double fit(Movie movie, MemberTaste taste) {
         List<Integer> genres = movie.genreIds();
         double favorites = genres.stream().filter(taste.genres()::contains).count();
         double profile = taste.liked().contains(movie.id()) ? 1
-                : favorites == 0 ? 0 : 0.5 + 0.5 * favorites / genres.size();
+                : favorites == 0 ? 0 : 0.8 + 0.2 * favorites / genres.size();
         double learned = genres.stream().mapToDouble(g -> taste.learned().getOrDefault(g, 0.0)).average().orElse(0);
         return profile + learned;
     }

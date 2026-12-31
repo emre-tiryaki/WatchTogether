@@ -18,7 +18,6 @@ public class SeedMovieCatalog implements MovieCatalog {
 
     public static final String DEFAULT_RESOURCE = "/movies-seed.json";
     public static final int SEARCH_LIMIT = 20;
-    public static final int DISCOVER_LIMIT = 40;
 
     private static final Comparator<Movie> BY_RATING =
             Comparator.comparingDouble(Movie::rating).reversed().thenComparingLong(Movie::id);
@@ -75,7 +74,6 @@ public class SeedMovieCatalog implements MovieCatalog {
         return movies.values().stream()
                 .filter(m -> wanted.isEmpty() || m.genreIds().stream().anyMatch(wanted::contains))
                 .sorted(BY_RATING)
-                .limit(DISCOVER_LIMIT)
                 .toList();
     }
 

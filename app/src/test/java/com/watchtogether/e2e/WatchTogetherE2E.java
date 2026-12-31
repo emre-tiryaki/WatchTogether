@@ -1,12 +1,18 @@
 package com.watchtogether.e2e;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.watchtogether.domain.User;
+import com.watchtogether.movie.MovieCatalog;
+import com.watchtogether.movie.SeedMovieCatalog;
 import com.watchtogether.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Keys;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 
 import java.time.Duration;
 import java.util.List;
@@ -17,7 +23,7 @@ import java.util.stream.LongStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** The user journeys in real browsers, against the real server with H2 and the seed catalog. */
+/** The user journeys in real browsers, against the real server with H2 and a small catalog with two westerns. */
 class WatchTogetherE2E extends BrowserTest {
 
     private static final String TITLE = "#ticket h2";
@@ -31,6 +37,16 @@ class WatchTogetherE2E extends BrowserTest {
 
     @Autowired
     private UserRepository users;
+
+    @TestConfiguration
+    static class SmallCatalog {
+
+        @Bean
+        @Primary
+        MovieCatalog smallCatalog(ObjectMapper json) {
+            return new SeedMovieCatalog(json, WatchTogetherE2E.class.getResourceAsStream("/movies-e2e.json"));
+        }
+    }
 
     @Test
     void registersLogsOutAndLogsInAgain() {

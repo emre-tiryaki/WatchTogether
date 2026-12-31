@@ -1,0 +1,1037 @@
+{
+ "genres": [
+  {
+   "id": 28,
+   "name": "Aksiyon"
+  },
+  {
+   "id": 12,
+   "name": "Macera"
+  },
+  {
+   "id": 16,
+   "name": "Animasyon"
+  },
+  {
+   "id": 35,
+   "name": "Komedi"
+  },
+  {
+   "id": 80,
+   "name": "Suç"
+  },
+  {
+   "id": 99,
+   "name": "Belgesel"
+  },
+  {
+   "id": 18,
+   "name": "Dram"
+  },
+  {
+   "id": 10751,
+   "name": "Aile"
+  },
+  {
+   "id": 14,
+   "name": "Fantastik"
+  },
+  {
+   "id": 36,
+   "name": "Tarih"
+  },
+  {
+   "id": 27,
+   "name": "Korku"
+  },
+  {
+   "id": 10402,
+   "name": "Müzik"
+  },
+  {
+   "id": 9648,
+   "name": "Gizem"
+  },
+  {
+   "id": 10749,
+   "name": "Romantik"
+  },
+  {
+   "id": 878,
+   "name": "Bilim Kurgu"
+  },
+  {
+   "id": 53,
+   "name": "Gerilim"
+  },
+  {
+   "id": 10752,
+   "name": "Savaş"
+  },
+  {
+   "id": 37,
+   "name": "Vahşi Batı"
+  }
+ ],
+ "movies": [
+  {
+   "id": 27205,
+   "title": "Inception",
+   "overview": "Rüyalara girip fikir çalan bir ekip, imkânsız bir görevi üstlenir.",
+   "posterUrl": null,
+   "year": 2010,
+   "genreIds": [
+    28,
+    878,
+    12
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 155,
+   "title": "The Dark Knight",
+   "overview": "Batman, Gotham'ı kaosa sürükleyen Joker ile yüzleşir.",
+   "posterUrl": null,
+   "year": 2008,
+   "genreIds": [
+    18,
+    28,
+    80,
+    53
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 157336,
+   "title": "Interstellar",
+   "overview": "Bir grup kâşif, insanlığa yeni bir yuva bulmak için solucan deliğinden geçer.",
+   "posterUrl": null,
+   "year": 2014,
+   "genreIds": [
+    12,
+    18,
+    878
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 603,
+   "title": "The Matrix",
+   "overview": "Bir hacker, gerçekliğin bir simülasyon olduğunu keşfeder.",
+   "posterUrl": null,
+   "year": 1999,
+   "genreIds": [
+    28,
+    878
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 680,
+   "title": "Pulp Fiction",
+   "overview": "Los Angeles yeraltı dünyasında iç içe geçen hikâyeler.",
+   "posterUrl": null,
+   "year": 1994,
+   "genreIds": [
+    53,
+    80
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 13,
+   "title": "Forrest Gump",
+   "overview": "Saf kalpli bir adamın Amerikan tarihine tanıklık eden hayatı.",
+   "posterUrl": null,
+   "year": 1994,
+   "genreIds": [
+    35,
+    18,
+    10749
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 550,
+   "title": "Fight Club",
+   "overview": "Uykusuz bir memur ile karizmatik bir sabun satıcısı yeraltı dövüş kulübü kurar.",
+   "posterUrl": null,
+   "year": 1999,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 278,
+   "title": "The Shawshank Redemption",
+   "overview": "Haksız yere hapse giren bir bankacının umut ve dostluk hikâyesi.",
+   "posterUrl": null,
+   "year": 1994,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 238,
+   "title": "The Godfather",
+   "overview": "Corleone ailesinin güç ve sadakat üzerine destanı.",
+   "posterUrl": null,
+   "year": 1972,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 120,
+   "title": "The Lord of the Rings: The Fellowship of the Ring",
+   "overview": "Bir hobbit, Tek Yüzük'ü yok etmek için yola çıkar.",
+   "posterUrl": null,
+   "year": 2001,
+   "genreIds": [
+    12,
+    14,
+    28
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 122,
+   "title": "The Lord of the Rings: The Return of the King",
+   "overview": "Orta Dünya'nın kaderi için son savaş.",
+   "posterUrl": null,
+   "year": 2003,
+   "genreIds": [
+    12,
+    14,
+    28
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 11,
+   "title": "Star Wars",
+   "overview": "Genç bir çiftçi, galaksiyi İmparatorluk'tan kurtarmak için isyancılara katılır.",
+   "posterUrl": null,
+   "year": 1977,
+   "genreIds": [
+    12,
+    28,
+    878
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 1891,
+   "title": "The Empire Strikes Back",
+   "overview": "İsyancılar İmparatorluk'un karşı saldırısıyla mücadele eder.",
+   "posterUrl": null,
+   "year": 1980,
+   "genreIds": [
+    12,
+    28,
+    878
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 862,
+   "title": "Toy Story",
+   "overview": "Oyuncaklar sahipleri yokken canlanır.",
+   "posterUrl": null,
+   "year": 1995,
+   "genreIds": [
+    16,
+    12,
+    10751,
+    35
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 12,
+   "title": "Finding Nemo",
+   "overview": "Endişeli bir palyaço balığı kaybolan oğlunu okyanusta arar.",
+   "posterUrl": null,
+   "year": 2003,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 129,
+   "title": "Spirited Away",
+   "overview": "Ruhlar dünyasına düşen bir kız ailesini kurtarmaya çalışır.",
+   "posterUrl": null,
+   "year": 2001,
+   "genreIds": [
+    16,
+    10751,
+    14
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 4935,
+   "title": "Howl's Moving Castle",
+   "overview": "Lanetlenen genç bir kız, gizemli bir büyücünün yürüyen şatosuna sığınır.",
+   "posterUrl": null,
+   "year": 2004,
+   "genreIds": [
+    14,
+    16,
+    12
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 128,
+   "title": "Princess Mononoke",
+   "overview": "Ormanın tanrıları ile insanlar arasındaki savaşa düşen bir savaşçı.",
+   "posterUrl": null,
+   "year": 1997,
+   "genreIds": [
+    12,
+    14,
+    16
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 372058,
+   "title": "Your Name",
+   "overview": "Birbirini hiç görmemiş iki genç bedenlerini değiştirmeye başlar.",
+   "posterUrl": null,
+   "year": 2016,
+   "genreIds": [
+    16,
+    10749,
+    18
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 496243,
+   "title": "Parasite",
+   "overview": "Yoksul bir aile, zengin bir ailenin hayatına sızar.",
+   "posterUrl": null,
+   "year": 2019,
+   "genreIds": [
+    35,
+    53,
+    18
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 597,
+   "title": "Titanic",
+   "overview": "Batmaya mahkûm bir gemide doğan imkânsız bir aşk.",
+   "posterUrl": null,
+   "year": 1997,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 424,
+   "title": "Schindler's List",
+   "overview": "Bir iş insanı, Holokost sırasında binlerce hayat kurtarır.",
+   "posterUrl": null,
+   "year": 1993,
+   "genreIds": [
+    18,
+    36,
+    10752
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 857,
+   "title": "Saving Private Ryan",
+   "overview": "Bir manga, tek bir askeri cepheden geri getirmekle görevlendirilir.",
+   "posterUrl": null,
+   "year": 1998,
+   "genreIds": [
+    18,
+    36,
+    10752
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 530915,
+   "title": "1917",
+   "overview": "İki asker, düşman hattından kritik bir mesaj taşımak zorundadır.",
+   "posterUrl": null,
+   "year": 2019,
+   "genreIds": [
+    10752,
+    18,
+    28
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 694,
+   "title": "The Shining",
+   "overview": "Kışın kapanan bir otelde bekçilik yapan yazar delirmeye başlar.",
+   "posterUrl": null,
+   "year": 1980,
+   "genreIds": [
+    27,
+    53
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 539,
+   "title": "Psycho",
+   "overview": "Bir sekreter ıssız bir motelde saklanmaya çalışır.",
+   "posterUrl": null,
+   "year": 1960,
+   "genreIds": [
+    27,
+    18,
+    53
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 274,
+   "title": "The Silence of the Lambs",
+   "overview": "Genç bir FBI ajanı seri katili yakalamak için Hannibal Lecter'dan yardım ister.",
+   "posterUrl": null,
+   "year": 1991,
+   "genreIds": [
+    80,
+    18,
+    53,
+    27
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 807,
+   "title": "Se7en",
+   "overview": "İki dedektif, yedi ölümcül günahı temel alan bir katilin peşindedir.",
+   "posterUrl": null,
+   "year": 1995,
+   "genreIds": [
+    80,
+    9648,
+    53
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 77,
+   "title": "Memento",
+   "overview": "Kısa süreli hafızasını kaybeden bir adam karısının katilini arar.",
+   "posterUrl": null,
+   "year": 2000,
+   "genreIds": [
+    9648,
+    53
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 1124,
+   "title": "The Prestige",
+   "overview": "İki rakip sihirbazın tehlikeli takıntısı.",
+   "posterUrl": null,
+   "year": 2006,
+   "genreIds": [
+    18,
+    9648,
+    878
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 11324,
+   "title": "Shutter Island",
+   "overview": "Bir federal ajan, ada üzerindeki akıl hastanesinden kaçan bir hastayı arar.",
+   "posterUrl": null,
+   "year": 2010,
+   "genreIds": [
+    18,
+    53,
+    9648
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 313369,
+   "title": "La La Land",
+   "overview": "Los Angeles'ta bir caz piyanisti ile bir oyuncu adayının aşkı.",
+   "posterUrl": null,
+   "year": 2016,
+   "genreIds": [
+    35,
+    18,
+    10749,
+    10402
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 194,
+   "title": "Amélie",
+   "overview": "Paris'te utangaç bir garson, çevresindekilerin hayatını gizlice güzelleştirir.",
+   "posterUrl": null,
+   "year": 2001,
+   "genreIds": [
+    35,
+    10749
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 38,
+   "title": "Eternal Sunshine of the Spotless Mind",
+   "overview": "Ayrılan bir çift birbirlerini hafızalarından sildirir.",
+   "posterUrl": null,
+   "year": 2004,
+   "genreIds": [
+    878,
+    18,
+    10749
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 105,
+   "title": "Back to the Future",
+   "overview": "Bir genç, zaman makinesiyle 1955'e gider.",
+   "posterUrl": null,
+   "year": 1985,
+   "genreIds": [
+    12,
+    35,
+    878
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 85,
+   "title": "Raiders of the Lost Ark",
+   "overview": "Arkeolog Indiana Jones, Ahit Sandığı'nın peşine düşer.",
+   "posterUrl": null,
+   "year": 1981,
+   "genreIds": [
+    12,
+    28
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 329,
+   "title": "Jurassic Park",
+   "overview": "Klonlanmış dinozorların bulunduğu bir tema parkında işler ters gider.",
+   "posterUrl": null,
+   "year": 1993,
+   "genreIds": [
+    12,
+    878
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 299534,
+   "title": "Avengers: Endgame",
+   "overview": "Kalan kahramanlar evreni kurtarmak için son kez bir araya gelir.",
+   "posterUrl": null,
+   "year": 2019,
+   "genreIds": [
+    12,
+    878,
+    28
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 118340,
+   "title": "Guardians of the Galaxy",
+   "overview": "Uyumsuz bir ekip, galaksiyi tehdit eden bir küreyi korur.",
+   "posterUrl": null,
+   "year": 2014,
+   "genreIds": [
+    28,
+    878,
+    12
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 76341,
+   "title": "Mad Max: Fury Road",
+   "overview": "Kıyamet sonrası bir çölde nefes kesen bir kaçış.",
+   "posterUrl": null,
+   "year": 2015,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 98,
+   "title": "Gladiator",
+   "overview": "İhanete uğrayan bir general gladyatör olarak intikam peşine düşer.",
+   "posterUrl": null,
+   "year": 2000,
+   "genreIds": [
+    28,
+    18,
+    12
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 1726,
+   "title": "Iron Man",
+   "overview": "Bir silah üreticisi zırhlı bir kahramana dönüşür.",
+   "posterUrl": null,
+   "year": 2008,
+   "genreIds": [
+    28,
+    878,
+    12
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 324857,
+   "title": "Spider-Man: Into the Spider-Verse",
+   "overview": "Miles Morales, farklı evrenlerden gelen Örümcek-Adamlarla tanışır.",
+   "posterUrl": null,
+   "year": 2018,
+   "genreIds": [
+    28,
+    12,
+    16,
+    878
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 429,
+   "title": "The Good, the Bad and the Ugly",
+   "overview": "Üç silahşor, gömülü bir hazine için yarışır.",
+   "posterUrl": null,
+   "year": 1966,
+   "genreIds": [
+    37
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 68718,
+   "title": "Django Unchained",
+   "overview": "Özgürlüğüne kavuşan bir köle, karısını kurtarmak için ödül avcısıyla yola çıkar.",
+   "posterUrl": null,
+   "year": 2012,
+   "genreIds": [
+    18,
+    37
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 115,
+   "title": "The Big Lebowski",
+   "overview": "Rahat bir adam, bir milyonerle karıştırılınca başı belaya girer.",
+   "posterUrl": null,
+   "year": 1998,
+   "genreIds": [
+    35,
+    80
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 120467,
+   "title": "The Grand Budapest Hotel",
+   "overview": "Efsanevi bir otel konsiyerji ve lobi çocuğunun maceraları.",
+   "posterUrl": null,
+   "year": 2014,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 18785,
+   "title": "The Hangover",
+   "overview": "Bekârlığa veda partisinden sonra damadı kaybeden üç arkadaş.",
+   "posterUrl": null,
+   "year": 2009,
+   "genreIds": [
+    35
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 637,
+   "title": "Life Is Beautiful",
+   "overview": "Bir baba, toplama kampında oğlunu hayal gücüyle korur.",
+   "posterUrl": null,
+   "year": 1997,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 150540,
+   "title": "Inside Out",
+   "overview": "Küçük bir kızın zihnindeki duygular kontrol için yarışır.",
+   "posterUrl": null,
+   "year": 2015,
+   "genreIds": [
+    16,
+    10751,
+    18,
+    35
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 354912,
+   "title": "Coco",
+   "overview": "Müzisyen olmak isteyen bir çocuk ölüler diyarına geçer.",
+   "posterUrl": null,
+   "year": 2017,
+   "genreIds": [
+    10751,
+    16,
+    10402,
+    12
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 10681,
+   "title": "WALL·E",
+   "overview": "Yalnız bir temizlik robotu uzayda aşkı bulur.",
+   "posterUrl": null,
+   "year": 2008,
+   "genreIds": [
+    16,
+    878,
+    10751
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 8587,
+   "title": "The Lion King",
+   "overview": "Genç bir aslan, tahtını geri almak için geçmişiyle yüzleşir.",
+   "posterUrl": null,
+   "year": 1994,
+   "genreIds": [
+    10751,
+    16,
+    18
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 14160,
+   "title": "Up",
+   "overview": "Yaşlı bir adam, evini balonlarla uçurarak hayallerinin peşine düşer.",
+   "posterUrl": null,
+   "year": 2009,
+   "genreIds": [
+    16,
+    35,
+    10751,
+    12
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 346364,
+   "title": "It",
+   "overview": "Bir grup çocuk, kasabalarını korkutan palyaço ile savaşır.",
+   "posterUrl": null,
+   "year": 2017,
+   "genreIds": [
+    27,
+    14
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 419430,
+   "title": "Get Out",
+   "overview": "Genç bir adam, kız arkadaşının ailesini ziyaretinde ürkütücü sırlar keşfeder.",
+   "posterUrl": null,
+   "year": 2017,
+   "genreIds": [
+    9648,
+    53,
+    27
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 493922,
+   "title": "Hereditary",
+   "overview": "Büyükannenin ölümünden sonra bir aile karanlık bir mirasla yüzleşir.",
+   "posterUrl": null,
+   "year": 2018,
+   "genreIds": [
+    27,
+    9648,
+    53
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 138843,
+   "title": "The Conjuring",
+   "overview": "Paranormal araştırmacılar perili bir çiftlik evine yardıma gelir.",
+   "posterUrl": null,
+   "year": 2013,
+   "genreIds": [
+    27,
+    53
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 244786,
+   "title": "Whiplash",
+   "overview": "Hırslı bir davulcu ile acımasız hocasının çatışması.",
+   "posterUrl": null,
+   "year": 2014,
+   "genreIds": [
+    18,
+    10402
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 1422,
+   "title": "The Departed",
+   "overview": "Polis ve mafya birbirine köstebek yerleştirir.",
+   "posterUrl": null,
+   "year": 2006,
+   "genreIds": [
+    18,
+    53,
+    80
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 106646,
+   "title": "The Wolf of Wall Street",
+   "overview": "Bir borsacının yükselişi ve çöküşü.",
+   "posterUrl": null,
+   "year": 2013,
+   "genreIds": [
+    80,
+    18,
+    35
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 335984,
+   "title": "Blade Runner 2049",
+   "overview": "Genç bir blade runner, toplumu sarsacak bir sırrı ortaya çıkarır.",
+   "posterUrl": null,
+   "year": 2017,
+   "genreIds": [
+    878,
+    18
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 438631,
+   "title": "Dune",
+   "overview": "Genç Paul Atreides, galaksinin en değerli gezegeninin kaderini belirler.",
+   "posterUrl": null,
+   "year": 2021,
+   "genreIds": [
+    878,
+    12
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 545611,
+   "title": "Everything Everywhere All at Once",
+   "overview": "Bir çamaşırhane sahibi çoklu evreni kurtarmak zorunda kalır.",
+   "posterUrl": null,
+   "year": 2022,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 872585,
+   "title": "Oppenheimer",
+   "overview": "Atom bombasının babası J. Robert Oppenheimer'ın hikâyesi.",
+   "posterUrl": null,
+   "year": 2023,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 346698,
+   "title": "Barbie",
+   "overview": "Barbie, mükemmel dünyasından gerçek dünyaya adım atar.",
+   "posterUrl": null,
+   "year": 2023,
+   "genreIds": [
+    35,
+    12
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 671,
+   "title": "Harry Potter and the Philosopher's Stone",
+   "overview": "Genç bir büyücü Hogwarts'taki ilk yılına başlar.",
+   "posterUrl": null,
+   "year": 2001,
+   "genreIds": [
+    12,
+    14
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 70160,
+   "title": "The Hunger Games",
+   "overview": "Bir genç kız, ölümcül bir televizyon yarışmasında hayatta kalmaya çalışır.",
+   "posterUrl": null,
+   "year": 2012,
+   "genreIds": [
+    878,
+    12,
+    14
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 11216,
+   "title": "Cinema Paradiso",
+   "overview": "Bir film yönetmeni, çocukluğunun sinema salonunu ve makinistini hatırlar.",
+   "posterUrl": null,
+   "year": 1988,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 207,
+   "title": "Dead Poets Society",
+   "overview": "Sıra dışı bir öğretmen öğrencilerine hayatı yakalamayı öğretir.",
+   "posterUrl": null,
+   "year": 1989,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 489,
+   "title": "Good Will Hunting",
+   "overview": "Dâhi bir temizlikçi, bir terapistin yardımıyla geçmişiyle yüzleşir.",
+   "posterUrl": null,
+   "year": 1997,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 1585,
+   "title": "It's a Wonderful Life",
+   "overview": "Bir melek, umudunu kaybetmiş bir adama hayatının değerini gösterir.",
+   "posterUrl": null,
+   "year": 1946,
+   "genreIds": [
+    18,
+    10751,
+    14
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 13183,
+   "title": "Watchmen",
+   "overview": "Emekli kahramanlar, bir arkadaşlarının ölümünü araştırır.",
+   "posterUrl": null,
+   "year": 2009,
+   "genreIds": [
+    9648,
+    28,
+    878
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 37165,
+   "title": "The Truman Show",
+   "overview": "Bir adam, tüm hayatının bir televizyon programı olduğunu keşfeder.",
+   "posterUrl": null,
+   "year": 1998,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 73,
+   "title": "American History X",
+   "overview": "Eski bir neo-Nazi, kardeşini aynı yoldan döndürmeye çalışır.",
+   "posterUrl": null,
+   "year": 1998,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 1018,
+   "title": "Mulholland Drive",
+   "overview": "Hafızasını kaybeden bir kadın ve genç bir oyuncu Hollywood'da bir gizemi çözer.",
+   "posterUrl": null,
+   "year": 2001,
+   "genreIds": [
+    18,
+    53,
+    9648
+   ],
+   "rating": 7.8
+  }
+ ]
+}

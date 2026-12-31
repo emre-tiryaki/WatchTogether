@@ -122,7 +122,7 @@ class Browser implements AutoCloseable {
         see("#lobby");
     }
 
-    /** Keeps the deck of the next room short: the seed catalog has two movies of this genre. */
+    /** Keeps the deck of the next room short: the catalog of WatchTogetherE2E has two movies of this genre. */
     void chooseOnlyWesterns() {
         open("/#/profile");
         click("//*[@id='genres']//label[normalize-space()='Vahşi Batı']");

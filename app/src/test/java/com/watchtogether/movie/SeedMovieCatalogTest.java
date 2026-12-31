@@ -104,10 +104,13 @@ class SeedMovieCatalogTest {
         Set<Integer> genreIds = bundled.genres().stream().map(Genre::id).collect(Collectors.toSet());
 
         List<Movie> all = bundled.discover(Set.of());
-        assertThat(all).hasSize(SeedMovieCatalog.DISCOVER_LIMIT);
+        assertThat(all).hasSizeGreaterThanOrEqualTo(500);
         assertThat(bundled.genres()).hasSizeGreaterThanOrEqualTo(15);
         assertThat(all).allSatisfy(m -> {
             assertThat(m.title()).isNotBlank();
+            assertThat(m.overview()).isNotBlank();
+            assertThat(m.posterUrl()).startsWith("https://image.tmdb.org/t/p/w500/");
+            assertThat(m.genreIds()).isNotEmpty();
             assertThat(genreIds).containsAll(m.genreIds());
         });
         assertThat(bundled.search("a")).hasSize(SeedMovieCatalog.SEARCH_LIMIT);

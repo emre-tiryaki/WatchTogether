@@ -12,21 +12,12 @@ const CARD_EXIT_MS = 300;
 /** Systems accept double clicks up to about this slow. The second click must not vote for the next movie. */
 const DOUBLE_CLICK_MS = 500;
 const MIN_MEMBERS = 2;
-const STATUSES = ["LOBBY", "SWIPING", "FINISHED"];
 const PHASES = { LOBBY: "lobby", SWIPING: "swiping", FINISHED: "result" };
 const TITLES = { LOBBY: "Grup toplanıyor", SWIPING: "Hangisini izlersin?", FINISHED: "Bu akşamın sonucu" };
 
-/** Status, member count and votes never go down, so a view with a lower value is an old one. */
-function isBehind(view, current) {
-  const progress = ({ status, members }) =>
-    [STATUSES.indexOf(status), members.length, members.reduce((sum, member) => sum + member.swipes, 0)];
-  const now = progress(current);
-  return progress(view).some((value, i) => value < now[i]);
-}
-
 /**
  * Joins and shows a room, and keeps it up to date.
- * @param app {fail(error): the room cannot be shown, shown(): the first view is on the page}
+ * @param app {fail(error): the room cannot be shown, shown(): the first view is on the page, left(): the user has left}
  * @returns a function that leaves the screen
  */
 export function openRoom(code, user, app) {
@@ -36,6 +27,7 @@ export function openRoom(code, user, app) {
   let genreNames = new Map();
   let closed = false;
   let voting = false;
+  let leaving = false;
   let disconnect = null;
   let retryTimer = null;
   let failures = 0;
@@ -124,7 +116,11 @@ export function openRoom(code, user, app) {
   /* State */
 
   function accept(view) {
-    if (closed || (room && isBehind(view, room))) return;
+    if (closed || (room && view.revision < room.revision)) return;
+    if (!view.members.some((member) => member.username === user.username)) {
+      if (!leaving) app.fail(new Error("Artık bu odada değilsin."));
+      return;
+    }
     const previous = room;
     room = view;
     if (room.status === "FINISHED") {
@@ -142,6 +138,9 @@ export function openRoom(code, user, app) {
     const known = new Set(previous.members.map((member) => member.username));
     const joined = room.members.map((member) => member.username).filter((name) => !known.has(name));
     if (joined.length) announce(`${joined.join(", ")} odaya katıldı`);
+    const present = new Set(room.members.map((member) => member.username));
+    const gone = previous.members.map((member) => member.username).filter((name) => !present.has(name));
+    if (gone.length) announce(`${gone.join(", ")} odadan ayrıldı`);
   }
 
   const me = () => room.members.find((member) => member.username === user.username);
@@ -240,8 +239,13 @@ export function openRoom(code, user, app) {
           tags.length ? el("span", { className: "facts" }, ` (${tags.join(", ")})`) : null),
         room.status === "LOBBY" ? null
           : el("span", { className: "state" }, member.finished ? "bitirdi" : `${member.swipes} / ${room.deckSize}`),
+        room.host === user.username && member.username !== user.username && room.status !== "FINISHED"
+          ? el("button", { type: "button", className: "quiet remove", ariaLabel: `${member.username} odadan çıkar`,
+            onclick: ({ currentTarget }) => whileBusy(currentTarget, () => removeMember(member.username)) }, "Çıkar")
+          : null,
         room.status === "LOBBY" ? null : bar);
     }));
+    $("#leave-room").hidden = room.status === "FINISHED";
   }
 
   function renderLobby() {
@@ -315,6 +319,26 @@ export function openRoom(code, user, app) {
     }
   }
 
+  async function removeMember(username) {
+    const self = username === user.username;
+    const question = self ? "Odadan ayrılmak istiyor musun?" : `${username} odadan çıkarılsın mı?`;
+    const warning = room.status === "SWIPING" ? " Verilen oylar sayılmaz ve odaya geri dönülemez." : "";
+    if (!confirm(question + warning)) return;
+    $("#member-error").textContent = "";
+    leaving = self;
+    try {
+      await api("DELETE", `${path}/members/${encodeURIComponent(username)}`);
+      if (closed) return;
+      if (self) app.left();
+      else await refresh();
+    } catch (error) {
+      if (closed) return;
+      leaving = false;
+      await refresh();
+      if (!closed) $("#member-error").textContent = error.message;
+    }
+  }
+
   async function copyLink() {
     const link = $("#invite-link");
     try {
@@ -334,11 +358,12 @@ export function openRoom(code, user, app) {
   }
 
   $("#invite-link").value = `${location.origin}/#/room/${code}`;
-  for (const id of ["copy-status", "start-error", "vote-error"]) $(`#${id}`).textContent = "";
+  for (const id of ["copy-status", "start-error", "vote-error", "member-error"]) $(`#${id}`).textContent = "";
   showOffline(null);
   delete $("#ticket").dataset.key;
   on($("#start"), "click", ({ currentTarget }) => whileBusy(currentTarget, start));
   on($("#copy-link"), "click", copyLink);
+  on($("#leave-room"), "click", ({ currentTarget }) => whileBusy(currentTarget, () => removeMember(user.username)));
   for (const button of document.querySelectorAll("[data-choice]")) {
     on(button, "click", () => vote(button.dataset.choice));
   }

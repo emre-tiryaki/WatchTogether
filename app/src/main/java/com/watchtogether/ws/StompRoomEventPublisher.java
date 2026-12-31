@@ -1,5 +1,6 @@
 package com.watchtogether.ws;
 
+import com.watchtogether.room.MemberView;
 import com.watchtogether.room.RoomEvent;
 import com.watchtogether.room.RoomEventPublisher;
 import org.slf4j.Logger;
@@ -13,6 +14,7 @@ import java.util.ArrayDeque;
 import java.util.Map;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 
 /**
  * Pushes room events to STOMP subscribers of /topic/rooms/{code} after the transaction commits, or at once when
@@ -34,11 +36,13 @@ public class StompRoomEventPublisher implements RoomEventPublisher {
     private static final Logger log = LoggerFactory.getLogger(StompRoomEventPublisher.class);
 
     private final SimpMessageSendingOperations messaging;
+    private final SubscriptionRevoker revoker;
     /** Unsent events per room code. The map operations also serialize the work on one room. */
     private final Map<String, Queue<Entry>> queues = new ConcurrentHashMap<>();
 
-    public StompRoomEventPublisher(SimpMessageSendingOperations messaging) {
+    StompRoomEventPublisher(SimpMessageSendingOperations messaging, SubscriptionRevoker revoker) {
         this.messaging = messaging;
+        this.revoker = revoker;
     }
 
     @Override
@@ -76,7 +80,12 @@ public class StompRoomEventPublisher implements RoomEventPublisher {
 
     private void send(RoomEvent event) {
         try {
-            messaging.convertAndSend(TOPIC_PREFIX + event.code(), event);
+            String topic = TOPIC_PREFIX + event.code();
+            messaging.convertAndSend(topic, event);
+            if (event.type() == RoomEvent.Type.MEMBER_LEFT) { // After FINISHED there are no more events.
+                revoker.keepOnly(topic, event.room().members().stream().map(MemberView::username)
+                        .collect(Collectors.toSet()));
+            }
         } catch (RuntimeException e) {
             log.error("Could not send {} to room {}", event.type(), event.code(), e);
         }

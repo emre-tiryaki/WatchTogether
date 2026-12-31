@@ -715,6 +715,54 @@ class WatchTogetherE2E extends BrowserTest {
     }
 
     @Test
+    void theHomeScreenListsTheRoomsOfTheUser() {
+        Browser alice = browser("alice").registered();
+        assertThat(alice.driver.findElement(By.id("my-rooms")).isDisplayed()).isFalse();
+        String code = alice.createRoom();
+
+        alice.click(".brand");
+        alice.waitForTexts("#rooms .title", "Grup toplanıyor");
+        alice.click("#rooms a");
+
+        alice.waitForText("#room-code", code);
+    }
+
+    @Test
+    void theHostRemovesAMemberWhoStoppedVoting() {
+        Browser alice = browser("alice").registered();
+        Browser bob = browser("bob").registered();
+        alice.chooseOnlyWesterns();
+        startRoom(alice, bob);
+        alice.vote(WANT);
+        alice.waitForText("#ticket .position", "2 / 2");
+        alice.vote(MAYBE);
+        alice.see("#waiting");
+        assertThat(bob.texts("#members .remove")).isEmpty();
+
+        alice.click("#members .remove");
+        alice.driver.switchTo().alert().accept();
+
+        alice.waitForText("#result-verdict", "Hepinizin zevkine en uygun film");
+        alice.waitForTexts(MEMBER_NAMES, alice.username);
+        bob.waitForText("#error-text", "Artık bu odada değilsin");
+    }
+
+    @Test
+    void theNextMemberLeadsTheRoomWhenTheHostLeaves() {
+        Browser alice = browser("alice").registered();
+        Browser bob = browser("bob").registered();
+        bob.joinRoom(alice.createRoom());
+        assertThat(bob.texts("#start")).containsExactly("");
+
+        alice.click("#leave-room");
+        alice.driver.switchTo().alert().accept();
+
+        alice.see("#home");
+        bob.waitForTexts(MEMBER_NAMES, bob.username);
+        bob.see("#start");
+    }
+
+    @Test
     void unknownRoomsAreExplained() {
         Browser alice = browser("alice").registered();
         alice.type("#join-form [name=code]", " ZZZZZZ "); // Pasted codes can have spaces around them.

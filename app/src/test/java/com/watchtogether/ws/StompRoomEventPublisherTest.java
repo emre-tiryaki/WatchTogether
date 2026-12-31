@@ -1,16 +1,19 @@
 package com.watchtogether.ws;
 
 import com.watchtogether.domain.RoomStatus;
+import com.watchtogether.room.MemberView;
 import com.watchtogether.room.RoomEvent;
 import com.watchtogether.room.RoomView;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.InOrder;
 import org.springframework.messaging.MessageDeliveryException;
 import org.springframework.messaging.simp.SimpMessageSendingOperations;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.util.List;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.mockito.ArgumentMatchers.any;
@@ -28,7 +31,8 @@ class StompRoomEventPublisherTest {
     private static final String TOPIC = "/topic/rooms/ABCDEF";
 
     private final SimpMessageSendingOperations messaging = mock(SimpMessageSendingOperations.class);
-    private final StompRoomEventPublisher publisher = new StompRoomEventPublisher(messaging);
+    private final SubscriptionRevoker revoker = mock(SubscriptionRevoker.class);
+    private final StompRoomEventPublisher publisher = new StompRoomEventPublisher(messaging, revoker);
 
     private final RoomEvent joined = event(RoomEvent.Type.MEMBER_JOINED, ROOM);
     private final RoomEvent started = event(RoomEvent.Type.STARTED, ROOM);
@@ -49,6 +53,17 @@ class StompRoomEventPublisherTest {
         transaction.commit();
 
         verify(messaging).convertAndSend(TOPIC, joined);
+    }
+
+    @Test
+    void whoLeavesGetsThatEventAndNoMore() {
+        RoomEvent left = event(RoomEvent.Type.MEMBER_LEFT, ROOM);
+
+        publisher.publish(left);
+
+        InOrder order = inOrder(messaging, revoker);
+        order.verify(messaging).convertAndSend(TOPIC, left);
+        order.verify(revoker).keepOnly(TOPIC, Set.of("alice"));
     }
 
     @Test
@@ -160,6 +175,7 @@ class StompRoomEventPublisherTest {
     }
 
     private static RoomEvent event(RoomEvent.Type type, String code) {
-        return new RoomEvent(type, code, new RoomView(code, RoomStatus.LOBBY, "alice", List.of(), 0, null, false));
+        return new RoomEvent(type, code, new RoomView(code, RoomStatus.LOBBY, "alice", List.of(new MemberView("alice", true, 0, false)),
+                0, null, false, 0));
     }
 }

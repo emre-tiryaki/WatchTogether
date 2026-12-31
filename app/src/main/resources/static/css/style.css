@@ -190,6 +190,7 @@ legend { padding: 0; margin-bottom: .75rem; }
 .movies .poster.blank span { display: none; }
 .movies .title { font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
 .movies .actions { gap: .5rem; margin-top: .4rem; }
+.movies .seat { justify-self: center; }
 .movies button.quiet { padding: .3rem 0; }
 
 /* Room */
@@ -222,10 +223,12 @@ legend { padding: 0; margin-bottom: .75rem; }
 
 .group { display: grid; gap: 1rem; align-content: start; }
 .members { display: grid; gap: 1rem; }
-.members li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: center; }
+.members li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: .25rem 1rem; align-items: center; }
 .members .seat { margin-left: .2rem; }
 .members .name { font-weight: 700; overflow-wrap: anywhere; }
 .members .state { font-variant-numeric: tabular-nums; }
+.members .remove { grid-column: 4; padding: .3rem 0; }
+#leave-room { justify-self: start; }
 .bar { grid-column: 2 / -1; height: .4rem; border-radius: 99px; background: var(--line); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--seat); }
 

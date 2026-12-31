@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.springframework.data.domain.Limit;
 import org.springframework.transaction.support.TransactionOperations;
 
 import java.util.*;
@@ -439,6 +440,148 @@ class RoomServiceTest {
 
             assertThatThrownBy(() -> service.remainingDeck(CODE, carol.getId()))
                     .isInstanceOf(ForbiddenException.class);
+        }
+    }
+
+    @Nested
+    class Leave {
+
+        @Test
+        void aMemberLeavesTheLobby() {
+            Room room = roomWith(alice, bob);
+
+            service.removeMember(CODE, bob.getId(), "bob");
+
+            assertThat(room.findMember(bob.getId())).isEmpty();
+            assertThat(eventTypes()).containsExactly(RoomEvent.Type.MEMBER_LEFT);
+            assertThat(published.get(0).room().members()).extracting(MemberView::username).containsExactly("alice");
+        }
+
+        @Test
+        void theHostRemovesAnotherMember() {
+            Room room = roomWith(alice, bob, carol);
+
+            service.removeMember(CODE, alice.getId(), "BOB");
+
+            assertThat(room.getMembers()).extracting(m -> m.getUser().getUsername()).containsExactly("alice", "carol");
+        }
+
+        @Test
+        void othersCannotRemoveAnyone() {
+            Room room = roomWith(alice, bob, carol);
+
+            assertThatThrownBy(() -> service.removeMember(CODE, bob.getId(), "carol"))
+                    .isInstanceOf(ForbiddenException.class);
+            assertThatThrownBy(() -> service.removeMember(CODE, user(9, "mallory").getId(), "mallory"))
+                    .isInstanceOf(ForbiddenException.class);
+            assertThat(room.getMembers()).hasSize(3);
+        }
+
+        @Test
+        void removingSomeoneWhoIsNotThereIsNotFound() {
+            roomWith(alice, bob);
+
+            assertThatThrownBy(() -> service.removeMember(CODE, alice.getId(), "carol"))
+                    .isInstanceOf(NotFoundException.class);
+        }
+
+        @Test
+        void theNextMemberBecomesHostWhenTheHostLeaves() {
+            roomWith(alice, bob, carol);
+
+            service.removeMember(CODE, alice.getId(), "alice");
+
+            assertThat(published.get(0).room().host()).isEqualTo("bob");
+            assertThat(service.start(CODE, bob.getId()).status()).isEqualTo(RoomStatus.SWIPING);
+        }
+
+        @Test
+        void aRoomWithoutMembersIsDeleted() {
+            Room room = roomWith(alice);
+
+            service.removeMember(CODE, alice.getId(), "alice");
+
+            verify(rooms).delete(room);
+            assertThat(published).isEmpty();
+        }
+
+        @Test
+        void theVoteFinishesWhenTheLastOpenMemberLeaves() {
+            Room room = startedRoomWith(alice, bob, carol);
+            long favorite = room.getDeck().get(3);
+            service.swipe(CODE, carol.getId(), favorite, Choice.NO); // Does not count after she left.
+            voteForAll(room, alice, movie -> movie == favorite ? Choice.WANT : Choice.MAYBE);
+            voteForAll(room, bob, movie -> Choice.MAYBE);
+            published.clear();
+
+            service.removeMember(CODE, alice.getId(), "carol");
+
+            assertThat(eventTypes()).containsExactly(RoomEvent.Type.FINISHED);
+            assertThat(room.getStatus()).isEqualTo(RoomStatus.FINISHED);
+            assertThat(room.getResultMovieId()).isEqualTo(favorite);
+            assertThat(room.isUnanimous()).isTrue();
+        }
+
+        @Test
+        void aFinishedRoomStaysAsItIs() {
+            Room room = startedRoomWith(alice, bob);
+            voteForAll(room, alice, movie -> Choice.NO);
+            voteForAll(room, bob, movie -> Choice.NO);
+
+            assertThatThrownBy(() -> service.removeMember(CODE, bob.getId(), "bob"))
+                    .isInstanceOf(ConflictException.class);
+        }
+
+        @Test
+        void everyChangeRaisesTheRevision() {
+            List<Long> revisions = new ArrayList<>();
+            revisions.add(service.create(alice.getId()).revision());
+            revisions.add(service.join(CODE, bob.getId()).revision());
+            revisions.add(service.join(CODE, carol.getId()).revision());
+            service.removeMember(CODE, carol.getId(), "carol");
+            revisions.add(service.get(CODE, alice.getId()).revision());
+            revisions.add(service.start(CODE, alice.getId()).revision());
+            long movie = storedRooms.get(CODE).getDeck().get(0);
+            revisions.add(service.swipe(CODE, alice.getId(), movie, Choice.WANT).room().revision());
+
+            assertThat(revisions).isSorted().doesNotHaveDuplicates();
+        }
+    }
+
+    @Nested
+    class ListRooms {
+
+        private static RoomRepository.RoomRow row(String code, RoomStatus status, Long result) {
+            RoomRepository.RoomRow row = mock(RoomRepository.RoomRow.class);
+            when(row.getCode()).thenReturn(code);
+            when(row.getStatus()).thenReturn(status);
+            when(row.getResultMovieId()).thenReturn(result);
+            return row;
+        }
+
+        private static RoomRepository.MemberRow member(String code, String name) {
+            RoomRepository.MemberRow row = mock(RoomRepository.MemberRow.class);
+            when(row.getCode()).thenReturn(code);
+            when(row.getUsername()).thenReturn(name);
+            return row;
+        }
+
+        @Test
+        void hasMembersAndResultOfEveryRoom() {
+            List<RoomRepository.RoomRow> rows = List.of(row("BBBBBB", RoomStatus.FINISHED, 5L),
+                    row("AAAAAA", RoomStatus.LOBBY, null));
+            List<RoomRepository.MemberRow> members = List.of(member("AAAAAA", "alice"), member("BBBBBB", "bob"),
+                    member("BBBBBB", "alice"));
+            when(rooms.findRowsByMember(alice.getId(), Limit.of(RoomService.LIST_SIZE))).thenReturn(rows);
+            when(rooms.findMemberRows(List.of("BBBBBB", "AAAAAA"))).thenReturn(members);
+
+            List<RoomSummary> list = service.list(alice.getId());
+
+            assertThat(list).extracting(RoomSummary::code).containsExactly("BBBBBB", "AAAAAA");
+            assertThat(list.get(0).members()).containsExactly("bob", "alice");
+            assertThat(list.get(0).result().id()).isEqualTo(5);
+            assertThat(list.get(1).members()).containsExactly("alice");
+            assertThat(list.get(1).result()).isNull();
         }
     }
 

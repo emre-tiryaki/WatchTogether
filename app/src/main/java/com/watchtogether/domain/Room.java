@@ -37,6 +37,10 @@ public class Room {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
+    /** Grows with every change that members see, so that clients can tell an old view from a new one. */
+    @Column(nullable = false)
+    private long revision;
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "room_deck", joinColumns = @JoinColumn(name = "room_id"))
     @OrderColumn(name = "deck_order")
@@ -67,6 +71,10 @@ public class Room {
     public List<Long> getDeck() { return deck; }
     public List<RoomMember> getMembers() { return members; }
 
+    public long getRevision() { return revision; }
+    public void nextRevision() { revision++; }
+    public void setHost(User host) { this.host = host; }
+
     public void setResult(Long movieId, boolean unanimous) {
         this.resultMovieId = movieId;
         this.unanimous = unanimous;
@@ -78,6 +86,10 @@ public class Room {
 
     public Optional<RoomMember> findMember(long userId) {
         return members.stream().filter(m -> m.getUser().getId() == userId).findFirst();
+    }
+
+    public Optional<RoomMember> findMember(String username) {
+        return members.stream().filter(m -> m.getUser().getUsername().equalsIgnoreCase(username)).findFirst();
     }
 
     public RoomMember addMember(User user) {

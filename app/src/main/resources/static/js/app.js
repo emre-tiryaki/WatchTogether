@@ -2,6 +2,7 @@ import { api, currentUser, login, logout, register, watchLogin } from "./api.js"
 import { $, onSubmit, whileBusy } from "./dom.js";
 import { openProfile, profileSaved } from "./profile.js";
 import { openRoom } from "./room.js";
+import { showRooms } from "./rooms.js";
 
 const CODE = /^[a-z0-9]{6}$/i;
 
@@ -56,6 +57,7 @@ async function route() {
     show("loading");
     leave = openRoom(code.toUpperCase(), user, {
       shown: () => show("room"),
+      left: goHome,
       fail: (error) => {
         leave();
         fail(error, route);
@@ -93,6 +95,8 @@ function showLanding() {
   $("#home").hidden = !user;
   for (const error of document.querySelectorAll("#screen-landing .error")) error.textContent = "";
   show("landing", user ? "Oda kur ya da katıl" : "Giriş yap");
+  const number = visit;
+  if (user) showRooms(() => number === visit);
 }
 
 /** The login ended, or another tab logged in as someone else. Never acts for that user unasked. */

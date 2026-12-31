@@ -4,6 +4,7 @@ import com.watchtogether.domain.Choice;
 import com.watchtogether.error.BadRequestException;
 import com.watchtogether.movie.Movie;
 import com.watchtogether.room.RoomService;
+import com.watchtogether.room.RoomSummary;
 import com.watchtogether.room.RoomView;
 import com.watchtogether.room.SwipeOutcome;
 import com.watchtogether.security.AppUserPrincipal;
@@ -33,6 +34,12 @@ public class RoomController {
         return ResponseEntity.status(HttpStatus.CREATED).body(rooms.create(user.id()));
     }
 
+    /** The latest rooms of the user, newest first. */
+    @GetMapping
+    public List<RoomSummary> list(@AuthenticationPrincipal AppUserPrincipal user) {
+        return rooms.list(user.id());
+    }
+
     @GetMapping("/{code}")
     public RoomView get(@AuthenticationPrincipal AppUserPrincipal user, @PathVariable String code) {
         return rooms.get(code, user.id());
@@ -41,6 +48,14 @@ public class RoomController {
     @PostMapping("/{code}/join")
     public RoomView join(@AuthenticationPrincipal AppUserPrincipal user, @PathVariable String code) {
         return rooms.join(code, user.id());
+    }
+
+    /** Leaves the room, or removes another member (host only). 204. */
+    @DeleteMapping("/{code}/members/{username}")
+    public ResponseEntity<Void> removeMember(@AuthenticationPrincipal AppUserPrincipal user, @PathVariable String code,
+                                             @PathVariable String username) {
+        rooms.removeMember(code, user.id(), username);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/{code}/start")

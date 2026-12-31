@@ -9,6 +9,7 @@ import com.watchtogether.error.NotFoundException;
 import com.watchtogether.movie.Movie;
 import com.watchtogether.room.MemberView;
 import com.watchtogether.room.RoomService;
+import com.watchtogether.room.RoomSummary;
 import com.watchtogether.room.RoomView;
 import com.watchtogether.room.SwipeOutcome;
 import com.watchtogether.security.AppUserPrincipal;
@@ -23,14 +24,17 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import java.time.Instant;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -50,7 +54,7 @@ class RoomControllerTest {
 
     private static RoomView view(RoomStatus status, Movie result) {
         return new RoomView(CODE, status, "alice", List.of(new MemberView("alice", true, 0, false)), 20, result,
-                result != null);
+                result != null, 1);
     }
 
     private static MockHttpServletRequestBuilder swipe(String json) {
@@ -108,6 +112,27 @@ class RoomControllerTest {
         mvc.perform(post("/api/rooms/{code}/join", CODE).with(user(ALICE)).with(csrf()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value("Room is full"));
+    }
+
+    @Test
+    void listReturnsTheRoomsOfTheUser() throws Exception {
+        when(rooms.list(7)).thenReturn(List.of(new RoomSummary(CODE, RoomStatus.FINISHED,
+                Instant.parse("2027-01-01T20:00:00Z"), List.of("alice", "bob"), MOVIE)));
+
+        mvc.perform(get("/api/rooms").with(user(ALICE)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].code").value(CODE))
+                .andExpect(jsonPath("$[0].createdAt").value("2027-01-01T20:00:00Z"))
+                .andExpect(jsonPath("$[0].members[1]").value("bob"))
+                .andExpect(jsonPath("$[0].result.title").value("Inception"));
+    }
+
+    @Test
+    void removingAMemberReturns204() throws Exception {
+        mvc.perform(delete("/api/rooms/{code}/members/{name}", CODE, "bob").with(user(ALICE)).with(csrf()))
+                .andExpect(status().isNoContent());
+
+        verify(rooms).removeMember(CODE, 7, "bob");
     }
 
     @Test

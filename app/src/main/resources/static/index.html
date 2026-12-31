@@ -87,7 +87,11 @@
           <p class="error" role="alert"></p>
           <button>Oda kur</button>
         </form>
-        <p>Öneriler grubun zevkine göre seçilir. <a href="#/profile">Zevk profilini düzenle</a></p>
+        <p>Öneriler herkesin zevkine ve önceki oylarına göre seçilir. <a href="#/profile">Zevk profilini düzenle</a></p>
+        <section id="my-rooms" aria-labelledby="my-rooms-title" hidden>
+          <h2 id="my-rooms-title">Odalarım</h2>
+          <ul id="rooms" class="movies"></ul>
+        </section>
       </div>
     </section>
 
@@ -185,6 +189,8 @@
         <section class="group" aria-labelledby="group-title">
           <h2 id="group-title">Odadakiler</h2>
           <ul id="members" class="members"></ul>
+          <p id="member-error" class="error" role="alert"></p>
+          <button type="button" id="leave-room" class="quiet">Odadan ayrıl</button>
         </section>
       </div>
     </section>

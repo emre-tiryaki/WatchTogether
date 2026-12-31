@@ -10,6 +10,7 @@ import com.watchtogether.room.RoomCodeGenerator;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Limit;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import java.time.temporal.ChronoUnit;
@@ -125,6 +126,52 @@ abstract class PersistenceContract {
                 .containsExactlyInAnyOrder(Choice.WANT, Choice.WATCHED);
         assertThatThrownBy(() -> swipes.save(new Swipe(roomId, host.getId(), 1L, Choice.NO, List.of())))
                 .isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
+    void listsTheRoomsOfAUserNewestFirst() {
+        User alice = newUser();
+        User bob = newUser();
+        Room old = rooms.save(newRoom(alice));
+        Room shared = newRoom(bob);
+        shared.addMember(alice);
+        shared.setResult(7L, true);
+        rooms.save(shared);
+        rooms.save(newRoom(bob));
+
+        assertThat(rooms.findRowsByMember(alice.getId(), Limit.of(10))).extracting(RoomRepository.RoomRow::getCode)
+                .containsExactly(shared.getCode(), old.getCode());
+        assertThat(rooms.findRowsByMember(alice.getId(), Limit.of(1))).singleElement().satisfies(row -> {
+            assertThat(row.getStatus()).isEqualTo(RoomStatus.LOBBY);
+            assertThat(row.getResultMovieId()).isEqualTo(7L);
+            assertThat(row.getCreatedAt()).isNotNull();
+        });
+        assertThat(rooms.findMemberRows(List.of(shared.getCode()))).extracting(RoomRepository.MemberRow::getUsername)
+                .containsExactly(bob.getUsername(), alice.getUsername());
+    }
+
+    @Test
+    void aMemberCanBeRemovedAndARoomWithVotesDeleted() {
+        User host = newUser();
+        User guest = newUser();
+        Room room = newRoom(host);
+        room.addMember(guest);
+        room.getDeck().add(1L);
+        long id = rooms.save(room).getId();
+        swipes.save(new Swipe(id, guest.getId(), 1L, Choice.WANT, List.of()));
+
+        Room loaded = rooms.findById(id).orElseThrow();
+        loaded.getMembers().remove(loaded.findMember(guest.getId()).orElseThrow());
+        loaded.setHost(host);
+        loaded.nextRevision();
+        rooms.save(loaded);
+
+        Room changed = rooms.findById(id).orElseThrow();
+        assertThat(changed.getMembers()).hasSize(1);
+        assertThat(changed.getRevision()).isEqualTo(1);
+        rooms.delete(changed);
+        assertThat(rooms.findById(id)).isEmpty();
+        assertThat(swipes.findByRoomId(id)).isEmpty();
     }
 
     @Test

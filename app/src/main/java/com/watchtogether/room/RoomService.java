@@ -16,6 +16,7 @@ import com.watchtogether.repository.RoomRepository;
 import com.watchtogether.repository.SwipeRepository;
 import com.watchtogether.repository.UserRepository;
 import com.watchtogether.user.UserService;
+import org.springframework.data.domain.Limit;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,13 +32,14 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/** Room lifecycle: create, join, start, swipe, result. */
+/** Room lifecycle: create, join, leave, start, swipe, result. */
 @Service
 @Transactional
 public class RoomService {
 
     public static final int MIN_MEMBERS_TO_START = 2;
     public static final int DECK_SIZE = 20;
+    public static final int LIST_SIZE = 10;
     /** Each liked movie costs two catalog calls. Enough for two movies of every member in a full room. */
     public static final int MAX_LIKED_LOOKUPS = 2 * Room.MAX_MEMBERS;
 
@@ -87,6 +89,7 @@ public class RoomService {
             throw new ConflictException("Room is full");
         }
         room.addMember(user);
+        room.nextRevision();
         RoomView view = view(rooms.save(room));
         publish(RoomEvent.Type.MEMBER_JOINED, view);
         return view;
@@ -132,10 +135,54 @@ public class RoomService {
         room.getDeck().clear();
         deck.forEach(m -> room.getDeck().add(m.id()));
         room.setStatus(RoomStatus.SWIPING);
+        room.nextRevision();
 
         RoomView view = view(rooms.save(room));
         publish(RoomEvent.Type.STARTED, view);
         return view;
+    }
+
+    /** The latest rooms of the user, newest first. No transaction, because the catalog can be slow. */
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+    public List<RoomSummary> list(long userId) {
+        List<RoomRepository.RoomRow> rows = rooms.findRowsByMember(userId, Limit.of(LIST_SIZE));
+        Map<String, List<String>> members = rooms
+                .findMemberRows(rows.stream().map(RoomRepository.RoomRow::getCode).toList()).stream()
+                .collect(Collectors.groupingBy(RoomRepository.MemberRow::getCode,
+                        Collectors.mapping(RoomRepository.MemberRow::getUsername, Collectors.toList())));
+        return rows.stream()
+                .map(row -> new RoomSummary(row.getCode(), row.getStatus(), row.getCreatedAt(),
+                        members.getOrDefault(row.getCode(), List.of()),
+                        Optional.ofNullable(row.getResultMovieId()).flatMap(catalog::findById).orElse(null)))
+                .toList();
+    }
+
+    /**
+     * A member leaves, or the host removes one, for example because they stopped voting. When the host leaves, the
+     * member who joined next becomes host. Their votes no longer count, so this can finish the room. The last member
+     * takes the room with them. 409 when the room is finished.
+     */
+    public void removeMember(String code, long actorId, String username) {
+        Room room = memberRoom(lockedRoom(code), actorId);
+        RoomMember member = room.findMember(username)
+                .orElseThrow(() -> new NotFoundException("Member not found"));
+        if (member.getUser().getId() != actorId && !room.isHost(user(actorId))) {
+            throw new ForbiddenException("Only the host can remove members");
+        }
+        if (room.getStatus() == RoomStatus.FINISHED) {
+            throw new ConflictException("Room has already finished");
+        }
+        room.getMembers().remove(member);
+        if (room.getMembers().isEmpty()) {
+            rooms.delete(room);
+            return;
+        }
+        if (room.isHost(member.getUser())) {
+            room.setHost(room.getMembers().get(0).getUser());
+        }
+        boolean finished = room.getStatus() == RoomStatus.SWIPING && finishIfComplete(room);
+        room.nextRevision();
+        publish(finished ? RoomEvent.Type.FINISHED : RoomEvent.Type.MEMBER_LEFT, view(rooms.save(room)));
     }
 
     /** Members only. */
@@ -184,15 +231,20 @@ public class RoomService {
             room.findMember(userId).ifPresent(m -> m.setFinished(true));
         }
 
-        boolean everyoneFinished = room.getMembers().stream().allMatch(RoomMember::isFinished);
-        if (everyoneFinished) {
-            pickMovie(room);
-            room.setStatus(RoomStatus.FINISHED);
-        }
-
+        boolean everyoneFinished = finishIfComplete(room);
+        room.nextRevision();
         RoomView view = view(rooms.save(room));
         publish(everyoneFinished ? RoomEvent.Type.FINISHED : RoomEvent.Type.PROGRESS, view);
         return new SwipeOutcome(remaining, view);
+    }
+
+    private boolean finishIfComplete(Room room) {
+        if (!room.getMembers().stream().allMatch(RoomMember::isFinished)) {
+            return false;
+        }
+        pickMovie(room);
+        room.setStatus(RoomStatus.FINISHED);
+        return true;
     }
 
     /** Uses the profiles as they are now, not as they were at the start. */
@@ -280,7 +332,7 @@ public class RoomService {
         Movie result = room.getResultMovieId() == null ? null
                 : catalog.findById(room.getResultMovieId()).orElse(null);
         return new RoomView(room.getCode(), room.getStatus(), room.getHost().getUsername(), members,
-                room.getDeck().size(), result, room.isUnanimous());
+                room.getDeck().size(), result, room.isUnanimous(), room.getRevision());
     }
 
     private void publish(RoomEvent.Type type, RoomView view) {

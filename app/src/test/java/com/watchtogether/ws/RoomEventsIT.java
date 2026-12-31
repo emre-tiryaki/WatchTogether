@@ -137,7 +137,7 @@ class RoomEventsIT {
 
         for (int i = 0; i < 200; i++) {
             publisher.publish(new RoomEvent(RoomEvent.Type.PROGRESS, code,
-                    new RoomView(code, RoomStatus.SWIPING, alice.username, List.of(), i, null, false)));
+                    new RoomView(code, RoomStatus.SWIPING, alice.username, List.of(), i, null, false, i)));
         }
 
         for (int i = 0; i < 200; i++) {
@@ -204,6 +204,26 @@ class RoomEventsIT {
         headers.setOrigin("http://localhost:" + port);
 
         assertThat(connect(headers).session.isConnected()).isTrue();
+    }
+
+    @Test
+    void aRemovedMemberIsToldAndThenHearsNothingMore() throws Exception {
+        Browser alice = new Browser("alice");
+        Browser bob = new Browser("bob");
+        String code = alice.createRoom();
+        bob.post("/api/rooms/" + code + "/join", "");
+        Socket aliceSocket = connect(alice).subscribe(code);
+        Socket bobSocket = connect(bob).subscribe(code);
+
+        rooms.removeMember(code, alice.id, bob.username);
+        new Browser("carol").post("/api/rooms/" + code + "/join", "");
+
+        for (Socket socket : List.of(aliceSocket, bobSocket)) {
+            assertThat(socket.nextEvent("MEMBER_LEFT").get("room").get("members").findValuesAsText("username"))
+                    .containsExactly(alice.username);
+        }
+        aliceSocket.nextEvent("MEMBER_JOINED");
+        assertThat(bobSocket.events.poll(500, TimeUnit.MILLISECONDS)).isNull();
     }
 
     @Test

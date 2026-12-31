@@ -15,7 +15,8 @@ import org.springframework.stereotype.Component;
 /**
  * Decides which client frames reach the broker: members may subscribe to their room, nobody may send.
  * A rejected frame is answered with an ERROR frame, and the connection is closed.
- * Checking only the subscription is enough, because nobody can leave a room, and the end of a login closes the socket.
+ * Checking only the subscription is enough, because SubscriptionRevoker ends it when a member leaves the room, and the
+ * end of a login closes the socket.
  */
 @Component
 class RoomAccessInterceptor implements ChannelInterceptor {

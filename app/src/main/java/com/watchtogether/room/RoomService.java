@@ -158,7 +158,7 @@ public class RoomService {
                 .toList();
     }
 
-    /** Records one vote and finishes the room when a match is found or everyone is done. */
+    /** Records one vote. The last vote of the last member picks the movie and finishes the room. */
     public SwipeOutcome swipe(String code, long userId, long movieId, Choice choice) {
         Room room = memberRoom(lockedRoom(code), userId);
         if (room.getStatus() != RoomStatus.SWIPING) {
@@ -181,21 +181,28 @@ public class RoomService {
         }
 
         boolean everyoneFinished = room.getMembers().stream().allMatch(RoomMember::isFinished);
-        List<Vote> votes = swipes.findByRoomId(room.getId()).stream()
-                .map(s -> new Vote(s.getUserId(), s.getMovieId(), s.getChoice()))
-                .toList();
-        Optional<MatchResult> match = matcher.evaluate(room.getDeck(), votes, room.getMembers().size(),
-                everyoneFinished);
-
-        match.ifPresent(m -> room.setResult(m.movieId(), m.unanimous()));
-        boolean finished = match.isPresent() || everyoneFinished;
-        if (finished) {
+        if (everyoneFinished) {
+            pickMovie(room);
             room.setStatus(RoomStatus.FINISHED);
         }
 
         RoomView view = view(rooms.save(room));
-        publish(finished ? RoomEvent.Type.FINISHED : RoomEvent.Type.PROGRESS, view);
+        publish(everyoneFinished ? RoomEvent.Type.FINISHED : RoomEvent.Type.PROGRESS, view);
         return new SwipeOutcome(remaining, view);
+    }
+
+    /** Uses the profiles as they are now, not as they were at the start. */
+    private void pickMovie(Room room) {
+        // A movie that cannot be loaded still has its votes, only its genres are unknown.
+        List<Movie> deck = room.getDeck().stream()
+                .map(id -> catalog.findById(id).orElseGet(() -> new Movie(id, "", "", null, null, List.of(), 0)))
+                .toList();
+        Map<Long, MemberTaste> members = room.getMembers().stream().map(RoomMember::getUser)
+                .collect(Collectors.toMap(User::getId, RoomService::taste));
+        List<Vote> votes = swipes.findByRoomId(room.getId()).stream()
+                .map(s -> new Vote(s.getUserId(), s.getMovieId(), s.getChoice()))
+                .toList();
+        matcher.evaluate(deck, members, votes).ifPresent(m -> room.setResult(m.movieId(), m.unanimous()));
     }
 
     /** Later rooms then leave the movie out. A full list stays as it is, because the profile accepts no longer one. */
@@ -208,8 +215,12 @@ public class RoomService {
     private List<MemberTaste> tastes(Room room) {
         return room.getMembers().stream()
                 .map(RoomMember::getUser)
-                .map(u -> new MemberTaste(u.getFavoriteGenres(), u.getLikedMovies(), u.getWatchedMovies()))
+                .map(RoomService::taste)
                 .toList();
+    }
+
+    private static MemberTaste taste(User user) {
+        return new MemberTaste(user.getFavoriteGenres(), user.getLikedMovies(), user.getWatchedMovies());
     }
 
     private List<Movie> candidates(List<MemberTaste> tastes) {

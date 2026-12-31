@@ -1,5 +1,5 @@
 package com.watchtogether.room;
 
-/** The movie the group picked. {@code unanimous} is true when every member liked it. */
-public record MatchResult(long movieId, int likes, boolean unanimous) {
+/** The movie the group picked. {@code unanimous} is true when nobody has seen or refused it. */
+public record MatchResult(long movieId, boolean unanimous) {
 }

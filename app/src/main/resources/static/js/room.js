@@ -291,11 +291,12 @@ export function openRoom(code, user, app) {
 
   function renderResult() {
     const { result, unanimous } = room;
-    // Without a movie, nobody liked one or the catalog could not load it. Only a match tells which.
-    $("#result-verdict").textContent = !result && unanimous ? "Eşleştiniz, ama film bilgisi yüklenemedi."
-      : !result ? "Beğenilen bir film çıkmadı. Beğendiğiniz bir film olduysa bilgisi yüklenememiştir, tekrar dene. "
+    // Without a movie, everyone objected to all of them or the catalog could not load it. Only `unanimous` tells which.
+    $("#result-verdict").textContent = !result && unanimous ? "Filminiz seçildi, ama bilgisi yüklenemedi."
+      : !result ? "Uygun bir film çıkmadı. İzlemek istediğiniz bir film olduysa bilgisi yüklenememiştir, tekrar dene. "
         + "Olmadıysa yeni bir oda kurun."
-        : unanimous ? "Herkes izlemek istiyor!" : "Hepinizin beğendiği bir film çıkmadı. En çok beğenilen film bu:";
+        : unanimous ? "Hepinizin zevkine en uygun film bu!"
+          : "Herkese uyan bir film çıkmadı. Zevkinize en yakın film bu:";
     $("#result-movie").hidden = !result;
     $("#result-movie").replaceChildren(...(result ? movieCard(result, genreNames) : []));
     $("#result-retry").hidden = Boolean(result);

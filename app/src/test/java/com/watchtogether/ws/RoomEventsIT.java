@@ -102,10 +102,13 @@ class RoomEventsIT {
 
         carol.post(room + "/join", "");
         alice.post(room + "/start", "");
-        String vote = "{\"movieId\":" + alice.get(room + "/deck").get(0).get("id") + ",\"choice\":\"WANT\"}";
-        alice.post(room + "/swipe", vote);
-        bob.post(room + "/swipe", vote);
-        carol.post(room + "/swipe", vote);
+        JsonNode deck = alice.get(room + "/deck");
+        for (JsonNode movie : deck) {
+            String vote = "{\"movieId\":" + movie.get("id") + ",\"choice\":\"WANT\"}";
+            alice.post(room + "/swipe", vote);
+            bob.post(room + "/swipe", vote);
+            carol.post(room + "/swipe", vote);
+        }
 
         for (Socket socket : List.of(aliceSocket, bobSocket)) {
             JsonNode joined = socket.nextEvent("MEMBER_JOINED");
@@ -118,6 +121,9 @@ class RoomEventsIT {
                     .containsExactly("1", "0", "0");
             assertThat(socket.nextEvent("PROGRESS").get("room").get("members").findValuesAsText("swipes"))
                     .containsExactly("1", "1", "0");
+            for (int vote = 3; vote < 3 * deck.size(); vote++) {
+                socket.nextEvent("PROGRESS");
+            }
             assertThat(socket.nextEvent("FINISHED").get("room")).isEqualTo(alice.get(room));
         }
     }

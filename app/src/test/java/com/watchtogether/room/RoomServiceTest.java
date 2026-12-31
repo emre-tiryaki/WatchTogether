@@ -25,6 +25,7 @@ import org.springframework.transaction.support.TransactionOperations;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.LongFunction;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
@@ -120,6 +121,14 @@ class RoomServiceTest {
         service.start(CODE, members[0].getId());
         published.clear();
         return room;
+    }
+
+    private SwipeOutcome voteForAll(Room room, User user, LongFunction<Choice> choice) {
+        SwipeOutcome last = null;
+        for (long movie : List.copyOf(room.getDeck())) {
+            last = service.swipe(CODE, user.getId(), movie, choice.apply(movie));
+        }
+        return last;
     }
 
     private List<RoomEvent.Type> eventTypes() {
@@ -440,49 +449,65 @@ class RoomServiceTest {
         }
 
         @Test
-        void unanimousLikeFinishesRoom() {
+        void aCommonFavoriteDoesNotEndTheVoting() {
             Room room = startedRoomWith(alice, bob);
-            long movie = room.getDeck().get(2);
+            long movie = room.getDeck().get(0);
 
             service.swipe(CODE, alice.getId(), movie, Choice.WANT);
             SwipeOutcome outcome = service.swipe(CODE, bob.getId(), movie, Choice.WANT);
 
-            assertThat(outcome.room().status()).isEqualTo(RoomStatus.FINISHED);
-            assertThat(outcome.room().result().id()).isEqualTo(movie);
-            assertThat(outcome.room().unanimous()).isTrue();
-            assertThat(room.getResultMovieId()).isEqualTo(movie);
-            assertThat(eventTypes()).containsExactly(RoomEvent.Type.PROGRESS, RoomEvent.Type.FINISHED);
+            assertThat(outcome.room().status()).isEqualTo(RoomStatus.SWIPING);
+            assertThat(outcome.room().result()).isNull();
+            assertThat(eventTypes()).containsExactly(RoomEvent.Type.PROGRESS, RoomEvent.Type.PROGRESS);
         }
 
         @Test
-        void whenEveryoneFinishesTheMostLikedMovieWins() {
+        void theLastVotePicksTheMovieTheGroupWantsMost() {
             Room room = startedRoomWith(alice, bob);
-            List<Long> deck = List.copyOf(room.getDeck());
-            long favorite = deck.get(3);
+            long favorite = room.getDeck().get(3);
 
-            SwipeOutcome last = null;
-            for (long movie : deck) {
-                service.swipe(CODE, alice.getId(), movie, movie == favorite ? Choice.WANT : Choice.NO);
-            }
+            voteForAll(room, alice, movie -> movie == favorite ? Choice.WANT : Choice.MAYBE);
             assertThat(room.findMember(alice.getId()).orElseThrow().isFinished()).isTrue();
-            for (long movie : deck) {
-                last = service.swipe(CODE, bob.getId(), movie, Choice.NO);
-            }
+            assertThat(room.getStatus()).isEqualTo(RoomStatus.SWIPING);
+            SwipeOutcome last = voteForAll(room, bob, movie -> Choice.MAYBE);
 
             assertThat(last.remaining()).isZero();
             assertThat(last.room().status()).isEqualTo(RoomStatus.FINISHED);
             assertThat(last.room().result().id()).isEqualTo(favorite);
-            assertThat(last.room().unanimous()).isFalse();
+            assertThat(last.room().unanimous()).isTrue();
+            assertThat(eventTypes()).endsWith(RoomEvent.Type.PROGRESS, RoomEvent.Type.FINISHED);
         }
 
         @Test
-        void finishesWithoutResultWhenNobodyLikedAnything() {
+        void thePickUsesTheProfilesAsTheyAreAtTheEnd() {
             Room room = startedRoomWith(alice, bob);
-            SwipeOutcome last = null;
-            for (long movie : List.copyOf(room.getDeck())) {
-                service.swipe(CODE, alice.getId(), movie, Choice.NO);
-                last = service.swipe(CODE, bob.getId(), movie, Choice.NO);
-            }
+            long drama = room.getDeck().get(5);
+            movies.put(drama, new Movie(drama, "Drama", "", null, 2000, List.of(18), 5));
+            voteForAll(room, alice, movie -> Choice.MAYBE);
+            alice.updateTaste(Set.of(18), Set.of(), Set.of());
+
+            SwipeOutcome last = voteForAll(room, bob, movie -> Choice.MAYBE);
+
+            assertThat(last.room().result().id()).isEqualTo(drama);
+        }
+
+        @Test
+        void aMovieTheCatalogCannotLoadCanStillWin() {
+            Room room = startedRoomWith(alice, bob);
+            long lost = room.getDeck().get(1);
+            movies.remove(lost);
+
+            voteForAll(room, alice, movie -> movie == lost ? Choice.WANT : Choice.NO);
+            voteForAll(room, bob, movie -> movie == lost ? Choice.WANT : Choice.NO);
+
+            assertThat(room.getResultMovieId()).isEqualTo(lost);
+        }
+
+        @Test
+        void finishesWithoutResultWhenNobodyWantsAnything() {
+            Room room = startedRoomWith(alice, bob);
+            voteForAll(room, alice, movie -> Choice.NO);
+            SwipeOutcome last = voteForAll(room, bob, movie -> Choice.NO);
 
             assertThat(last.room().status()).isEqualTo(RoomStatus.FINISHED);
             assertThat(last.room().result()).isNull();
@@ -525,9 +550,8 @@ class RoomServiceTest {
         @Test
         void cannotSwipeAfterFinish() {
             Room room = startedRoomWith(alice, bob);
-            long movie = room.getDeck().get(0);
-            service.swipe(CODE, alice.getId(), movie, Choice.WANT);
-            service.swipe(CODE, bob.getId(), movie, Choice.WANT);
+            voteForAll(room, alice, movie -> Choice.NO);
+            voteForAll(room, bob, movie -> Choice.NO);
 
             assertThatThrownBy(() -> service.swipe(CODE, alice.getId(), room.getDeck().get(1), Choice.WANT))
                     .isInstanceOf(ConflictException.class);

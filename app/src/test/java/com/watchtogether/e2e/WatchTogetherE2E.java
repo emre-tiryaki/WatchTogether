@@ -437,9 +437,10 @@ class WatchTogetherE2E extends BrowserTest {
     }
 
     @Test
-    void twoUsersReachAMatchWithLiveUpdates() {
+    void twoUsersGetTheirMovieWithLiveUpdates() {
         Browser alice = browser("alice").registered();
         Browser bob = browser("bob").registered();
+        alice.chooseOnlyWesterns();
         String code = alice.createRoom();
         alice.run("window.notReloaded = true");
         assertThat(alice.see("#start").isEnabled()).isFalse();
@@ -453,15 +454,19 @@ class WatchTogetherE2E extends BrowserTest {
         String movie = alice.text(TITLE);
         bob.waitForText(TITLE, movie);
         alice.click(WANT);
-        bob.waitForTexts(MEMBER_STATES, "1 / 20", "0 / 20");
+        bob.waitForTexts(MEMBER_STATES, "1 / 2", "0 / 2");
         bob.click(WANT);
+        alice.waitForTexts(MEMBER_STATES, "1 / 2", "1 / 2");
+        assertThat(alice.driver.findElement(By.id("result")).isDisplayed()).isFalse(); // Both want it, but vote on.
+        alice.vote(MAYBE);
+        bob.vote(MAYBE);
 
         for (Browser browser : new Browser[]{alice, bob}) {
-            browser.waitForText("#result-verdict", "Herkes izlemek istiyor");
+            browser.waitForText("#result-verdict", "Hepinizin zevkine en uygun film");
             assertThat(browser.text("#result-movie h2")).isEqualTo(movie);
             assertThat(browser.run("return window.notReloaded")).isEqualTo(true);
             assertThat(browser.run("return document.querySelector('#live').textContent"))
-                    .isEqualTo("Herkes izlemek istiyor! " + movie);
+                    .isEqualTo("Hepinizin zevkine en uygun film bu! " + movie);
         }
         bob.reload();
         bob.waitForText("#result-movie h2", movie);
@@ -501,7 +506,7 @@ class WatchTogetherE2E extends BrowserTest {
     }
 
     @Test
-    void roomWithoutAnyLikeSaysSo() {
+    void roomWithoutAnyWishSaysSo() {
         Browser alice = browser("alice").registered();
         Browser bob = browser("bob").registered();
         alice.chooseOnlyWesterns();
@@ -514,14 +519,14 @@ class WatchTogetherE2E extends BrowserTest {
         alice.see("#waiting");
         passAll(bob);
 
-        alice.waitForText("#result-verdict", "Beğenilen bir film çıkmadı");
-        bob.waitForText("#result-verdict", "Beğenilen bir film çıkmadı");
+        alice.waitForText("#result-verdict", "Uygun bir film çıkmadı");
+        bob.waitForText("#result-verdict", "Uygun bir film çıkmadı");
         bob.see("#result-retry"); // The page cannot tell this from a movie that could not be loaded.
         assertThat(alice.texts("#result-movie h2")).isEmpty();
     }
 
     @Test
-    void withoutACommonMovieTheMostLikedOneWins() {
+    void withoutAMovieForEveryoneTheClosestOneWins() {
         Browser alice = browser("alice").registered();
         Browser bob = browser("bob").registered();
         alice.chooseOnlyWesterns();
@@ -533,7 +538,7 @@ class WatchTogetherE2E extends BrowserTest {
         alice.vote(NO);
         passAll(bob);
 
-        bob.waitForText("#result-verdict", "En çok beğenilen film");
+        bob.waitForText("#result-verdict", "Herkese uyan bir film çıkmadı");
         assertThat(bob.text("#result-movie h2")).isEqualTo(movie);
     }
 
@@ -573,15 +578,19 @@ class WatchTogetherE2E extends BrowserTest {
     void touchSwipesVote() {
         Browser alice = browser("alice").registered();
         Browser bob = browser("bob").registered();
+        alice.chooseOnlyWesterns();
         startRoom(alice, bob);
         String movie = alice.text(TITLE);
 
         alice.swipe("#ticket", 30); // Too short, so the card returns.
         alice.swipe("#ticket", 300);
-        alice.waitForText("#ticket .position", "2 / 20");
-        bob.click(WANT);
+        alice.waitForText("#ticket .position", "2 / 2");
+        alice.see("#ticket:not([aria-busy])");
+        alice.swipe("#ticket", -300);
+        alice.see("#waiting");
+        passAll(bob);
 
-        alice.waitForText("#result-movie h2", movie);
+        alice.waitForText("#result-movie h2", movie); // The only one somebody wants.
     }
 
     @Test
@@ -612,16 +621,23 @@ class WatchTogetherE2E extends BrowserTest {
     void votingInAFinishedRoomShowsTheResult() {
         Browser alice = browser("alice").registered();
         Browser bob = browser("bob").registered();
+        alice.chooseOnlyWesterns();
         startRoom(alice, bob);
+        passAll(bob);
         alice.click(WANT);
-        alice.waitForText("#ticket .position", "2 / 20");
+        alice.waitForText("#ticket .position", "2 / 2");
+        String code = alice.text("#room-code");
+        alice.run("window.muted = true; window.ignored = ['visibilitychange', 'focus']"); // Misses the other tab.
+        String oldTab = alice.openNewTab();
+        alice.open("/#/room/" + code);
+        alice.vote(WANT);
+        alice.see("#result");
+        alice.driver.switchTo().window(oldTab);
+        assertThat(alice.driver.findElement(By.id("result")).isDisplayed()).isFalse();
 
-        alice.run("window.muted = true");
-        bob.click(WANT);
-        bob.see("#result");
         alice.vote(WANT);
 
-        alice.waitForText("#result-verdict", "Herkes izlemek istiyor");
+        alice.waitForText("#result-verdict", "Herkese uyan bir film çıkmadı");
     }
 
     @Test

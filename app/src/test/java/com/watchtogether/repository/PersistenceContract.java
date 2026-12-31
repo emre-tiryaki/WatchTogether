@@ -118,12 +118,29 @@ abstract class PersistenceContract {
     void userCanVoteOnlyOncePerMovieInARoom() {
         User host = newUser();
         long roomId = rooms.save(newRoom(host)).getId();
-        swipes.save(new Swipe(roomId, host.getId(), 1L, Choice.WANT));
-        swipes.save(new Swipe(roomId, host.getId(), 2L, Choice.WATCHED));
+        swipes.save(new Swipe(roomId, host.getId(), 1L, Choice.WANT, List.of(28, 35)));
+        swipes.save(new Swipe(roomId, host.getId(), 2L, Choice.WATCHED, List.of()));
 
         assertThat(swipes.findByRoomId(roomId)).extracting(Swipe::getChoice)
                 .containsExactlyInAnyOrder(Choice.WANT, Choice.WATCHED);
-        assertThatThrownBy(() -> swipes.save(new Swipe(roomId, host.getId(), 1L, Choice.NO)))
+        assertThatThrownBy(() -> swipes.save(new Swipe(roomId, host.getId(), 1L, Choice.NO, List.of())))
                 .isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
+    void historyHasTheVotesOfTheUserInOtherRoomsNewestFirst() {
+        User alice = newUser();
+        long first = rooms.save(newRoom(alice)).getId();
+        long second = rooms.save(newRoom(alice)).getId();
+        long current = rooms.save(newRoom(alice)).getId();
+        swipes.save(new Swipe(first, alice.getId(), 1L, Choice.WANT, List.of(28, 35)));
+        swipes.save(new Swipe(second, alice.getId(), 2L, Choice.NO, List.of()));
+        swipes.save(new Swipe(second, newUser().getId(), 3L, Choice.NO, List.of()));
+        swipes.save(new Swipe(current, alice.getId(), 4L, Choice.NO, List.of()));
+
+        List<Swipe> history = swipes.findTop200ByUserIdAndRoomIdNotOrderByIdDesc(alice.getId(), current);
+
+        assertThat(history).extracting(Swipe::getMovieId).containsExactly(2L, 1L);
+        assertThat(history).extracting(Swipe::getGenreIds).containsExactly(List.of(), List.of(28, 35));
     }
 }

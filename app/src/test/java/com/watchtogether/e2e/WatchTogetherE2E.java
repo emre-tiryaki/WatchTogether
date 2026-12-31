@@ -468,14 +468,14 @@ class WatchTogetherE2E extends BrowserTest {
         alice.click("#start");
 
         String movie = alice.text(TITLE);
-        bob.waitForText(TITLE, movie);
         alice.click(WANT);
         bob.waitForTexts(MEMBER_STATES, "1 / 2", "0 / 2");
-        bob.click(WANT);
+        voteForNext(bob, movie); // Everyone has the same movies, but in their own order.
         alice.waitForTexts(MEMBER_STATES, "1 / 2", "1 / 2");
-        assertThat(alice.driver.findElement(By.id("result")).isDisplayed()).isFalse(); // Both want it, but vote on.
+        assertThat(alice.driver.findElement(By.id("result")).isDisplayed()).isFalse();
         alice.vote(MAYBE);
-        bob.vote(MAYBE);
+        bob.waitForText("#ticket .position", "2 / 2");
+        voteForNext(bob, movie);
 
         for (Browser browser : new Browser[]{alice, bob}) {
             browser.waitForText("#result-verdict", "Hepinizin zevkine en uygun film");
@@ -730,6 +730,12 @@ class WatchTogetherE2E extends BrowserTest {
         host.click("#start");
         host.see(TITLE);
         guest.see(TITLE);
+    }
+
+    /** Wants the favorite, and would not mind the others. */
+    private static void voteForNext(Browser browser, String favorite) {
+        browser.see("#ticket:not([aria-busy])");
+        browser.vote(browser.text(TITLE).equals(favorite) ? WANT : MAYBE);
     }
 
     /** The vote buttons cover the lower end of a small screen. */

@@ -3,12 +3,15 @@ package com.watchtogether.room;
 import com.watchtogether.movie.Movie;
 import org.junit.jupiter.api.Test;
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.Assertions.within;
 
 class RecommendationEngineTest {
 
@@ -16,7 +19,7 @@ class RecommendationEngineTest {
     private static final int COMEDY = 35;
     private static final int DRAMA = 18;
 
-    private final RecommendationEngine engine = new RecommendationEngine();
+    private final RecommendationEngine engine = new RecommendationEngine(() -> 0);
 
     private static Movie movie(long id, double rating, Integer... genres) {
         return new Movie(id, "Movie " + id, "", null, 2020, List.of(genres), rating);
@@ -30,37 +33,91 @@ class RecommendationEngineTest {
         return movies.stream().map(Movie::id).toList();
     }
 
-    @Test
-    void scoreCountsGenreOverlapOfEveryMember() {
-        Movie m = movie(1, 0, ACTION, COMEDY);
-        List<MemberTaste> tastes = List.of(likes(ACTION), likes(ACTION, COMEDY), likes(DRAMA));
+    private static MemberTaste learned(Map<Integer, Double> genres) {
+        return new MemberTaste(Set.of(), Set.of(), Set.of(), genres, Set.of(), Set.of());
+    }
 
-        // (1 + 2 + 0) overlaps * GENRE_WEIGHT
-        assertThat(engine.score(m, tastes)).isCloseTo(6.0, within(1e-9));
+    private static List<Movie> movies(int firstId, int count, Integer... genres) {
+        return IntStream.range(firstId, firstId + count).mapToObj(id -> movie(id, 5, genres)).toList();
+    }
+
+    private static List<Movie> concat(List<Movie> a, List<Movie> b) {
+        return Stream.concat(a.stream(), b.stream()).toList();
     }
 
     @Test
-    void scoreAddsLikedWeightPerMemberWhoLikesTheMovie() {
-        Movie m = movie(7, 0);
-        List<MemberTaste> tastes = List.of(
-                new MemberTaste(Set.of(), Set.of(7L), Set.of()),
-                new MemberTaste(Set.of(), Set.of(7L), Set.of()),
-                new MemberTaste(Set.of(), Set.of(), Set.of()));
+    void ranksMoviesOfFavoriteGenresFirst() {
+        List<Movie> candidates = List.of(movie(1, 9, DRAMA), movie(2, 5, ACTION, DRAMA), movie(3, 5, ACTION));
 
-        assertThat(engine.score(m, tastes)).isCloseTo(2.0 * RecommendationEngine.LIKED_WEIGHT, within(1e-9));
+        assertThat(ids(engine.buildDeck(List.of(likes(ACTION)), candidates, 10))).containsExactly(3L, 2L, 1L);
     }
 
     @Test
-    void scoreAddsTenthOfRatingAsTieBreaker() {
-        assertThat(engine.score(movie(1, 8.0, ACTION), List.of(likes(ACTION)))).isCloseTo(2.8, within(1e-9));
+    void ranksMoviesOfLearnedGenresByEarlierVotes() {
+        List<Movie> candidates = List.of(movie(1, 5, COMEDY), movie(2, 5, DRAMA), movie(3, 5, ACTION));
+
+        assertThat(ids(engine.buildDeck(List.of(learned(Map.of(ACTION, 0.8, COMEDY, -0.8))), candidates, 10)))
+                .containsExactly(3L, 2L, 1L);
     }
 
     @Test
-    void ranksMoviesThatFitMoreMembersFirst() {
-        List<Movie> candidates = List.of(movie(1, 9, DRAMA), movie(2, 5, ACTION), movie(3, 5, ACTION, COMEDY));
-        List<MemberTaste> tastes = List.of(likes(ACTION), likes(COMEDY));
+    void everyMemberGetsAnEqualShareOfTheDeck() {
+        List<Movie> candidates = concat(movies(1, 30, ACTION), movies(101, 30, COMEDY));
+        // Without turns, the two action fans would fill the deck.
+        List<MemberTaste> tastes = List.of(likes(ACTION), likes(ACTION), likes(COMEDY));
 
-        assertThat(ids(engine.buildDeck(tastes, candidates, 10))).containsExactly(3L, 2L, 1L);
+        List<Movie> deck = engine.buildDeck(tastes, candidates, 9);
+
+        assertThat(deck).filteredOn(m -> m.genreIds().contains(COMEDY)).hasSize(3);
+    }
+
+    @Test
+    void amongEquallyGoodMoviesOneThatFitsMoreMembersWins() {
+        List<Movie> candidates = List.of(movie(1, 5, ACTION, DRAMA), movie(2, 5, ACTION, COMEDY));
+
+        assertThat(ids(engine.buildDeck(List.of(likes(ACTION), likes(COMEDY)), candidates, 1))).containsExactly(2L);
+    }
+
+    @Test
+    void moviesOfEarlierRoomsComeAfterNewOnesAndRefusedOnesLast() {
+        MemberTaste alice = new MemberTaste(Set.of(ACTION), Set.of(), Set.of(), Map.of(), Set.of(1L, 2L), Set.of(1L));
+        List<Movie> candidates = movies(1, 3, ACTION);
+
+        assertThat(ids(engine.buildDeck(List.of(alice, likes(ACTION)), candidates, 10))).containsExactly(3L, 2L, 1L);
+    }
+
+    @Test
+    void decksDifferFromRoomToRoomButKeepToTheTaste() {
+        RecommendationEngine real = new RecommendationEngine();
+        List<Movie> candidates = concat(movies(1, 100, ACTION), movies(201, 100, DRAMA));
+
+        List<Movie> first = real.buildDeck(List.of(likes(ACTION)), candidates, 20);
+        List<Movie> second = real.buildDeck(List.of(likes(ACTION)), candidates, 20);
+
+        assertThat(ids(first)).isNotEqualTo(ids(second));
+        assertThat(Set.copyOf(ids(first))).isNotEqualTo(Set.copyOf(ids(second)));
+        assertThat(concat(first, second)).allSatisfy(m -> assertThat(m.genreIds()).containsExactly(ACTION));
+    }
+
+    @Test
+    void personalOrderStartsWithTheTasteOfTheMember() {
+        List<Movie> deck = concat(movies(1, 5, ACTION), movies(11, 5, COMEDY));
+
+        assertThat(engine.personalOrder(deck, likes(COMEDY), 1).subList(0, 5))
+                .allSatisfy(m -> assertThat(m.genreIds()).containsExactly(COMEDY));
+        assertThat(engine.personalOrder(deck, likes(ACTION), 1).subList(0, 5))
+                .allSatisfy(m -> assertThat(m.genreIds()).containsExactly(ACTION));
+    }
+
+    @Test
+    void personalOrderIsStableForASeedAlsoWhenMoviesAreMissing() {
+        List<Movie> deck = movies(1, 20, ACTION);
+        List<Movie> order = engine.personalOrder(deck, likes(ACTION), 1);
+
+        assertThat(order).containsExactlyInAnyOrderElementsOf(deck);
+        assertThat(engine.personalOrder(deck, likes(ACTION), 2)).isNotEqualTo(order);
+        assertThat(engine.personalOrder(order.subList(3, 20).stream().sorted(Comparator.comparing(Movie::id)).toList(),
+                likes(ACTION), 1)).isEqualTo(order.subList(3, 20));
     }
 
     @Test

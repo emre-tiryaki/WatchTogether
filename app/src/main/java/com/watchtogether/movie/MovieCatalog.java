@@ -22,7 +22,7 @@ public interface MovieCatalog {
         return findById(id);
     }
 
-    /** Popular movies that have at least one of the given genres (any genre when empty). */
+    /** Movies that have at least one of the given genres (any genre when empty). Two calls can differ. */
     List<Movie> discover(Collection<Integer> genreIds);
 
     List<Movie> similarTo(long movieId);

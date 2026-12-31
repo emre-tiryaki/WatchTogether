@@ -99,7 +99,7 @@ class RoomStartIT {
 
         RoomView started = service.start(code, host.getId());
 
-        assertThat(connectionsInUse).containsExactly(0, 0);
+        assertThat(connectionsInUse).hasSizeGreaterThan(1).containsOnly(0);
         assertThat(started.members()).hasSize(3);
         assertThat(rooms.findByCode(code).orElseThrow().getDeck())
                 .hasSize(RoomService.DECK_SIZE).doesNotContain(1L, 2L);

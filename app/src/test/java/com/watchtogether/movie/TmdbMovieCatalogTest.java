@@ -44,7 +44,7 @@ class TmdbMovieCatalogTest {
     void setUp() {
         RestClient.Builder builder = RestClient.builder();
         server = MockRestServiceServer.bindTo(builder).build();
-        catalog = new TmdbMovieCatalog(builder, BASE, "KEY", "tr-TR", () -> now);
+        catalog = new TmdbMovieCatalog(builder, BASE, "KEY", "tr-TR", () -> now, () -> 7);
     }
 
     private static RequestMatcher query(String name, String value) {
@@ -142,6 +142,8 @@ class TmdbMovieCatalogTest {
                 .andRespond(withSuccess(page(), MediaType.APPLICATION_JSON));
         server.expect(requestTo(endsWith("&with_genres=28%7C35")))
                 .andRespond(withSuccess(page(), MediaType.APPLICATION_JSON));
+        server.expect(requestTo(endsWith("&with_genres=28%7C35")))
+                .andRespond(withSuccess(page(), MediaType.APPLICATION_JSON));
 
         catalog.discover(Set.of(35, 28));
 
@@ -218,7 +220,7 @@ class TmdbMovieCatalogTest {
     }
 
     @Test
-    void discoverAsksForAnyOfTheGenresOverTwoPages() {
+    void discoverAsksForAnyOfTheGenresOnTheFirstPagesAndARandomOne() {
         server.expect(requestTo(startsWith(BASE + "/discover/movie")))
                 .andExpect(query("with_genres", "28|35"))
                 .andExpect(query("sort_by", "popularity.desc"))
@@ -227,8 +229,12 @@ class TmdbMovieCatalogTest {
         server.expect(requestTo(startsWith(BASE + "/discover/movie")))
                 .andExpect(query("page", "2"))
                 .andRespond(withSuccess(page(movie(2, "B"), movie(3, "C")), MediaType.APPLICATION_JSON));
+        server.expect(requestTo(startsWith(BASE + "/discover/movie")))
+                .andExpect(query("with_genres", "28|35"))
+                .andExpect(query("page", "7"))
+                .andRespond(withSuccess(page(movie(4, "D")), MediaType.APPLICATION_JSON));
 
-        assertThat(catalog.discover(Set.of(35, 28))).extracting(Movie::id).containsExactly(1L, 2L, 3L);
+        assertThat(catalog.discover(Set.of(35, 28))).extracting(Movie::id).containsExactly(1L, 2L, 3L, 4L);
         server.verify();
     }
 
@@ -237,6 +243,8 @@ class TmdbMovieCatalogTest {
         server.expect(requestTo(startsWith(BASE + "/discover/movie")))
                 .andExpect(noQuery("with_genres"))
                 .andRespond(withSuccess(page(movie(1, "A")), MediaType.APPLICATION_JSON));
+        server.expect(requestTo(startsWith(BASE + "/discover/movie")))
+                .andRespond(withSuccess(page(), MediaType.APPLICATION_JSON));
         server.expect(requestTo(startsWith(BASE + "/discover/movie")))
                 .andRespond(withSuccess(page(), MediaType.APPLICATION_JSON));
 

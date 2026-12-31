@@ -3,6 +3,7 @@ package com.watchtogether.domain;
 import jakarta.persistence.*;
 
 import java.time.Instant;
+import java.util.List;
 
 @Entity
 @Table(name = "swipes")
@@ -25,17 +26,23 @@ public class Swipe {
     @Column(nullable = false, length = 16)
     private Choice choice;
 
+    /** Copied from the movie, so that the taste of a user can be learned without asking the catalog. */
+    @Convert(converter = GenreIdsConverter.class)
+    @Column(name = "genre_ids", nullable = false, length = 200)
+    private List<Integer> genreIds = List.of();
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
     protected Swipe() {
     }
 
-    public Swipe(Long roomId, Long userId, Long movieId, Choice choice) {
+    public Swipe(Long roomId, Long userId, Long movieId, Choice choice, List<Integer> genreIds) {
         this.roomId = roomId;
         this.userId = userId;
         this.movieId = movieId;
         this.choice = choice;
+        this.genreIds = List.copyOf(genreIds);
     }
 
     public Long getId() { return id; }
@@ -43,5 +50,6 @@ public class Swipe {
     public Long getUserId() { return userId; }
     public Long getMovieId() { return movieId; }
     public Choice getChoice() { return choice; }
+    public List<Integer> getGenreIds() { return genreIds; }
     public Instant getCreatedAt() { return createdAt; }
 }

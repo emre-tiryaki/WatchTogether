@@ -24,17 +24,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
+import java.util.function.IntSupplier;
 import java.util.function.LongSupplier;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 /** Catalog backed by the TMDB v3 REST API. Failures degrade to empty results so the app stays up. */
 public class TmdbMovieCatalog implements MovieCatalog {
 
     public static final String IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
     public static final int SEARCH_LIMIT = 20;
-    public static final int DISCOVER_LIMIT = 40;
-    private static final int DISCOVER_PAGES = 2;
+    /** The most popular movies, which every discover call asks for. */
+    private static final int FIRST_PAGES = 2;
+    /** One more page up to this one is picked at random, so that decks differ. Rare genres can have fewer pages. */
+    private static final int MAX_PAGE = 20;
     /** Callers make many calls in a row, some holding a DB lock: they must not wait for a timeout each time. */
     static final Duration FAILURE_PAUSE = Duration.ofSeconds(5);
 
@@ -64,6 +69,7 @@ public class TmdbMovieCatalog implements MovieCatalog {
     private final Map<Long, Movie> cache = new ConcurrentHashMap<>();
     private volatile List<Genre> genres;
     private final LongSupplier nanoTime;
+    private final IntSupplier randomPage;
     /** No request before this {@code nanoTime}. */
     private volatile long retryAt;
 
@@ -79,12 +85,14 @@ public class TmdbMovieCatalog implements MovieCatalog {
      * @param apiKey  TMDB v3 API key, or a v4 read access token (sent as Bearer)
      */
     public TmdbMovieCatalog(RestClient.Builder builder, String baseUrl, String apiKey, String language) {
-        this(builder, baseUrl, apiKey, language, System::nanoTime);
+        this(builder, baseUrl, apiKey, language, System::nanoTime,
+                () -> ThreadLocalRandom.current().nextInt(FIRST_PAGES + 1, MAX_PAGE + 1));
     }
 
-    /** The clock is a parameter so tests can skip the pause without sleeping. */
+    /** The clock is a parameter so tests can skip the pause without sleeping, the page so they can predict it. */
     TmdbMovieCatalog(RestClient.Builder builder, String baseUrl, String apiKey, String language,
-                     LongSupplier nanoTime) {
+                     LongSupplier nanoTime, IntSupplier randomPage) {
+        this.randomPage = randomPage;
         this.nanoTime = nanoTime;
         this.retryAt = nanoTime.getAsLong();
         this.apiKey = apiKey;
@@ -157,13 +165,14 @@ public class TmdbMovieCatalog implements MovieCatalog {
     public List<Movie> discover(Collection<Integer> genreIds) {
         String withGenres = genreIds.stream().sorted().map(String::valueOf).collect(Collectors.joining("|"));
         Map<Long, Movie> movies = new LinkedHashMap<>();
-        for (int page = 1; page <= DISCOVER_PAGES; page++) {
-            int current = page;
+        List<Integer> pages = IntStream.rangeClosed(1, FIRST_PAGES).boxed().collect(Collectors.toList());
+        pages.add(randomPage.getAsInt());
+        for (int page : pages) {
             List<Movie> results = pageOrNull(b -> {
                 b.path("/discover/movie")
                         .queryParam("sort_by", "popularity.desc")
                         .queryParam("include_adult", "false")
-                        .queryParam("page", current);
+                        .queryParam("page", page);
                 if (!withGenres.isEmpty()) {
                     b.queryParam("with_genres", withGenres);
                 }
@@ -174,7 +183,7 @@ public class TmdbMovieCatalog implements MovieCatalog {
             }
             results.forEach(m -> movies.putIfAbsent(m.id(), m));
         }
-        return movies.values().stream().limit(DISCOVER_LIMIT).toList();
+        return List.copyOf(movies.values());
     }
 
     @Override

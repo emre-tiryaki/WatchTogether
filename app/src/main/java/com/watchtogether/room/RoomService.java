@@ -23,6 +23,7 @@ import org.springframework.transaction.support.TransactionOperations;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -143,7 +144,7 @@ public class RoomService {
         return view(memberRoom(room(code), userId));
     }
 
-    /** Movies of the deck the user has not swiped yet, in deck order. 503 when the catalog cannot load them now. */
+    /** Movies of the deck the user has not swiped yet, the ones that fit them best first. 503 when the catalog cannot load them now. */
     @Transactional(readOnly = true)
     public List<Movie> remainingDeck(String code, long userId) {
         Room room = memberRoom(room(code), userId);
@@ -151,11 +152,13 @@ public class RoomService {
             throw new ConflictException("Room has not started yet");
         }
         Set<Long> swiped = swipedBy(room, userId);
-        return room.getDeck().stream()
+        List<Movie> remaining = room.getDeck().stream()
                 .filter(id -> !swiped.contains(id))
                 .map(catalog::findByIdOrFail)
                 .flatMap(Optional::stream)
                 .toList();
+        // Votes of this room are not in the taste and the seed is fixed, so a reload keeps the order.
+        return engine.personalOrder(remaining, taste(user(userId), room), 31 * room.getId() + userId);
     }
 
     /** Records one vote. The last vote of the last member picks the movie and finishes the room. */
@@ -170,7 +173,8 @@ public class RoomService {
         if (swipes.existsByRoomIdAndUserIdAndMovieId(room.getId(), userId, movieId)) {
             throw new ConflictException("You already voted for this movie");
         }
-        swipes.save(new Swipe(room.getId(), userId, movieId, choice));
+        swipes.save(new Swipe(room.getId(), userId, movieId, choice,
+                catalog.findById(movieId).map(Movie::genreIds).orElse(List.of())));
         if (choice == Choice.WATCHED) {
             addToWatched(user(userId), movieId);
         }
@@ -198,7 +202,7 @@ public class RoomService {
                 .map(id -> catalog.findById(id).orElseGet(() -> new Movie(id, "", "", null, null, List.of(), 0)))
                 .toList();
         Map<Long, MemberTaste> members = room.getMembers().stream().map(RoomMember::getUser)
-                .collect(Collectors.toMap(User::getId, RoomService::taste));
+                .collect(Collectors.toMap(User::getId, user -> MemberTaste.of(user, List.of())));
         List<Vote> votes = swipes.findByRoomId(room.getId()).stream()
                 .map(s -> new Vote(s.getUserId(), s.getMovieId(), s.getChoice()))
                 .toList();
@@ -214,18 +218,24 @@ public class RoomService {
 
     private List<MemberTaste> tastes(Room room) {
         return room.getMembers().stream()
-                .map(RoomMember::getUser)
-                .map(RoomService::taste)
+                .map(member -> taste(member.getUser(), room))
                 .toList();
     }
 
-    private static MemberTaste taste(User user) {
-        return new MemberTaste(user.getFavoriteGenres(), user.getLikedMovies(), user.getWatchedMovies());
+    /** The profile and the votes in other rooms. */
+    private MemberTaste taste(User user, Room room) {
+        return MemberTaste.of(user, swipes.findTop200ByUserIdAndRoomIdNotOrderByIdDesc(user.getId(), room.getId()));
     }
 
     private List<Movie> candidates(List<MemberTaste> tastes) {
-        Set<Integer> genres = tastes.stream().flatMap(t -> t.genres().stream()).collect(Collectors.toSet());
-        List<Movie> candidates = new ArrayList<>(catalog.discover(genres));
+        // One call per member, so that a popular genre of one cannot push out the others.
+        Set<Set<Integer>> favorites = tastes.stream().map(MemberTaste::genres).filter(g -> !g.isEmpty())
+                .collect(Collectors.toCollection(LinkedHashSet::new));
+        if (favorites.isEmpty()) {
+            favorites.add(Set.of());
+        }
+        List<Movie> candidates = new ArrayList<>();
+        favorites.forEach(genres -> candidates.addAll(catalog.discover(genres)));
         for (long id : likedToLookUp(tastes)) {
             catalog.findById(id).ifPresent(candidates::add);
             candidates.addAll(catalog.similarTo(id));

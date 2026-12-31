@@ -35,6 +35,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 class RoomServiceTest {
@@ -58,7 +59,7 @@ class RoomServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new RoomService(rooms, users, swipes, catalog, new RecommendationEngine(), new MatchCalculator(),
+        service = new RoomService(rooms, users, swipes, catalog, new RecommendationEngine(() -> 0), new MatchCalculator(),
                 codes, published::add, TransactionOperations.withoutTransaction());
 
         alice = user(1, "alice");
@@ -260,9 +261,34 @@ class RoomServiceTest {
 
             service.start(CODE, alice.getId());
 
-            verify(catalog).discover(argThat((Collection<Integer> g) -> g.containsAll(Set.of(28, 35, 18))));
+            // One call each, so that a popular genre of one member cannot push out the others.
+            verify(catalog).discover(Set.of(28, 35));
+            verify(catalog).discover(Set.of(18));
+            verify(catalog, times(2)).discover(anyCollection());
             verify(catalog).similarTo(5L);
             verify(catalog).findById(5L);
+        }
+
+        @Test
+        void moviesOfAnyGenreAreUsedWhenNobodyHasFavorites() {
+            roomWith(alice, bob);
+
+            service.start(CODE, alice.getId());
+
+            verify(catalog).discover(Set.of());
+        }
+
+        @Test
+        void earlierVotesChangeTheDeck() {
+            when(swipes.findTop200ByUserIdAndRoomIdNotOrderByIdDesc(eq(alice.getId()), anyLong())).thenReturn(
+                    LongStream.rangeClosed(21, 30).mapToObj(id -> new Swipe(1L, alice.getId(), id, Choice.NO,
+                            List.of())).toList());
+            roomWith(alice, bob);
+
+            service.start(CODE, alice.getId());
+
+            assertThat(storedRooms.get(CODE).getDeck())
+                    .containsExactlyInAnyOrderElementsOf(LongStream.rangeClosed(1, 20).boxed().toList());
         }
 
         @Test
@@ -360,14 +386,28 @@ class RoomServiceTest {
 
         @Test
         void remainingDeckSkipsSwipedMoviesAndKeepsOrder() {
-            Room room = startedRoomWith(alice, bob);
-            List<Long> deck = room.getDeck();
-            service.swipe(CODE, alice.getId(), deck.get(0), Choice.NO);
+            startedRoomWith(alice, bob);
+            List<Movie> deck = service.remainingDeck(CODE, alice.getId());
+            service.swipe(CODE, alice.getId(), deck.get(0).id(), Choice.NO);
 
-            List<Movie> remaining = service.remainingDeck(CODE, alice.getId());
-
-            assertThat(remaining).extracting(Movie::id).containsExactlyElementsOf(deck.subList(1, deck.size()));
+            assertThat(service.remainingDeck(CODE, alice.getId())).isEqualTo(deck.subList(1, deck.size()));
             assertThat(service.remainingDeck(CODE, bob.getId())).hasSize(deck.size());
+        }
+
+        @Test
+        void everyMemberSeesTheSameMoviesInTheirOwnOrder() {
+            LongStream.rangeClosed(16, 30).forEach(id -> movies.put(id, new Movie(id, "Drama", "", null, 2000,
+                    List.of(18), 5)));
+            alice.updateTaste(Set.of(28), Set.of(), Set.of());
+            bob.updateTaste(Set.of(18), Set.of(), Set.of());
+            startedRoomWith(alice, bob);
+
+            List<Movie> forAlice = service.remainingDeck(CODE, alice.getId());
+            List<Movie> forBob = service.remainingDeck(CODE, bob.getId());
+
+            assertThat(forAlice).containsExactlyInAnyOrderElementsOf(forBob);
+            assertThat(forAlice.get(0).genreIds()).containsExactly(28);
+            assertThat(forBob.get(0).genreIds()).containsExactly(18);
         }
 
         @Test
@@ -390,7 +430,7 @@ class RoomServiceTest {
             movies.remove(removed);
 
             assertThat(service.remainingDeck(CODE, alice.getId())).extracting(Movie::id)
-                    .containsExactlyElementsOf(room.getDeck().subList(1, room.getDeck().size()));
+                    .containsExactlyInAnyOrderElementsOf(room.getDeck().subList(1, room.getDeck().size()));
         }
 
         @Test
@@ -416,6 +456,7 @@ class RoomServiceTest {
                 assertThat(s.getUserId()).isEqualTo(alice.getId());
                 assertThat(s.getMovieId()).isEqualTo(first);
                 assertThat(s.getChoice()).isEqualTo(Choice.WANT);
+                assertThat(s.getGenreIds()).containsExactly(28);
             });
             assertThat(outcome.remaining()).isEqualTo(room.getDeck().size() - 1);
             assertThat(outcome.room().status()).isEqualTo(RoomStatus.SWIPING);

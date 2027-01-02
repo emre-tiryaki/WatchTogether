@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 
 record ScenarioResult(Scenario scenario, Set<String> exercised, List<Violation> violations) {
 
-    /** @param rule requirement id, or HTTP / LOG for technical failures */
+    /** @param rule requirement id, or HTTP for technical failures */
     record Violation(String rule, String step, String detail) {
     }
 

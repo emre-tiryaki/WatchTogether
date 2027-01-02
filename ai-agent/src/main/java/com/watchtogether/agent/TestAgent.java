@@ -27,10 +27,10 @@ public final class TestAgent {
         Report report;
         try {
             report = run(config);
-        } catch (AgentException e) {
+        } catch (RuntimeException e) { // Also a bug in the agent: without a report nobody knows what happened.
             e.printStackTrace();
             Files.writeString(config.report(),
-                    "# AI Agent test raporu\n\n**Ajan çalışamadı:** " + e.getMessage() + "\n");
+                    "# AI Agent test raporu\n\n**Ajan çalışamadı:** " + e + "\n");
             System.exit(2);
             return;
         }
@@ -42,7 +42,7 @@ public final class TestAgent {
 
     static Report run(AgentConfig config) throws IOException {
         LlmClient llm = new LlmClient(config);
-        ScenarioRunner runner = new ScenarioRunner(new AppClient(config.appUrl()));
+        ScenarioRunner runner = new ScenarioRunner(config.appUrl());
         ScenarioPlanner planner = new ScenarioPlanner(llm, Files.readString(config.requirements()));
         List<Gap> gaps = planner.findGaps(ExistingTests.in(config.existingTests()));
 

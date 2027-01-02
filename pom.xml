@@ -19,6 +19,7 @@
 
     <modules>
         <module>app</module>
+        <module>ai-agent</module>
     </modules>
 
     <properties>

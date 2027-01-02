@@ -4,14 +4,14 @@
   <parent>
     <groupId>com.watchtogether</groupId>
     <artifactId>watchtogether-parent</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.0-SNAPSHOT</version>
   </parent>
 
   <artifactId>watchtogether-ai-agent</artifactId>
 
   <dependencies>
     <dependency>
-      <groupId>tools.jackson.core</groupId>
+      <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
     </dependency>
     <dependency>

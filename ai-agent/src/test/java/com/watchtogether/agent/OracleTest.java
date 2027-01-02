@@ -1,95 +1,132 @@
 package com.watchtogether.agent;
 
+import static com.watchtogether.agent.Scenario.Action.NO;
+import static com.watchtogether.agent.Scenario.Action.START;
+import static com.watchtogether.agent.Scenario.Action.VOTE_REST;
+import static com.watchtogether.agent.Scenario.Action.WANT;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.watchtogether.agent.AppClient.Member;
 import com.watchtogether.agent.AppClient.Movie;
-import com.watchtogether.agent.AppClient.Result;
 import com.watchtogether.agent.AppClient.RoomView;
+import com.watchtogether.agent.Scenario.Action;
+import com.watchtogether.agent.Scenario.Step;
 import com.watchtogether.agent.ScenarioResult.Violation;
 import java.util.List;
-import org.junit.jupiter.api.DisplayName;
+import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /** Feeds the oracle views of a broken application and expects it to notice. */
 class OracleTest {
 
-    private static final Movie A = new Movie(1, "A", 90);
-    private static final Movie B = new Movie(2, "B", 150);
+    private static final Map<Integer, String> NAMES = Map.of(1, "ann", 2, "bob");
 
-    private final ExpectedRoom room = new ExpectedRoom(List.of(A, B), 2);
+    private final RoomModel room = new RoomModel(2);
 
-    @Test
-    @DisplayName("Oracle accepts a correct view")
-    void correctView() {
-        room.voted(1, 1, true);
-        room.voted(2, 1, true);
+    private void step(Action action, int member, int movie) {
+        room.apply(new Step(action, member, movie));
+        if (action == START) {
+            room.dealt(List.of(10L, 20L));
+        }
+    }
 
-        assertThat(rules(List.of(B), result(A, "MATCH", 2, 0))).isEmpty();
+    /** Movie 10 has no objection, movie 20 has two. */
+    private void finished() {
+        step(START, 1, 0);
+        step(WANT, 1, 1);
+        step(WANT, 2, 1);
+        step(VOTE_REST, 0, 0);
+    }
+
+    private List<String> rules(RoomView view, Set<Long> deck) {
+        return Oracle.check(room, NAMES, 1, view, deck, "step").stream().map(Violation::rule).distinct().toList();
+    }
+
+    private static RoomView view(String status, String host, int annVotes, int bobVotes, Long result, boolean unanimous) {
+        return new RoomView("ABCDEF", status, host,
+                List.of(new Member("ann", annVotes, annVotes == 2), new Member("bob", bobVotes, bobVotes == 2)),
+                result == null ? null : new Movie(result, "M" + result), unanimous);
     }
 
     @Test
-    @DisplayName("Oracle reports a match on a passed movie (R1)")
-    void passedMatch() {
-        room.voted(1, 1, true);
-        room.voted(2, 1, false);
-
-        assertThat(rules(List.of(B), result(A, "MATCH", 1, 1))).containsExactly("R1");
+    void acceptsCorrectViews() {
+        assertThat(rules(view("LOBBY", "ann", 0, 0, null, false), null)).isEmpty();
+        step(START, 1, 0);
+        assertThat(rules(view("SWIPING", "ann", 0, 0, null, false), Set.of(10L, 20L))).isEmpty();
+        step(WANT, 1, 1);
+        assertThat(rules(view("SWIPING", "ann", 1, 0, null, false), Set.of(20L))).isEmpty();
     }
 
     @Test
-    @DisplayName("Oracle reports premature, missing and miscounted matches (R2)")
-    void wrongMatch() {
-        room.voted(1, 1, true);
-        assertThat(rules(List.of(B), result(A, "MATCH", 1, 0))).containsExactly("R2");
-        assertThat(rules(List.of(B), result(A, "NO_OBJECTION", 2, 0))).containsExactly("R2");
-
-        room.voted(2, 1, true);
-        assertThat(rules(List.of(B))).containsExactly("R2");
+    void acceptsACorrectResult() {
+        finished();
+        assertThat(rules(view("FINISHED", "ann", 2, 2, 10L, true), Set.of())).isEmpty();
     }
 
     @Test
-    @DisplayName("Oracle reports watched movies that are still shown (R3)")
-    void watched() {
-        room.watched(1);
-
-        assertThat(rules(List.of(A, B))).containsExactly("R3");
+    void reportsAWrongStart() {
+        assertThat(rules(view("SWIPING", "ann", 0, 0, null, false), null)).containsExactly("R1");
     }
 
     @Test
-    @DisplayName("Oracle reports movies outside the filters (R4)")
-    void filteredOut() {
-        room.runtimeLimited(100);
-
-        assertThat(rules(List.of(A, B))).containsExactly("R4");
+    void reportsAWrongDeck() {
+        step(START, 1, 0);
+        step(WANT, 1, 1);
+        assertThat(rules(view("SWIPING", "ann", 1, 0, null, false), Set.of(10L, 20L))).containsExactly("R3");
+        assertThat(rules(view("SWIPING", "ann", 1, 0, null, false), Set.of())).containsExactly("R3");
     }
 
     @Test
-    @DisplayName("Oracle reports decks that do not follow the member's votes (R5)")
-    void deck() {
-        room.voted(1, 1, false);
-        assertThat(rules(List.of(A, B))).containsExactly("R5");
-
-        room.voteTakenBack(1, 1);
-        assertThat(rules(List.of(B))).containsExactly("R5");
+    void reportsAWrongVoteCount() {
+        step(START, 1, 0);
+        step(WANT, 1, 1);
+        assertThat(rules(view("SWIPING", "ann", 2, 0, null, false), Set.of(20L))).containsExactly("R4");
     }
 
     @Test
-    @DisplayName("Oracle reports results in the wrong order (R7)")
-    void order() {
-        room.voted(1, 1, true);
-        room.voted(2, 1, true);
-        room.voted(1, 2, true);
-
-        assertThat(rules(List.of(), result(B, "NO_OBJECTION", 1, 0), result(A, "MATCH", 2, 0)))
-                .containsExactly("R7");
+    void reportsARoomThatFinishesTooEarlyOrTooLate() {
+        step(START, 1, 0);
+        assertThat(rules(view("FINISHED", "ann", 0, 0, null, false), Set.of(10L, 20L))).containsExactly("R5");
+        step(VOTE_REST, 0, 0);
+        assertThat(rules(view("SWIPING", "ann", 2, 2, null, false), Set.of())).containsExactly("R5");
     }
 
-    private List<String> rules(List<Movie> deck, Result... results) {
-        return Oracle.check(room, 1, new RoomView(deck, List.of(results)), "step").stream()
-                .map(Violation::rule).toList();
+    @Test
+    void reportsAWrongChoice() {
+        finished();
+        assertThat(rules(view("FINISHED", "ann", 2, 2, 20L, false), Set.of())).contains("R6");
+        assertThat(rules(view("FINISHED", "ann", 2, 2, null, false), Set.of())).containsExactly("R6");
+        assertThat(rules(view("FINISHED", "ann", 2, 2, 99L, true), Set.of())).contains("R6");
     }
 
-    private static Result result(Movie movie, String verdict, int likes, int passes) {
-        return new Result(movie, verdict, likes, passes);
+    @Test
+    void reportsAChoiceAlthoughEverybodyObjects() {
+        step(START, 1, 0);
+        step(VOTE_REST, 0, 0);
+        assertThat(rules(view("FINISHED", "ann", 2, 2, null, false), Set.of())).isEmpty();
+        assertThat(rules(view("FINISHED", "ann", 2, 2, 10L, false), Set.of())).containsExactly("R6");
+    }
+
+    @Test
+    void reportsAWrongUnanimousFlag() {
+        finished();
+        assertThat(rules(view("FINISHED", "ann", 2, 2, 10L, false), Set.of())).containsExactly("R7");
+    }
+
+    @Test
+    void reportsAnObjectionThatCountsAsUnanimous() {
+        step(START, 1, 0);
+        step(WANT, 1, 1);
+        step(NO, 2, 1);
+        step(VOTE_REST, 0, 0);
+        assertThat(rules(view("FINISHED", "ann", 2, 2, 10L, true), Set.of())).containsExactly("R7");
+    }
+
+    @Test
+    void reportsWrongMembersAndHosts() {
+        assertThat(rules(view("LOBBY", "bob", 0, 0, null, false), null)).containsExactly("R8");
+        assertThat(rules(new RoomView("ABCDEF", "LOBBY", "ann", List.of(new Member("ann", 0, false)), null, false),
+                null)).containsExactly("R8");
     }
 }

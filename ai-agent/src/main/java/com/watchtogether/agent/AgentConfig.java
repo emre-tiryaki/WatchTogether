@@ -28,7 +28,7 @@ record AgentConfig(
                 value(env, "LLM_MODEL", "qwen2.5:3b"),
                 value(env, "LLM_API_KEY", ""),
                 Path.of(value(env, "REQUIREMENTS_FILE", "docs/requirements.md")),
-                Path.of(value(env, "EXISTING_TESTS_DIR", "app/src/test/java")),
+                Path.of(value(env, "EXISTING_TESTS_DIR", "app/src/test/java/com/watchtogether/room")),
                 Path.of(value(env, "APP_LOG", "app.log")),
                 Path.of(value(env, "REPORT_FILE", "ai-test-report.md")),
                 Integer.parseInt(value(env, "ATTEMPTS_PER_REQUIREMENT", "3")),

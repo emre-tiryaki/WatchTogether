@@ -1,13 +1,13 @@
 package com.watchtogether.agent;
 
-import com.watchtogether.agent.AppClient.Movie;
-import com.watchtogether.agent.AppClient.Result;
+import com.watchtogether.agent.AppClient.Member;
 import com.watchtogether.agent.AppClient.RoomView;
+import com.watchtogether.agent.RoomModel.Status;
 import com.watchtogether.agent.ScenarioResult.Violation;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Decides whether the application behaved correctly. This is deliberately plain code: a language model may
@@ -15,72 +15,86 @@ import java.util.stream.Stream;
  */
 final class Oracle {
 
-    private static final List<String> ORDER = List.of("MATCH", "NO_OBJECTION", "MAJORITY");
+    private final RoomModel expected;
+    private final Map<Integer, String> names;
+    private final String viewer;
+    private final String step;
+    private final List<Violation> violations = new ArrayList<>();
 
-    private Oracle() {
+    private Oracle(RoomModel expected, Map<Integer, String> names, int member, String step) {
+        this.expected = expected;
+        this.names = names;
+        this.viewer = "member " + member + " sees ";
+        this.step = step;
     }
 
-    /** Checks what one member sees against the expected state of the room. */
-    static List<Violation> check(ExpectedRoom expected, int member, RoomView view, String step) {
-        List<Violation> violations = new ArrayList<>();
-        String viewer = "member " + member + " sees ";
-
-        for (Result result : view.results()) {
-            int id = result.movie().id();
-            boolean shownAsMatch = result.verdict().equals("MATCH");
-            if (shownAsMatch && expected.passes(id) > 0) {
-                violations.add(new Violation("R1", step, viewer + title(result.movie()) + " as a match although "
-                        + expected.passes(id) + " member(s) passed it"));
-            } else if (shownAsMatch && !expected.isMatch(id)) {
-                violations.add(new Violation("R2", step, viewer + title(result.movie())
-                        + " as a match although not every member liked it"));
-            }
-            if (result.likes() != expected.likes(id) || result.passes() != expected.passes(id)) {
-                violations.add(new Violation("R2", step, viewer + title(result.movie())
-                        + " with %d likes and %d passes, expected %d and %d".formatted(
-                        result.likes(), result.passes(), expected.likes(id), expected.passes(id))));
-            }
+    /**
+     * Checks what one member sees against the expected state of the room.
+     *
+     * @param names usernames by member number
+     * @param deck  null while the room is in the lobby, because there is none yet
+     */
+    static List<Violation> check(RoomModel expected, Map<Integer, String> names, int member, RoomView view,
+            Set<Long> deck, String step) {
+        Oracle oracle = new Oracle(expected, names, member, step);
+        oracle.checkStatus(view);
+        oracle.checkMembers(view);
+        if (deck != null && !deck.equals(expected.remaining(member))) {
+            oracle.report("R3", "a deck with the movies " + deck + ", expected " + expected.remaining(member));
         }
-
-        for (Movie movie : Stream.concat(
-                view.deck().stream(), view.results().stream().map(Result::movie)).toList()) {
-            if (expected.isWatched(movie.id())) {
-                violations.add(new Violation("R3", step, viewer + title(movie) + " although it was watched"));
-            }
-            if (!expected.fitsFilter(movie)) {
-                violations.add(new Violation("R4", step, viewer + title(movie) + " (" + movie.runtime()
-                        + " min) although the limit is " + expected.maxRuntime() + " min"));
-            }
+        if (expected.status() == Status.FINISHED && view.status().equals("FINISHED")) {
+            oracle.checkResult(view);
         }
-
-        var deckIds = view.deck().stream().map(Movie::id).collect(Collectors.toSet());
-        var matchIds = view.results().stream().filter(result -> result.verdict().equals("MATCH"))
-                .map(result -> result.movie().id()).collect(Collectors.toSet());
-        for (Movie movie : expected.movies()) {
-            if (expected.isWatched(movie.id()) || !expected.fitsFilter(movie)) {
-                continue;
-            }
-            boolean voted = expected.hasVoted(member, movie.id());
-            if (voted == deckIds.contains(movie.id())) {
-                violations.add(new Violation("R5", step, title(movie) + (voted
-                        ? " is still in the deck of member " + member + ", who voted on it"
-                        : " is missing from the deck of member " + member + ", who has no vote on it")));
-            }
-            if (expected.isMatch(movie.id()) && !matchIds.contains(movie.id())) {
-                violations.add(new Violation("R2", step, viewer + "no match for " + title(movie)
-                        + " although every member liked it"));
-            }
-        }
-
-        List<Integer> ranks = view.results().stream().map(result -> ORDER.indexOf(result.verdict())).toList();
-        if (!ranks.equals(ranks.stream().sorted().toList())) {
-            violations.add(new Violation("R7", step, viewer + "results in the order "
-                    + view.results().stream().map(Result::verdict).toList()));
-        }
-        return violations;
+        return oracle.violations;
     }
 
-    private static String title(Movie movie) {
-        return "\"" + movie.title() + "\"";
+    private void report(String rule, String detail) {
+        violations.add(new Violation(rule, step, viewer + detail));
+    }
+
+    private void checkStatus(RoomView view) {
+        if (!view.status().equals(expected.status().name())) {
+            boolean aboutTheEnd = expected.status() == Status.FINISHED || view.status().equals("FINISHED");
+            report(aboutTheEnd ? "R5" : "R1", "the status " + view.status() + ", expected " + expected.status());
+        }
+    }
+
+    private void checkMembers(RoomView view) {
+        if (!view.host().equals(names.get(expected.host()))) {
+            report("R8", view.host() + " as host, expected " + names.get(expected.host()));
+        }
+        List<String> present = expected.members().stream().map(names::get).toList();
+        List<String> shown = view.members().stream().map(Member::username).toList();
+        if (!shown.equals(present)) {
+            report("R8", "the members " + shown + ", expected " + present);
+            return;
+        }
+        for (int i = 0; i < present.size(); i++) {
+            int votes = expected.votes(expected.members().get(i));
+            if (view.members().get(i).swipes() != votes) {
+                report("R4", view.members().get(i).swipes() + " votes of " + present.get(i) + ", expected " + votes);
+            }
+        }
+    }
+
+    private void checkResult(RoomView view) {
+        Integer objections = view.result() == null ? null : expected.objections().get(view.result().id());
+        if (view.result() == null) {
+            if (!expected.everybodyObjects()) {
+                report("R6", "no chosen movie although one has only " + expected.fewestObjections() + " objections");
+            }
+        } else if (objections == null) {
+            report("R6", "the chosen movie " + view.result() + ", which is not in the room");
+        } else if (expected.everybodyObjects()) {
+            report("R6", "the chosen movie " + view.result() + " although everybody objects to every movie");
+        } else {
+            if (objections != expected.fewestObjections()) {
+                report("R6", "the chosen movie " + view.result() + " with " + objections + " objections, another has "
+                        + expected.fewestObjections());
+            }
+            if (view.unanimous() != (objections == 0)) {
+                report("R7", "unanimous=" + view.unanimous() + " for a movie with " + objections + " objections");
+            }
+        }
     }
 }

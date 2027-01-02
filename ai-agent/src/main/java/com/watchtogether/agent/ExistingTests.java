@@ -7,10 +7,12 @@ import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-/** Collects the display names of the project's JUnit tests. */
+/** Collects the names of the project's JUnit tests, which say what each one checks. */
 final class ExistingTests {
 
-    private static final Pattern DISPLAY_NAME = Pattern.compile("@DisplayName\\(\"([^\"]+)\"\\)");
+    /** The method after a test annotation, whatever other annotations are in between. */
+    private static final Pattern TEST =
+            Pattern.compile("@(?:Parameterized)?Test\\b.*?\\bvoid (\\w+)\\(", Pattern.DOTALL);
 
     private ExistingTests() {
     }
@@ -19,7 +21,8 @@ final class ExistingTests {
         try (Stream<Path> files = Files.walk(directory)) {
             return files.filter(file -> file.toString().endsWith(".java"))
                     .sorted()
-                    .flatMap(file -> DISPLAY_NAME.matcher(read(file)).results().map(match -> match.group(1)))
+                    .flatMap(file -> TEST.matcher(read(file)).results()
+                            .map(match -> file.getFileName().toString().replace(".java", ".") + match.group(1)))
                     .toList();
         } catch (IOException e) {
             throw new AgentException("Cannot read the existing tests in " + directory, e);

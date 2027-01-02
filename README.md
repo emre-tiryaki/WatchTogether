@@ -1,5 +1,8 @@
 # WatchTogether
-Group movie finder
+Group movie finder. One person opens a room, friends join with its code, everybody votes on the same 20 movies, and the
+app picks the one with the fewest objections.
+
+Java 17, Spring Boot, PostgreSQL, JUnit, Testcontainers, WireMock, Selenium, Docker, GitHub Actions, Ollama, Render.
 
 ## Run
 
@@ -82,3 +85,77 @@ loads the posters from `image.tmdb.org`, so they need an internet connection.
 ./mvnw -B verify   # unit and integration tests, needs Docker
 ./mvnw -B verify -Pe2e -DskipUTs=true   # browser tests instead of the integration tests, needs Chrome
 ```
+
+`make test` picks JDK 17 by itself. With `./mvnw`, set `JAVA_HOME` to a JDK 17: Mockito does not work on JDK 25.
+
+## CI/CD
+
+Every push runs [`ci-cd.yml`](.github/workflows/ci-cd.yml). When a stage fails, the later ones do not start and nothing is
+deployed. The results are on the summary page of the run, and the reports are attached to it.
+
+```mermaid
+flowchart LR
+    commit[Code Commit] --> build[Build] --> unit[Unit Test] --> integration[Integration Test]
+    integration --> e2e[E2E Test] --> agent[AI Agent Test] --> deploy[Deploy]
+```
+
+| Stage | What it does |
+|---|---|
+| Unit Test | Classes of the app and of the AI agent on their own |
+| Integration Test | REST API, security, WebSocket events and the database, on H2 and a real PostgreSQL (Testcontainers) |
+| E2E Test | Selenium drives one Chrome per user through the web page |
+| AI Agent Test | A language model designs scenarios, the agent plays them against the running app |
+| Deploy | Builds the image and starts it with 512 MB of memory. On `main` it also deploys to Render and waits for the new version |
+
+## AI test agent
+
+```mermaid
+flowchart TD
+    read[Read the requirements and the names of the existing tests] --> gaps[LLM: list missing cases]
+    gaps --> design[LLM: design a scenario for an untested requirement]
+    design --> run[Play it over the HTTP API]
+    run --> check[Compare what every member sees with the rules after each step]
+    check --> covered{All requirements tried?}
+    covered -->|no, give feedback| design
+    covered -->|yes| explore[LLM: exploratory scenarios]
+    explore --> logs[Read the app log, LLM: explain failures]
+    logs --> report[Report]
+```
+
+The language model designs the scenarios, but [`Oracle.java`](ai-agent/src/main/java/com/watchtogether/agent/Oracle.java)
+decides whether they passed. So the model can neither stop the pipeline with an invented bug nor talk a real one away. The
+rules are in [`docs/requirements.md`](docs/requirements.md). The stage also fails when fewer than 6 of the 8 were tried.
+
+To run it, start the app with its log in a file, then the agent in a second terminal:
+
+```bash
+java -jar app/target/watchtogether.jar > app.log
+```
+
+```bash
+ollama pull qwen2.5:3b
+java -jar ai-agent/target/ai-agent.jar   # writes ai-test-report.md
+```
+
+`LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` select another OpenAI-compatible service, here and in the pipeline.
+
+## Deploy
+
+[`deploy-render.sh`](.github/scripts/deploy-render.sh) creates the web service `watchtogether` (free plan, Frankfurt) in the
+Render project on its first run and deploys the tested commit to it. Render builds the [`Dockerfile`](Dockerfile). Its own
+auto-deploy is off, so nothing gets there without the tests.
+
+Settings > Secrets and variables > Actions of the GitHub repository:
+
+| Name | Kind | Meaning |
+|---|---|---|
+| `RENDER_API_KEY` | Secret | Render: Account Settings > API Keys |
+| `DATABASE_PASSWORD` | Secret | Password of the Supabase database |
+| `DATABASE_URL` | Variable | `jdbc:postgresql://<session pooler host>:5432/postgres?sslmode=require` |
+| `DATABASE_USER` | Variable, optional | Default: `postgres.cywtnplyewjlvegzurrm` |
+| `TMDB_API_KEY` | Secret, optional | Movies from TMDB instead of the bundled list |
+| `LLM_BASE_URL`, `LLM_MODEL` | Variable, optional | Default: Ollama with `qwen2.5:3b` on the runner |
+| `LLM_API_KEY` | Secret, optional | Key of that service |
+
+The tables are in the schema `watchtogether`, which Supabase does not offer through its REST API. A free Render service sleeps
+after 15 minutes without visitors, and the next visit takes a minute or more.

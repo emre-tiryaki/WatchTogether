@@ -18,36 +18,39 @@ class ScenarioPlanner {
 
     /** What has to happen in a room before a requirement can be observed at all. */
     private static final Map<String, String> PRECONDITIONS = Map.of(
-            "R1", "one member LIKEs a movie and a different member PASSes the same movie",
-            "R2", "every member of the room, one step per member, LIKEs the same movie",
-            "R3", "a movie gets votes and is then marked with WATCH",
-            "R4", "a movie gets votes and is then removed with FILTER_OUT",
-            "R5", "a member votes on a movie and the same member then uses UNDO on the same movie",
-            "R6", "every member, one step per member, LIKEs the same movie, and only then somebody JOINs",
-            "R7", "every member LIKEs one movie, and only one member LIKEs a second movie",
-            "R8", "a guest, which is member 2 or higher, uses GUEST_FILTER");
+            "R1", "a guest (member 2 or higher) uses START and is refused, then member 1 uses START",
+            "R2", "member 1 uses START and somebody JOINs after that",
+            "R3", "member 1 uses START and then several members vote on different movies",
+            "R4", "after START a member votes on a movie and later votes on the same movie again",
+            "R5", "after START everybody votes on some movies and VOTE_REST with member 0 ends the voting",
+            "R6", "after START the members disagree: one movie gets WANT from everybody, another gets WANT from one"
+                    + " member and NO from the others, and then VOTE_REST with member 0 ends the voting",
+            "R7", "after START every movie gets a NO or WATCHED from at least one member, one movie gets a WANT from"
+                    + " another member, and then VOTE_REST with member 0 ends the voting",
+            "R8", "after START member 1, the host, votes and then uses LEAVE, and the others go on voting");
 
     private static final String SYSTEM = """
             You are a senior software test engineer. You design black-box test scenarios for WatchTogether, a web
-            app where a group votes on movies to find one everybody wants to watch. Answer only with JSON.
+            app where a group votes on movies to pick one to watch. Answer only with JSON.
             """;
 
     private static final String ACTIONS = """
 
-            A scenario starts with a new room of `members` people (1-4). Member 1 is the host, members 2, 3 and 4
-            are guests. Nobody has voted yet. Movies are numbered 1-5. Steps run in order. Actions:
-            - LIKE: `member` likes `movie`
-            - PASS: `member` passes `movie`
-            - UNDO: `member` takes back the vote on `movie`
-            - WATCH: `member` marks `movie` as watched by the group
+            A scenario starts with a new room of `members` people (1-4) who wait for the start. Member 1 is the
+            host, the others are guests. Movies are numbered 1-5. Steps run in order. Actions:
+            - START: `member` starts the voting; movie is 0. Votes only count after the host did this.
+            - WANT, MAYBE, WATCHED, NO: `member` votes on `movie`
+            - VOTE_REST: `member` votes NO on all movies they have not voted on; member 0 means everybody. Movie is 0.
+              The voting ends when everybody has voted on everything, so this is the only way to reach a result.
             - JOIN: one more person joins and gets the next member number; member and movie are 0
-            - FILTER_OUT: the host tightens the filters so that `movie` no longer fits; member is 1
-            - GUEST_FILTER: guest `member` tries to change the filters; movie is 0
+            - LEAVE: `member` leaves the room; movie is 0. They cannot act any more.
+            - REMOVE: the host removes the guest `member`; movie is 0. They cannot act any more.
+            - GUEST_REMOVE: the guest `member` tries to remove the host; movie is 0
 
-            Example, a room of 2 where both like movie 3 and member 2 changes their mind about movie 1:
-            {"name":"Match with a changed mind","goal":"Both like movie 3, member 2 undoes movie 1","members":2,
-             "steps":[{"action":"LIKE","member":1,"movie":3},{"action":"PASS","member":2,"movie":1},
-             {"action":"LIKE","member":2,"movie":3},{"action":"UNDO","member":2,"movie":1}]}
+            Example, a room of 2 where both accept movie 3 and the voting ends:
+            {"name":"Agreement on movie 3","goal":"Movie 3 is chosen unanimously","members":2,
+             "steps":[{"action":"START","member":1,"movie":0},{"action":"WANT","member":1,"movie":3},
+             {"action":"MAYBE","member":2,"movie":3},{"action":"VOTE_REST","member":0,"movie":0}]}
             """;
 
     private static final String GAPS_SCHEMA = """
@@ -66,7 +69,7 @@ class ScenarioPlanner {
               "steps":{"type":"array","minItems":2,"maxItems":12,"items":{"type":"object",
                 "additionalProperties":false,"required":["action","member","movie"],"properties":{
                   "action":{"type":"string",
-                    "enum":["LIKE","PASS","UNDO","WATCH","JOIN","FILTER_OUT","GUEST_FILTER"]},
+                    "enum":["START","JOIN","WANT","MAYBE","WATCHED","NO","VOTE_REST","LEAVE","REMOVE","GUEST_REMOVE"]},
                   "member":{"type":"integer","minimum":0,"maximum":8},
                   "movie":{"type":"integer","minimum":0,"maximum":5}}}}}}
             """;
@@ -113,8 +116,8 @@ class ScenarioPlanner {
                 %s
 
                 Design one scenario that is clearly different from these and is likely to reveal a bug: 3 or 4
-                members, conflicting votes on at least 3 movies, changed votes, and an unusual order of WATCH, JOIN,
-                UNDO or FILTER_OUT. Use 8 to 12 steps.
+                members, START, conflicting votes on at least 3 movies, repeated votes, somebody who uses LEAVE or is
+                removed in the middle of the voting, and VOTE_REST at the end. Use 8 to 12 steps.
                 """.formatted(requirements, bullets(results.stream().map(ScenarioResult::summary).toList())));
     }
 

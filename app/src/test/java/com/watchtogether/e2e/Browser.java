@@ -1,108 +1,85 @@
 package com.watchtogether.e2e;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.time.Duration;
-import java.util.List;
 import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WindowType;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-/** One group member's own Chrome window. */
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+
+/** One person at one browser, with its own cookies. Every step waits until the page is ready for it. */
 class Browser implements AutoCloseable {
 
-    /** Longer than the page's polling interval, so another member's action has time to arrive. */
+    static final String PASSWORD = "secret1";
     private static final Duration TIMEOUT = Duration.ofSeconds(15);
 
-    private final ChromeDriver driver;
+    /**
+     * Lets a test drop the live connection, lose messages, fail the requests of one path with a 503, hold back
+     * one answer, ignore events of the window, and speed up the timers of a minute or more. Runs in the page
+     * before its own scripts.
+     */
+    private static final String TEST_HOOKS = """
+            const RealSocket = WebSocket;
+            window.sockets = [];
+            window.WebSocket = class extends RealSocket {
+              constructor(...args) {
+                super(...args);
+                window.sockets.push(this);
+                this.addEventListener("message", (event) => {
+                  if (window.muted) event.stopImmediatePropagation();
+                });
+              }
+            };
+            for (const type of ["visibilitychange", "focus"]) {
+              window.addEventListener(type, (event) => {
+                if (window.ignored?.includes(type)) event.stopImmediatePropagation();
+              }, true);
+            }
+            const realInterval = window.setInterval;
+            window.setInterval = (action, ms) => realInterval(action, window.hurry && ms >= 60000 ? 200 : ms);
+            const realFetch = window.fetch;
+            window.fetch = async (url, options) => {
+              if (window.failing && url.includes(window.failing)) return new Response("{}", { status: 503 });
+              const held = window.holding && url.endsWith(window.holding);
+              if (held) window.holding = null;
+              const response = await realFetch(url, options);
+              if (held) {
+                await new Promise((resolve) => window.release = resolve);
+                const text = await response.text();
+                response.text = async () => {
+                  setTimeout(() => window.released = true); // Runs after the page has handled the answer.
+                  return text;
+                };
+              }
+              return response;
+            };
+            """;
 
-    Browser() {
+    final String username;
+    final ChromeDriver driver;
+    private final String baseUrl;
+
+    Browser(String baseUrl, String username) {
+        this.baseUrl = baseUrl;
+        this.username = username;
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--window-size=1280,900");
+        options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--lang=tr");
+        // Chrome warns about leaked passwords in a dialog that swallows clicks. Some test accounts trigger it.
+        options.setExperimentalOption("prefs", Map.of("profile.password_manager_leak_detection", false));
         driver = new ChromeDriver(options);
-    }
-
-    void open(String url) {
-        driver.get(url);
-    }
-
-    WebElement visible(String testId) {
-        return await(ExpectedConditions.visibilityOfElementLocated(byTestId(testId)));
-    }
-
-    void click(String testId) {
-        await(ExpectedConditions.elementToBeClickable(byTestId(testId))).click();
-    }
-
-    void type(String testId, String text) {
-        WebElement input = visible(testId);
-        input.clear();
-        input.sendKeys(text);
-    }
-
-    String text(String testId) {
-        return visible(testId).getText();
-    }
-
-    boolean isDisplayed(String testId) {
-        List<WebElement> elements = driver.findElements(byTestId(testId));
-        return !elements.isEmpty() && elements.getFirst().isDisplayed();
-    }
-
-    /** Votes on the movie at the top of the deck and waits until the next one is shown. */
-    void voteOnTop(boolean like) {
-        String movie = topMovieId();
-        click(like ? "like" : "pass");
-        await(driver -> !topMovieId().equals(movie));
-    }
-
-    String topMovieId() {
-        return await(driver -> driver.findElement(byTestId("ticket")).getDomAttribute("data-movie-id"));
-    }
-
-    void awaitVerdict(String movieId, String verdict) {
-        await(ExpectedConditions.visibilityOfElementLocated(result(movieId, "[data-verdict=" + verdict + "]")));
-    }
-
-    void awaitNoResult(String movieId) {
-        await(ExpectedConditions.numberOfElementsToBe(result(movieId, ""), 0));
-    }
-
-    void awaitCount(String testId, int count) {
-        await(ExpectedConditions.numberOfElementsToBe(byTestId(testId), count));
-    }
-
-    void acceptDialog() {
-        await(ExpectedConditions.alertIsPresent()).accept();
-    }
-
-    void awaitHidden(String testId) {
-        await(ExpectedConditions.invisibilityOfElementLocated(byTestId(testId)));
-    }
-
-    void fillByName(String formId, String name, String value) {
-        WebElement input = await(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector("#" + formId + " [name=" + name + "]")));
-        input.clear();
-        input.sendKeys(value);
-    }
-
-    void screenshot(Path file) {
-        try {
-            Files.createDirectories(file.getParent());
-            Files.write(file, driver.getScreenshotAs(OutputType.BYTES));
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
+        driver.manage().window().setSize(new Dimension(1280, 900));
+        driver.executeCdpCommand("Page.addScriptToEvaluateOnNewDocument", Map.of("source", TEST_HOOKS));
     }
 
     @Override
@@ -110,18 +87,166 @@ class Browser implements AutoCloseable {
         driver.quit();
     }
 
-    private <T> T await(ExpectedCondition<T> condition) {
+    void open(String path) {
+        driver.get(baseUrl + path);
+    }
+
+    void reload() {
+        driver.navigate().refresh();
+    }
+
+    /** Opens the start page, creates the account and ends on the home screen, without telling any taste. */
+    Browser registered() {
+        askedForTaste();
+        skipTaste();
+        see("#home");
+        return this;
+    }
+
+    /** Opens the start page, creates the account and ends on the questions about the taste. */
+    Browser askedForTaste() {
+        open("/");
+        click("#show-register");
+        submitCredentials("#register-form", username, PASSWORD);
+        see("#welcome-genres-step");
+        return this;
+    }
+
+    void skipTaste() {
+        click("#welcome-genres-step [data-skip]");
+    }
+
+    void submitCredentials(String form, String name, String password) {
+        type(form + " [name=username]", name);
+        type(form + " [name=password]", password);
+        click(form + " button:not([type])");
+    }
+
+    String createRoom() {
+        click("#create-form button");
+        see("#lobby");
+        return text("#room-code");
+    }
+
+    void joinRoom(String code) {
+        type("#join-form [name=code]", code);
+        click("#join-form button");
+        see("#lobby");
+    }
+
+    /** Keeps the deck of the next room short: the catalog of WatchTogetherE2E has two movies of this genre. */
+    void chooseOnlyWesterns() {
+        open("/#/profile");
+        click("//*[@id='genres']//label[normalize-space()='Vahşi Batı']");
+        waitForText("#save-status", "Kaydedildi");
+        open("/#/");
+        see("#home");
+    }
+
+    void click(String selector) {
+        until(ExpectedConditions.elementToBeClickable(by(selector))).click();
+    }
+
+    void type(String selector, String text) {
+        WebElement field = see(selector);
+        field.clear();
+        field.sendKeys(text);
+    }
+
+    void press(Keys key) {
+        new Actions(driver).sendKeys(key).perform();
+    }
+
+    /** The pause is the time between the two clicks. */
+    void doubleClick(String selector, Duration pause) {
+        new Actions(driver).click(see(selector)).pause(pause).click().perform();
+    }
+
+    /** Votes as soon as the page takes the next vote. */
+    void vote(String selector) {
+        see("#ticket:not([aria-busy])");
+        click(selector);
+    }
+
+    /** Drags a finger over the element, by a number of pixels to the right (or left when negative). */
+    void swipe(String selector, int distance) {
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        PointerInput.Origin element = PointerInput.Origin.fromElement(see(selector));
+        driver.perform(List.of(new Sequence(finger, 0)
+                .addAction(finger.createPointerMove(Duration.ZERO, element, 0, 0))
+                .addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()))
+                .addAction(finger.createPointerMove(Duration.ofMillis(200), element, distance, 0))
+                .addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()))));
+    }
+
+    /** Opens the start page in a new tab, which shares the login. Returns the handle of the tab left behind. */
+    String openNewTab() {
+        String left = driver.getWindowHandle();
+        driver.switchTo().newWindow(WindowType.TAB);
+        open("/");
+        return left;
+    }
+
+    /** Ends the login and creates another account in this tab. */
+    void switchUser(String name) {
+        click("#logout");
+        click("#show-register");
+        submitCredentials("#register-form", name, PASSWORD);
+        waitForText("#current-user", name);
+        skipTaste();
+        see("#home");
+    }
+
+    /** Keeps back the answer to the next request of this path until release(). */
+    void hold(String path) {
+        run("window.holding = '" + path + "'");
+    }
+
+    /** Waits until the server has answered the held request. */
+    void waitUntilHeld() {
+        until(d -> run("return Boolean(window.release)").equals(true));
+    }
+
+    /** Gives the held answer to the page, and waits until the page has handled it. */
+    void release() {
+        run("window.release()");
+        until(d -> run("return Boolean(window.released)").equals(true));
+    }
+
+    WebElement see(String selector) {
+        return until(ExpectedConditions.visibilityOfElementLocated(by(selector)));
+    }
+
+    void waitForText(String selector, String expected) {
+        until(ExpectedConditions.textToBePresentInElementLocated(by(selector), expected));
+    }
+
+    /** Waits until exactly these texts are in the matching elements. */
+    void waitForTexts(String selector, String... expected) {
+        until(d -> texts(selector).equals(List.of(expected)));
+    }
+
+    <T> T until(ExpectedCondition<T> condition) {
         return new WebDriverWait(driver, TIMEOUT)
-                .ignoring(StaleElementReferenceException.class)
-                .ignoring(NoSuchElementException.class)
+                .ignoring(org.openqa.selenium.StaleElementReferenceException.class)
+                .withMessage(() -> username + " sees at " + driver.getCurrentUrl() + ":\n"
+                        + driver.findElement(By.tagName("body")).getText())
                 .until(condition);
     }
 
-    private static By byTestId(String testId) {
-        return By.cssSelector("[data-testid=" + testId + "]");
+    String text(String selector) {
+        return see(selector).getText();
     }
 
-    private static By result(String movieId, String suffix) {
-        return By.cssSelector("[data-testid=result][data-movie-id='" + movieId + "']" + suffix);
+    List<String> texts(String selector) {
+        return driver.findElements(by(selector)).stream().map(WebElement::getText).toList();
+    }
+
+    Object run(String script) {
+        return driver.executeScript(script);
+    }
+
+    private static By by(String selector) {
+        return selector.startsWith("//") ? By.xpath(selector) : By.cssSelector(selector);
     }
 }

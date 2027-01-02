@@ -1,0 +1,7069 @@
+{
+ "genres": [
+  {
+   "id": 28,
+   "name": "Aksiyon"
+  },
+  {
+   "id": 12,
+   "name": "Macera"
+  },
+  {
+   "id": 16,
+   "name": "Animasyon"
+  },
+  {
+   "id": 35,
+   "name": "Komedi"
+  },
+  {
+   "id": 80,
+   "name": "Suç"
+  },
+  {
+   "id": 99,
+   "name": "Belgesel"
+  },
+  {
+   "id": 18,
+   "name": "Dram"
+  },
+  {
+   "id": 10751,
+   "name": "Aile"
+  },
+  {
+   "id": 14,
+   "name": "Fantastik"
+  },
+  {
+   "id": 36,
+   "name": "Tarih"
+  },
+  {
+   "id": 27,
+   "name": "Korku"
+  },
+  {
+   "id": 10402,
+   "name": "Müzik"
+  },
+  {
+   "id": 9648,
+   "name": "Gizem"
+  },
+  {
+   "id": 10749,
+   "name": "Romantik"
+  },
+  {
+   "id": 878,
+   "name": "Bilim Kurgu"
+  },
+  {
+   "id": 53,
+   "name": "Gerilim"
+  },
+  {
+   "id": 10752,
+   "name": "Savaş"
+  },
+  {
+   "id": 37,
+   "name": "Vahşi Batı"
+  }
+ ],
+ "movies": [
+  {
+   "id": 27205,
+   "title": "Inception",
+   "overview": "Rüyalara girip fikir çalan bir ekip, imkânsız bir görevi üstlenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
+   "year": 2010,
+   "genreIds": [
+    28,
+    878,
+    12
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 155,
+   "title": "The Dark Knight",
+   "overview": "Batman, Gotham'ı kaosa sürükleyen Joker ile yüzleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+   "year": 2008,
+   "genreIds": [
+    18,
+    28,
+    80,
+    53
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 157336,
+   "title": "Interstellar",
+   "overview": "Bir grup kâşif, insanlığa yeni bir yuva bulmak için solucan deliğinden geçer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+   "year": 2014,
+   "genreIds": [
+    12,
+    18,
+    878
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 603,
+   "title": "The Matrix",
+   "overview": "Bir hacker, gerçekliğin bir simülasyon olduğunu keşfeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+   "year": 1999,
+   "genreIds": [
+    28,
+    878
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 680,
+   "title": "Pulp Fiction",
+   "overview": "Los Angeles yeraltı dünyasında iç içe geçen hikâyeler.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/plnlrtBUULT0rh3Xsjmpubiso3L.jpg",
+   "year": 1994,
+   "genreIds": [
+    53,
+    80
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 13,
+   "title": "Forrest Gump",
+   "overview": "Saf kalpli bir adamın Amerikan tarihine tanıklık eden hayatı.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/h5J4W4veyxMXDMjeNxZI46TsHOb.jpg",
+   "year": 1994,
+   "genreIds": [
+    35,
+    18,
+    10749
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 550,
+   "title": "Fight Club",
+   "overview": "Uykusuz bir memur ile karizmatik bir sabun satıcısı yeraltı dövüş kulübü kurar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/8kNruSfhk5IoE4eZOc4UpvDn6tq.jpg",
+   "year": 1999,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 278,
+   "title": "The Shawshank Redemption",
+   "overview": "Haksız yere hapse giren bir bankacının umut ve dostluk hikâyesi.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg",
+   "year": 1994,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 238,
+   "title": "The Godfather",
+   "overview": "Corleone ailesinin güç ve sadakat üzerine destanı.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+   "year": 1972,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 120,
+   "title": "The Lord of the Rings: The Fellowship of the Ring",
+   "overview": "Bir hobbit, Tek Yüzük'ü yok etmek için yola çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+   "year": 2001,
+   "genreIds": [
+    12,
+    14,
+    28
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 122,
+   "title": "The Lord of the Rings: The Return of the King",
+   "overview": "Orta Dünya'nın kaderi için son savaş.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
+   "year": 2003,
+   "genreIds": [
+    12,
+    14,
+    28
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 11,
+   "title": "Star Wars",
+   "overview": "Genç bir çiftçi, galaksiyi İmparatorluk'tan kurtarmak için isyancılara katılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg",
+   "year": 1977,
+   "genreIds": [
+    12,
+    28,
+    878
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 1891,
+   "title": "The Empire Strikes Back",
+   "overview": "İsyancılar İmparatorluk'un karşı saldırısıyla mücadele eder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7BuH8itoSrLExs2YZSsM01Qk2no.jpg",
+   "year": 1980,
+   "genreIds": [
+    12,
+    28,
+    878
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 862,
+   "title": "Toy Story",
+   "overview": "Oyuncaklar sahipleri yokken canlanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
+   "year": 1995,
+   "genreIds": [
+    16,
+    12,
+    10751,
+    35
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 12,
+   "title": "Finding Nemo",
+   "overview": "Endişeli bir palyaço balığı kaybolan oğlunu okyanusta arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg",
+   "year": 2003,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 129,
+   "title": "Spirited Away",
+   "overview": "Ruhlar dünyasına düşen bir kız ailesini kurtarmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
+   "year": 2001,
+   "genreIds": [
+    16,
+    10751,
+    14
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 4935,
+   "title": "Howl's Moving Castle",
+   "overview": "Lanetlenen genç bir kız, gizemli bir büyücünün yürüyen şatosuna sığınır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/TkTPELv4kC3u1lkloush8skOjE.jpg",
+   "year": 2004,
+   "genreIds": [
+    14,
+    16,
+    12
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 128,
+   "title": "Princess Mononoke",
+   "overview": "Ormanın tanrıları ile insanlar arasındaki savaşa düşen bir savaşçı.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/pdtzEreKvKAlqa2YEBaGwiA45V8.jpg",
+   "year": 1997,
+   "genreIds": [
+    12,
+    14,
+    16
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 372058,
+   "title": "Your Name",
+   "overview": "Birbirini hiç görmemiş iki genç bedenlerini değiştirmeye başlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg",
+   "year": 2016,
+   "genreIds": [
+    16,
+    10749,
+    18
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 496243,
+   "title": "Parasite",
+   "overview": "Yoksul bir aile, zengin bir ailenin hayatına sızar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/nx7TmJDMkgyBc09DVo5ze52Wt3F.jpg",
+   "year": 2019,
+   "genreIds": [
+    35,
+    53,
+    18
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 597,
+   "title": "Titanic",
+   "overview": "Batmaya mahkûm bir gemide doğan imkânsız bir aşk.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+   "year": 1997,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 424,
+   "title": "Schindler's List",
+   "overview": "Bir iş insanı, Holokost sırasında binlerce hayat kurtarır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
+   "year": 1993,
+   "genreIds": [
+    18,
+    36,
+    10752
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 857,
+   "title": "Saving Private Ryan",
+   "overview": "Bir manga, tek bir askeri cepheden geri getirmekle görevlendirilir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1wY4psJ5NVEhCuOYROwLH2XExM2.jpg",
+   "year": 1998,
+   "genreIds": [
+    18,
+    36,
+    10752
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 530915,
+   "title": "1917",
+   "overview": "İki asker, düşman hattından kritik bir mesaj taşımak zorundadır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/cTzIxbvk3zcvN2X4PLaEdnRkPvh.jpg",
+   "year": 2019,
+   "genreIds": [
+    10752,
+    18,
+    28
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 694,
+   "title": "The Shining",
+   "overview": "Kışın kapanan bir otelde bekçilik yapan yazar delirmeye başlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/nRj5511mZdTl4saWEPoj9QroTIu.jpg",
+   "year": 1980,
+   "genreIds": [
+    27,
+    53
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 539,
+   "title": "Psycho",
+   "overview": "Bir sekreter ıssız bir motelde saklanmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5j5tdV8tMTy7FBdSNiYxp9Fj1Or.jpg",
+   "year": 1960,
+   "genreIds": [
+    27,
+    18,
+    53
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 274,
+   "title": "The Silence of the Lambs",
+   "overview": "Genç bir FBI ajanı seri katili yakalamak için Hannibal Lecter'dan yardım ister.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rplLJ2hPcOQmkFhTqUte0MkEaO2.jpg",
+   "year": 1991,
+   "genreIds": [
+    80,
+    18,
+    53,
+    27
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 807,
+   "title": "Se7en",
+   "overview": "İki dedektif, yedi ölümcül günahı temel alan bir katilin peşindedir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/69Sns8WoET6CfaYlIkHbla4l7nC.jpg",
+   "year": 1995,
+   "genreIds": [
+    80,
+    9648,
+    53
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 77,
+   "title": "Memento",
+   "overview": "Kısa süreli hafızasını kaybeden bir adam karısının katilini arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yuNs09hvpHVU1cBTCAk9zxsL2oW.jpg",
+   "year": 2000,
+   "genreIds": [
+    9648,
+    53
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 1124,
+   "title": "The Prestige",
+   "overview": "İki rakip sihirbazın tehlikeli takıntısı.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg",
+   "year": 2006,
+   "genreIds": [
+    18,
+    9648,
+    878
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 11324,
+   "title": "Shutter Island",
+   "overview": "Bir federal ajan, ada üzerindeki akıl hastanesinden kaçan bir hastayı arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kve20tXwUZpu4GUX8l6X7Z4jmL6.jpg",
+   "year": 2010,
+   "genreIds": [
+    18,
+    53,
+    9648
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 313369,
+   "title": "La La Land",
+   "overview": "Los Angeles'ta bir caz piyanisti ile bir oyuncu adayının aşkı.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+   "year": 2016,
+   "genreIds": [
+    35,
+    18,
+    10749,
+    10402
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 194,
+   "title": "Amélie",
+   "overview": "Paris'te utangaç bir garson, çevresindekilerin hayatını gizlice güzelleştirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/slVnvaH6fpF22154vnjQJdXCVZd.jpg",
+   "year": 2001,
+   "genreIds": [
+    35,
+    10749
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 38,
+   "title": "Eternal Sunshine of the Spotless Mind",
+   "overview": "Ayrılan bir çift birbirlerini hafızalarından sildirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xFuIVB1aPb29vq0G0X9E5p7LuhN.jpg",
+   "year": 2004,
+   "genreIds": [
+    878,
+    18,
+    10749
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 105,
+   "title": "Back to the Future",
+   "overview": "Bir genç, zaman makinesiyle 1955'e gider.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xlBivetfrtF84Yx0zISShnNtHYe.jpg",
+   "year": 1985,
+   "genreIds": [
+    12,
+    35,
+    878
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 85,
+   "title": "Raiders of the Lost Ark",
+   "overview": "Arkeolog Indiana Jones, Ahit Sandığı'nın peşine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ceG9VzoRAVGwivFU403Wc3AHRys.jpg",
+   "year": 1981,
+   "genreIds": [
+    12,
+    28
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 329,
+   "title": "Jurassic Park",
+   "overview": "Klonlanmış dinozorların bulunduğu bir tema parkında işler ters gider.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9i3plLl89DHMz7mahksDaAo7HIS.jpg",
+   "year": 1993,
+   "genreIds": [
+    12,
+    878
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 299534,
+   "title": "Avengers: Endgame",
+   "overview": "Kalan kahramanlar evreni kurtarmak için son kez bir araya gelir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ulzhLuWrPK07P1YkdWQLZnQh1JL.jpg",
+   "year": 2019,
+   "genreIds": [
+    12,
+    878,
+    28
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 118340,
+   "title": "Guardians of the Galaxy",
+   "overview": "Uyumsuz bir ekip, galaksiyi tehdit eden bir küreyi korur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg",
+   "year": 2014,
+   "genreIds": [
+    28,
+    878,
+    12
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 76341,
+   "title": "Mad Max: Fury Road",
+   "overview": "Kıyamet sonrası bir çölde nefes kesen bir kaçış.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg",
+   "year": 2015,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 98,
+   "title": "Gladiator",
+   "overview": "İhanete uğrayan bir general gladyatör olarak intikam peşine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ehGpN04mLJIrSnxcZBMvHeG0eDc.jpg",
+   "year": 2000,
+   "genreIds": [
+    28,
+    18,
+    12
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 1726,
+   "title": "Iron Man",
+   "overview": "Bir silah üreticisi zırhlı bir kahramana dönüşür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
+   "year": 2008,
+   "genreIds": [
+    28,
+    878,
+    12
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 324857,
+   "title": "Spider-Man: Into the Spider-Verse",
+   "overview": "Miles Morales, farklı evrenlerden gelen Örümcek-Adamlarla tanışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
+   "year": 2018,
+   "genreIds": [
+    28,
+    12,
+    16,
+    878
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 429,
+   "title": "The Good, the Bad and the Ugly",
+   "overview": "Üç silahşor, gömülü bir hazine için yarışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/eWivEg4ugIMAd7d4uWI37b17Cgj.jpg",
+   "year": 1966,
+   "genreIds": [
+    37
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 68718,
+   "title": "Django Unchained",
+   "overview": "Özgürlüğüne kavuşan bir köle, karısını kurtarmak için ödül avcısıyla yola çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4E4TTsCXVFyhBtYu9fKy0gIT3Ih.jpg",
+   "year": 2012,
+   "genreIds": [
+    18,
+    37
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 115,
+   "title": "The Big Lebowski",
+   "overview": "Rahat bir adam, bir milyonerle karıştırılınca başı belaya girer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/d4J7GotCjvDJBAYayZBTc5nLbbP.jpg",
+   "year": 1998,
+   "genreIds": [
+    35,
+    80
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 120467,
+   "title": "The Grand Budapest Hotel",
+   "overview": "Efsanevi bir otel konsiyerji ve lobi çocuğunun maceraları.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
+   "year": 2014,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 18785,
+   "title": "The Hangover",
+   "overview": "Bekârlığa veda partisinden sonra damadı kaybeden üç arkadaş.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sSiHLVPbNWvsn3zsrJqeugfQOvh.jpg",
+   "year": 2009,
+   "genreIds": [
+    35
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 637,
+   "title": "Life Is Beautiful",
+   "overview": "Bir baba, toplama kampında oğlunu hayal gücüyle korur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/74hLDKjD5aGYOotO6esUVaeISa2.jpg",
+   "year": 1997,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 150540,
+   "title": "Inside Out",
+   "overview": "Küçük bir kızın zihnindeki duygular kontrol için yarışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lRHE0vzf3oYJrhbsHXjIkF4Tl5A.jpg",
+   "year": 2015,
+   "genreIds": [
+    16,
+    10751,
+    18,
+    35
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 354912,
+   "title": "Coco",
+   "overview": "Müzisyen olmak isteyen bir çocuk ölüler diyarına geçer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg",
+   "year": 2017,
+   "genreIds": [
+    10751,
+    16,
+    10402,
+    12
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 10681,
+   "title": "WALL·E",
+   "overview": "Yalnız bir temizlik robotu uzayda aşkı bulur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3g8vyePqVatTaUSnrNnrrwguhxM.jpg",
+   "year": 2008,
+   "genreIds": [
+    16,
+    878,
+    10751
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 8587,
+   "title": "The Lion King",
+   "overview": "Genç bir aslan, tahtını geri almak için geçmişiyle yüzleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg",
+   "year": 1994,
+   "genreIds": [
+    10751,
+    16,
+    18
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 14160,
+   "title": "Up",
+   "overview": "Yaşlı bir adam, evini balonlarla uçurarak hayallerinin peşine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/eAdO0qa9m0NFSVLZ26PvCwmPlsr.jpg",
+   "year": 2009,
+   "genreIds": [
+    16,
+    35,
+    10751,
+    12
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 346364,
+   "title": "It",
+   "overview": "Bir grup çocuk, kasabalarını korkutan palyaço ile savaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9E2y5Q7WlCVNEhP5GiVTjhEhx1o.jpg",
+   "year": 2017,
+   "genreIds": [
+    27,
+    14
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 419430,
+   "title": "Get Out",
+   "overview": "Genç bir adam, kız arkadaşının ailesini ziyaretinde ürkütücü sırlar keşfeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg",
+   "year": 2017,
+   "genreIds": [
+    9648,
+    53,
+    27
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 493922,
+   "title": "Hereditary",
+   "overview": "Büyükannenin ölümünden sonra bir aile karanlık bir mirasla yüzleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4GFPuL14eXi66V96xBWY73Y9PfR.jpg",
+   "year": 2018,
+   "genreIds": [
+    27,
+    9648,
+    53
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 138843,
+   "title": "The Conjuring",
+   "overview": "Paranormal araştırmacılar perili bir çiftlik evine yardıma gelir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wVYREutTvI2tmxr6ujrHT704wGF.jpg",
+   "year": 2013,
+   "genreIds": [
+    27,
+    53
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 244786,
+   "title": "Whiplash",
+   "overview": "Hırslı bir davulcu ile acımasız hocasının çatışması.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6uSPcdGNA2A6vJmCagXkvnutegs.jpg",
+   "year": 2014,
+   "genreIds": [
+    18,
+    10402
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 1422,
+   "title": "The Departed",
+   "overview": "Polis ve mafya birbirine köstebek yerleştirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kWWAt2FMRbqLFFy8o5R4Zr8cMAb.jpg",
+   "year": 2006,
+   "genreIds": [
+    18,
+    53,
+    80
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 106646,
+   "title": "The Wolf of Wall Street",
+   "overview": "Bir borsacının yükselişi ve çöküşü.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sOxr33wnRuKazR9ClHek73T8qnK.jpg",
+   "year": 2013,
+   "genreIds": [
+    80,
+    18,
+    35
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 335984,
+   "title": "Blade Runner 2049",
+   "overview": "Genç bir blade runner, toplumu sarsacak bir sırrı ortaya çıkarır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+   "year": 2017,
+   "genreIds": [
+    878,
+    18
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 438631,
+   "title": "Dune",
+   "overview": "Genç Paul Atreides, galaksinin en değerli gezegeninin kaderini belirler.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9HNZTw2D3cM1yA08FF5SeWEO9eX.jpg",
+   "year": 2021,
+   "genreIds": [
+    878,
+    12
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 545611,
+   "title": "Everything Everywhere All at Once",
+   "overview": "Bir çamaşırhane sahibi çoklu evreni kurtarmak zorunda kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
+   "year": 2022,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 872585,
+   "title": "Oppenheimer",
+   "overview": "Atom bombasının babası J. Robert Oppenheimer'ın hikâyesi.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+   "year": 2023,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 346698,
+   "title": "Barbie",
+   "overview": "Barbie, mükemmel dünyasından gerçek dünyaya adım atar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg",
+   "year": 2023,
+   "genreIds": [
+    35,
+    12
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 671,
+   "title": "Harry Potter and the Philosopher's Stone",
+   "overview": "Genç bir büyücü Hogwarts'taki ilk yılına başlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
+   "year": 2001,
+   "genreIds": [
+    12,
+    14
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 70160,
+   "title": "The Hunger Games",
+   "overview": "Bir genç kız, ölümcül bir televizyon yarışmasında hayatta kalmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iQK0pkTQC60XR3Zlu2pp8kujoqW.jpg",
+   "year": 2012,
+   "genreIds": [
+    878,
+    12,
+    14
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 11216,
+   "title": "Cinema Paradiso",
+   "overview": "Bir film yönetmeni, çocukluğunun sinema salonunu ve makinistini hatırlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/8SRUfRUi6x4O68n0VCbDNRa6iGL.jpg",
+   "year": 1988,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 207,
+   "title": "Dead Poets Society",
+   "overview": "Sıra dışı bir öğretmen öğrencilerine hayatı yakalamayı öğretir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ai40gM7SUaGA6fthvsd87o8IQq4.jpg",
+   "year": 1989,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 489,
+   "title": "Good Will Hunting",
+   "overview": "Dâhi bir temizlikçi, bir terapistin yardımıyla geçmişiyle yüzleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bABCBKYBK7A5G1x0FzoeoNfuj2.jpg",
+   "year": 1997,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 1585,
+   "title": "It's a Wonderful Life",
+   "overview": "Bir melek, umudunu kaybetmiş bir adama hayatının değerini gösterir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
+   "year": 1946,
+   "genreIds": [
+    18,
+    10751,
+    14
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 13183,
+   "title": "Watchmen",
+   "overview": "Emekli kahramanlar, bir arkadaşlarının ölümünü araştırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/aZvOkdo203bm1kpcY0A0Tn074ER.jpg",
+   "year": 2009,
+   "genreIds": [
+    9648,
+    28,
+    878
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 37165,
+   "title": "The Truman Show",
+   "overview": "Bir adam, tüm hayatının bir televizyon programı olduğunu keşfeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/dOmxN9xhLITi43j2xGFEcsgv7QM.jpg",
+   "year": 1998,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 73,
+   "title": "American History X",
+   "overview": "Eski bir neo-Nazi, kardeşini aynı yoldan döndürmeye çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/c2gsmSQ2Cqv8zosqKOCwRS0GFBS.jpg",
+   "year": 1998,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 1018,
+   "title": "Mulholland Drive",
+   "overview": "Hafızasını kaybeden bir kadın ve genç bir oyuncu Hollywood'da bir gizemi çözer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tVxGt7uffLVhIIcwuldXOMpFBPX.jpg",
+   "year": 2001,
+   "genreIds": [
+    18,
+    53,
+    9648
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 14,
+   "title": "American Beauty",
+   "overview": "Orta yaş bunalımındaki bir baba, kızının arkadaşına kapılınca düzenli görünen hayatı dağılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wby9315QzVKdW9BonAefg8jGTTb.jpg",
+   "year": 1999,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 15,
+   "title": "Citizen Kane",
+   "overview": "Bir gazeteci, ölen basın kralının son sözünün anlamını ararken onun hayatını parça parça ortaya çıkarır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zO5OI25cieQ6ncpvGOD4U72vi1o.jpg",
+   "year": 1941,
+   "genreIds": [
+    9648,
+    18
+   ],
+   "rating": 9.7
+  },
+  {
+   "id": 18,
+   "title": "The Fifth Element",
+   "overview": "23. yüzyılda bir taksi şoförü, dünyayı kurtaracak gizemli kadını korumak zorunda kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fPtlCO1yQtnoLHOwKtWz7db6RGU.jpg",
+   "year": 1997,
+   "genreIds": [
+    12,
+    14,
+    28,
+    53,
+    878
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 22,
+   "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+   "overview": "Kaptan Jack Sparrow ile genç bir demirci, lanetli korsanların kaçırdığı valinin kızının peşine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/z8onk7LV9Mmw6zKz4hT6pzzvmvl.jpg",
+   "year": 2003,
+   "genreIds": [
+    12,
+    14,
+    28
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 24,
+   "title": "Kill Bill: Vol. 1",
+   "overview": "Düğününde vurulan eski bir suikastçı, komadan uyanınca eski ekibinden tek tek intikam alır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/v7TaX8kXMXs5yFFGR41guUDNcnB.jpg",
+   "year": 2003,
+   "genreIds": [
+    28,
+    80
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 28,
+   "title": "Apocalypse Now",
+   "overview": "Vietnam Savaşı'nda bir yüzbaşı, kontrolden çıkmış bir albayı bulmak için nehir boyunca yol alır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg",
+   "year": 1979,
+   "genreIds": [
+    18,
+    10752
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 33,
+   "title": "Unforgiven",
+   "overview": "Emekli bir silahşor, son bir ödül için yeniden silahına sarılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yKyLJmRAtyXEEYKOvPhKHXIcPq9.jpg",
+   "year": 1992,
+   "genreIds": [
+    37
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 35,
+   "title": "The Simpsons Movie",
+   "overview": "Homer kasabanın gölünü kirletince Springfield dev bir kubbenin altına kapatılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/s3b8TZWwmkYc2KoJ5zk77qB6PzY.jpg",
+   "year": 2007,
+   "genreIds": [
+    16,
+    35,
+    10751
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 62,
+   "title": "2001: A Space Odyssey",
+   "overview": "Ay'da bulunan gizemli bir taş, astronotları ve yapay zekâ HAL'ı Jüpiter'e doğru bir yolculuğa çıkarır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg",
+   "year": 1968,
+   "genreIds": [
+    878,
+    9648,
+    12
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 63,
+   "title": "Twelve Monkeys",
+   "overview": "Salgının yok ettiği gelecekten bir mahkûm, virüsün kaynağını bulmak için geçmişe gönderilir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fCZnJSARoTbLefr9ThwWBSkJ7oR.jpg",
+   "year": 1995,
+   "genreIds": [
+    878,
+    53,
+    9648
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 65,
+   "title": "8 Mile",
+   "overview": "Detroit'li genç bir işçi, rap yarışmalarında kendini kanıtlamaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7BmQj8qE1FLuLTf7Xjf9sdIHzoa.jpg",
+   "year": 2002,
+   "genreIds": [
+    10402,
+    18
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 69,
+   "title": "Walk the Line",
+   "overview": "Country efsanesi Johnny Cash'in yükselişi, bağımlılığı ve June Carter'a olan aşkı.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zMkD6FVikyPNnigoupO7vD5ti9p.jpg",
+   "year": 2005,
+   "genreIds": [
+    18,
+    10402,
+    10749
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 70,
+   "title": "Million Dollar Baby",
+   "overview": "Yaşlı bir antrenör, boksör olmaya kararlı bir garsonu istemeye istemeye çalıştırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/jcfEqKdWF1zeyvECPqp3mkWLct2.jpg",
+   "year": 2004,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 71,
+   "title": "Billy Elliot",
+   "overview": "Madenci bir ailenin oğlu, boks yerine baleye gönül verir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yvvDDdxNy1aYzG5OPVEVTsfCqdq.jpg",
+   "year": 2000,
+   "genreIds": [
+    18,
+    35,
+    10402
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 74,
+   "title": "War of the Worlds",
+   "overview": "Bir liman işçisi, dünyayı istila eden uzaylılardan çocuklarını kaçırmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6Biy7R9LfumYshur3YKhpj56MpB.jpg",
+   "year": 2005,
+   "genreIds": [
+    12,
+    53,
+    878
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 78,
+   "title": "Blade Runner",
+   "overview": "Gelecekte bir polis, insandan ayırt edilemeyen kaçak androidlerin izini sürer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qLX91FhHWCVrxDVsw0g2UD5c3Zk.jpg",
+   "year": 1982,
+   "genreIds": [
+    878,
+    18,
+    53
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 81,
+   "title": "Nausicaä of the Valley of the Wind",
+   "overview": "Zehirli ormanların sardığı dünyada bir prenses, insanlarla dev böcekler arasında barışı arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sIpcATxMrKHRRUJAGI5UIUT7XMG.jpg",
+   "year": 1984,
+   "genreIds": [
+    12,
+    16,
+    14
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 87,
+   "title": "Indiana Jones and the Temple of Doom",
+   "overview": "Indiana Jones, Hindistan'da kutsal bir taşı ve köle edilen çocukları kurtarmaya girişir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wu0m7HiZyZr4pOp8IpnFHNvGkVV.jpg",
+   "year": 1984,
+   "genreIds": [
+    12,
+    28
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 89,
+   "title": "Indiana Jones and the Last Crusade",
+   "overview": "Indiana Jones, kaybolan babasını ararken Nazilerle Kutsal Kâse yarışına girer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/acgJPtbeXdBaKYAUVdfYLVwKzAC.jpg",
+   "year": 1989,
+   "genreIds": [
+    12,
+    28
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 99,
+   "title": "All About My Mother",
+   "overview": "Oğlunu kaybeden bir hemşire, çocuğun babasını bulmak için Barselona'ya döner.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hjQhzhkGYXPNM96k0mOgob6HMmn.jpg",
+   "year": 1999,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 101,
+   "title": "Léon: The Professional",
+   "overview": "Yalnız yaşayan bir kiralık katil, ailesi öldürülen küçük komşusunu yanına alır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/jtNOfwZu3zea5grnqpq4nyqXoID.jpg",
+   "year": 1994,
+   "genreIds": [
+    80,
+    18,
+    28
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 103,
+   "title": "Taxi Driver",
+   "overview": "Uykusuz bir taksi şoförü, New York gecelerinin çürümüşlüğüne karşı şiddete yönelir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ekstpH614fwDX8DUln1a2Opz0N8.jpg",
+   "year": 1976,
+   "genreIds": [
+    80,
+    18
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 104,
+   "title": "Run Lola Run",
+   "overview": "Lola'nın sevgilisini kurtarmak için yirmi dakikada yüz bin mark bulması gerekir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/v0giIi4bTILVhNhJajet3WWY3FA.jpg",
+   "year": 1998,
+   "genreIds": [
+    28,
+    18,
+    53
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 106,
+   "title": "Predator",
+   "overview": "Ormandaki bir komando ekibi, görünmez bir uzaylı avcının hedefi olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9XibNLfmUWCg0PPydmyoCl1KxvF.jpg",
+   "year": 1987,
+   "genreIds": [
+    878,
+    28,
+    12,
+    53
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 107,
+   "title": "Snatch",
+   "overview": "Çalıntı bir elmas, Londra'nın boksörlerini, gangsterlerini ve hırsızlarını birbirine düşürür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/56mOJth6DJ6JhgoE2jtpilVqJO.jpg",
+   "year": 2000,
+   "genreIds": [
+    80,
+    35
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 111,
+   "title": "Scarface",
+   "overview": "Kübalı göçmen Tony Montana, Miami'de uyuşturucu imparatorluğunun tepesine tırmanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iQ5ztdjvteGeboxtmRdXEChJOHh.jpg",
+   "year": 1983,
+   "genreIds": [
+    28,
+    80,
+    18,
+    53
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 117,
+   "title": "The Untouchables",
+   "overview": "İçki yasağı döneminde dürüst bir ajan, Al Capone'u devirmek için küçük bir ekip kurar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iK4twY48a1nVCez0qXE5w4JFvXw.jpg",
+   "year": 1987,
+   "genreIds": [
+    80,
+    18,
+    36,
+    53
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 118,
+   "title": "Charlie and the Chocolate Factory",
+   "overview": "Yoksul Charlie, tuhaf Willy Wonka'nın çikolata fabrikasını gezme hakkı kazanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wfGfxtBkhBzQfOZw4S8IQZgrH0a.jpg",
+   "year": 2005,
+   "genreIds": [
+    12,
+    35,
+    10751,
+    14
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 121,
+   "title": "The Lord of the Rings: The Two Towers",
+   "overview": "Yüzük Kardeşliği dağılmıştır; Frodo Mordor'a ilerlerken Rohan savaşa hazırlanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg",
+   "year": 2002,
+   "genreIds": [
+    12,
+    14,
+    28
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 137,
+   "title": "Groundhog Day",
+   "overview": "Huysuz bir hava durumu sunucusu, aynı günü tekrar tekrar yaşamaya başlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gCgt1WARPZaXnq523ySQEUKinCs.jpg",
+   "year": 1993,
+   "genreIds": [
+    10749,
+    14,
+    18,
+    35
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 141,
+   "title": "Donnie Darko",
+   "overview": "Sorunlu bir genç, tavşan kostümlü birinden dünyanın sonunun yaklaştığını öğrenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fhQoQfejY1hUcwyuLgpBrYs6uFt.jpg",
+   "year": 2001,
+   "genreIds": [
+    14,
+    18,
+    9648
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 142,
+   "title": "Brokeback Mountain",
+   "overview": "Bir yaz birlikte çobanlık yapan iki kovboy, yıllarca saklamak zorunda kaldıkları bir aşk yaşar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1A2EU80gL5KXXjjcUZZt8UI4Zot.jpg",
+   "year": 2005,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 146,
+   "title": "Crouching Tiger, Hidden Dragon",
+   "overview": "Efsanevi bir kılıcın çalınması, usta savaşçıları ve asi bir genç kızı karşı karşıya getirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iNDVBFNz4XyYzM9Lwip6atSTFqf.jpg",
+   "year": 2000,
+   "genreIds": [
+    12,
+    18,
+    28,
+    10749
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 147,
+   "title": "The 400 Blows",
+   "overview": "Paris'te ailesinin ve okulunun anlamadığı bir çocuk, küçük suçlara sürüklenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/12PuU23kkDLvTd0nb8hMlE3oShB.jpg",
+   "year": 1959,
+   "genreIds": [
+    18
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 153,
+   "title": "Lost in Translation",
+   "overview": "Tokyo'da yolu kesişen yaşlı bir aktörle genç bir kadın, yalnızlıklarını paylaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wkSzJs7oMf8MIr9CQVICsvRfwA7.jpg",
+   "year": 2003,
+   "genreIds": [
+    18,
+    10749,
+    35
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 161,
+   "title": "Ocean's Eleven",
+   "overview": "Danny Ocean, bir gecede üç Las Vegas kumarhanesini soymak için on bir kişilik ekip kurar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hQQCdZrsHtZyR6NbKH2YyCqd2fR.jpg",
+   "year": 2001,
+   "genreIds": [
+    53,
+    80
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 162,
+   "title": "Edward Scissorhands",
+   "overview": "Elleri makas olan yumuşak kalpli bir yaratık, sıradan bir banliyöye uyum sağlamaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1RFIbuW9Z3eN9Oxw2KaQG5DfLmD.jpg",
+   "year": 1990,
+   "genreIds": [
+    14,
+    18,
+    10749
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 164,
+   "title": "Breakfast at Tiffany's",
+   "overview": "New York'un ışıltısında yaşayan Holly, yeni komşusuyla beklenmedik bir yakınlık kurar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/h3GDLoBUTiVFm4UMrok5tibFwqC.jpg",
+   "year": 1961,
+   "genreIds": [
+    35,
+    18,
+    10749
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 170,
+   "title": "28 Days Later",
+   "overview": "Komadan uyanan bir kurye, Londra'yı öfke virüsünün boşalttığını görür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/w4SL5hv0qOanrN7GjwNgtjF1RtD.jpg",
+   "year": 2002,
+   "genreIds": [
+    27,
+    53,
+    878
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 180,
+   "title": "Minority Report",
+   "overview": "Suçların önceden görüldüğü gelecekte bir polis, işleyeceği bir cinayetle suçlanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qtgFcnwh9dAFLocsDk2ySDVS8UF.jpg",
+   "year": 2002,
+   "genreIds": [
+    28,
+    53,
+    878,
+    9648
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 185,
+   "title": "A Clockwork Orange",
+   "overview": "Şiddet düşkünü bir genç, onu zorla iyileştirecek bir deneye sokulur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4sHeTAp65WrSSuc05nRBKddhBxO.jpg",
+   "year": 1971,
+   "genreIds": [
+    878,
+    18
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 187,
+   "title": "Sin City",
+   "overview": "Yozlaşmış bir şehirde sert adamların intikam ve suç hikâyeleri kesişir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/8qGW691AOyqbKsEhpe7nHwMEbRe.jpg",
+   "year": 2005,
+   "genreIds": [
+    53,
+    28,
+    80
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 192,
+   "title": "The Name of the Rose",
+   "overview": "Bir Orta Çağ manastırında zeki bir keşiş, peş peşe gelen ölümleri araştırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/d6dlbTBb3N7nXDz7tQslDJs2jgv.jpg",
+   "year": 1986,
+   "genreIds": [
+    18,
+    53,
+    9648
+   ],
+   "rating": 6.3
+  },
+  {
+   "id": 196,
+   "title": "Back to the Future Part III",
+   "overview": "Marty, Doc'u kurtarmak için 1885'in Vahşi Batı'sına gider.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/crzoVQnMzIrRfHtQw0tLBirNfVg.jpg",
+   "year": 1990,
+   "genreIds": [
+    12,
+    35,
+    878
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 205,
+   "title": "Hotel Rwanda",
+   "overview": "Ruanda soykırımında bir otel müdürü, binden fazla insanı otelinde saklar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/p3pHw85UMZPegfMZBA6dZ06yarm.jpg",
+   "year": 2004,
+   "genreIds": [
+    18,
+    36,
+    10752
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 213,
+   "title": "North by Northwest",
+   "overview": "Casus sanılan bir reklamcı, Amerika boyunca hem polisten hem katillerden kaçar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9pf8CuIT64cFvsyocWOjbKGcXmt.jpg",
+   "year": 1959,
+   "genreIds": [
+    9648,
+    53
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 217,
+   "title": "Indiana Jones and the Kingdom of the Crystal Skull",
+   "overview": "Indiana Jones, Sovyet ajanlarından önce gizemli bir kristal kafatasının sırrını çözmelidir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/56As6XEM1flWvprX4LgkPl8ii4K.jpg",
+   "year": 2008,
+   "genreIds": [
+    12,
+    28
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 218,
+   "title": "The Terminator",
+   "overview": "Gelecekten gelen ölümcül bir makine, henüz doğmamış bir liderin annesini avlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qvktm0BHcnmDpul4Hz01GIazWPr.jpg",
+   "year": 1984,
+   "genreIds": [
+    28,
+    53,
+    878
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 223,
+   "title": "Rebecca",
+   "overview": "Zengin bir dulla evlenen genç kadın, malikânede eski eşin gölgesiyle yaşar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3Gla0nxHboX3nxQzaU4SoqOtTjh.jpg",
+   "year": 1940,
+   "genreIds": [
+    18,
+    9648,
+    53,
+    10749
+   ],
+   "rating": 8.9
+  },
+  {
+   "id": 239,
+   "title": "Some Like It Hot",
+   "overview": "Bir mafya katliamına tanık olan iki müzisyen, kadın kılığında bir orkestraya saklanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2MMgcZpW17fzF9q0yjuFoVDulio.jpg",
+   "year": 1959,
+   "genreIds": [
+    35,
+    10402,
+    10749,
+    80
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 240,
+   "title": "The Godfather: Part II",
+   "overview": "Michael Corleone gücünü büyütürken, babası Vito'nun gençliği anlatılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hek3koDUyRQk7FIhPXsa6mT2Zc3.jpg",
+   "year": 1974,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 9.7
+  },
+  {
+   "id": 242,
+   "title": "The Godfather: Part III",
+   "overview": "Yaşlanan Michael Corleone, aile işlerini aklamaya çalışırken geçmişinden kurtulamaz.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lm3pQ2QoQ16pextRsmnUbG2onES.jpg",
+   "year": 1990,
+   "genreIds": [
+    80,
+    18,
+    53
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 251,
+   "title": "Ghost",
+   "overview": "Öldürülen bir adamın ruhu, bir medyum aracılığıyla sevgilisini tehlikeden korumaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/w9RaPHov8oM5cnzeE27isnFMsvS.jpg",
+   "year": 1990,
+   "genreIds": [
+    14,
+    18,
+    53,
+    9648,
+    10749
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 254,
+   "title": "King Kong",
+   "overview": "Bir film ekibi, gizemli bir adada güzel bir oyuncuya bağlanan dev gorille karşılaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lBtlVlECMW98tz3a3O1C2s1vric.jpg",
+   "year": 2005,
+   "genreIds": [
+    12,
+    18,
+    28
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 268,
+   "title": "Batman",
+   "overview": "Batman, Gotham'ı ele geçirmek isteyen Joker'in karşısına çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hztwplhxe2X9sq24CIcvkUy2DHZ.jpg",
+   "year": 1989,
+   "genreIds": [
+    14,
+    28
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 272,
+   "title": "Batman Begins",
+   "overview": "Bruce Wayne, korkusunu silaha çevirip Gotham'ın koruyucusu olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1P3ZyEq02wcTMd3iE4ebtLvncvH.jpg",
+   "year": 2005,
+   "genreIds": [
+    28,
+    80,
+    18
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 275,
+   "title": "Fargo",
+   "overview": "Beceriksizce planlanan bir kaçırma olayı, hamile bir polis şefinin sakin kasabasını kana bular.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg",
+   "year": 1996,
+   "genreIds": [
+    80,
+    18,
+    53
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 279,
+   "title": "Amadeus",
+   "overview": "Saray bestecisi Salieri, Mozart'ın dehasını kıskanarak onu yıkmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tsqcwBp1jYZdcceXXoVEby0dZkt.jpg",
+   "year": 1984,
+   "genreIds": [
+    10402,
+    18,
+    36
+   ],
+   "rating": 8.9
+  },
+  {
+   "id": 280,
+   "title": "Terminator 2: Judgment Day",
+   "overview": "Bu kez iyi tarafta olan bir Terminatör, genç John Connor'ı daha gelişmiş bir makineden korur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/weVXMD5QBGeQil4HEATZqAkXeEc.jpg",
+   "year": 1991,
+   "genreIds": [
+    28,
+    53,
+    878
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 284,
+   "title": "The Apartment",
+   "overview": "Dairesini müdürlerinin kaçamakları için veren bir memur, asansör görevlisi kıza âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/jA7mnWbCYudQXJx89zTsO7BZrn9.jpg",
+   "year": 1960,
+   "genreIds": [
+    35,
+    18,
+    10749
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 288,
+   "title": "High Noon",
+   "overview": "Bir şerif, intikam için gelen haydutlarla kasabada tek başına kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qETSMQ4IXBSAS409Z9OL0ppXWTW.jpg",
+   "year": 1952,
+   "genreIds": [
+    37,
+    53
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 289,
+   "title": "Casablanca",
+   "overview": "Savaş sırasında Kazablanka'da bir bar sahibi, eski aşkıyla yeniden karşılaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5K7cOHoay2mZusSLezBOY0Qxh8a.jpg",
+   "year": 1942,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 9.4
+  },
+  {
+   "id": 296,
+   "title": "Terminator 3: Rise of the Machines",
+   "overview": "John Connor, makinelerin ayaklandığı günü durdurmak için yeniden bir Terminatör'le kaçar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/vvevzdYIrk2636maNW4qeWmlPFG.jpg",
+   "year": 2003,
+   "genreIds": [
+    28,
+    53,
+    878
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 301,
+   "title": "Rio Bravo",
+   "overview": "Bir şerif, tutukladığı adamı kurtarmak isteyen çeteye sıra dışı bir ekiple direnir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5hFxzqpucuT3AjnvcO1pHkR122S.jpg",
+   "year": 1959,
+   "genreIds": [
+    37
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 311,
+   "title": "Once Upon a Time in America",
+   "overview": "New York'lu bir gangster, otuz beş yıl sonra dönüp çocukluk arkadaşlarıyla hesaplaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/i0enkzsL5dPeneWnjl1fCWm6L7k.jpg",
+   "year": 1984,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 322,
+   "title": "Mystic River",
+   "overview": "Bir cinayet, ortak bir travmayla büyüyen üç çocukluk arkadaşını yeniden bir araya getirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/e2VNohx5jb7I6HUamCuGhKvzXDR.jpg",
+   "year": 2003,
+   "genreIds": [
+    53,
+    80,
+    18,
+    9648
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 335,
+   "title": "Once Upon a Time in the West",
+   "overview": "Mızıka çalan gizemli bir silahşor, demiryolu için cinayet işleyen bir katilin peşindedir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qbYgqOczabWNn2XKwgMtVrntD6P.jpg",
+   "year": 1968,
+   "genreIds": [
+    37
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 338,
+   "title": "Good Bye Lenin!",
+   "overview": "Bir genç, komadan çıkan annesini üzmemek için Doğu Almanya hâlâ varmış gibi davranır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2MTa1vMnOH9w2FLOINiSY3sJcAe.jpg",
+   "year": 2003,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 345,
+   "title": "Eyes Wide Shut",
+   "overview": "Karısının itirafıyla sarsılan bir doktor, gece boyunca gizli ve tehlikeli bir dünyaya girer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/a0YOhU3zq0RkOYrVlPXCeE1oFkR.jpg",
+   "year": 1999,
+   "genreIds": [
+    18,
+    53,
+    9648
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 346,
+   "title": "Seven Samurai",
+   "overview": "Yoksul köylüler, haydutlara karşı yedi samuray tutar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1wCRVLGI7SoTOoDRzWlbt2dMDuy.jpg",
+   "year": 1954,
+   "genreIds": [
+    28,
+    18
+   ],
+   "rating": 9.7
+  },
+  {
+   "id": 348,
+   "title": "Alien",
+   "overview": "Bir uzay gemisinin mürettebatı, gemiye giren ölümcül bir yaratıkla baş başa kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
+   "year": 1979,
+   "genreIds": [
+    27,
+    878
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 350,
+   "title": "The Devil Wears Prada",
+   "overview": "Genç bir gazeteci, moda dünyasının en korkulan editörünün asistanı olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/vJDNtAsMsQNfy8uG6jy9HnlVXYo.jpg",
+   "year": 2006,
+   "genreIds": [
+    35,
+    18,
+    10749
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 364,
+   "title": "Batman Returns",
+   "overview": "Batman, Penguen'in belediye başkanı olma planına ve gizemli Kedi Kadın'a karşı koyar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/jKBjeXM7iBBV9UkUcOXx3m7FSHY.jpg",
+   "year": 1992,
+   "genreIds": [
+    28,
+    14
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 377,
+   "title": "A Nightmare on Elm Street",
+   "overview": "Freddy Krueger, gençleri rüyalarında avlayan yanık yüzlü bir katildir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wGTpGGRMZmyFCcrY2YoxVTIBlli.jpg",
+   "year": 1984,
+   "genreIds": [
+    27
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 380,
+   "title": "Rain Man",
+   "overview": "Bencil bir satıcı, varlığını bilmediği otistik ağabeyiyle ülkeyi boydan boya geçer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/8L6EMburnnVx8cvQmhGgC826JNc.jpg",
+   "year": 1988,
+   "genreIds": [
+    18
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 389,
+   "title": "12 Angry Men",
+   "overview": "Bir jüri üyesi, diğer on bir kişiyi sanığın suçundan şüphe etmeye ikna etmeye çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ppd84D2i9W8jXmsyInGyihiSyqz.jpg",
+   "year": 1957,
+   "genreIds": [
+    18
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 391,
+   "title": "A Fistful of Dollars",
+   "overview": "Gizemli bir yabancı, bir sınır kasabasında iki çeteyi birbirine kırdırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lBwOEpwVeUAmrmglcstnaGcJq3Y.jpg",
+   "year": 1964,
+   "genreIds": [
+    37
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 403,
+   "title": "Driving Miss Daisy",
+   "overview": "Yaşlı bir Yahudi kadınla siyahi şoförü arasında yıllara yayılan bir dostluk doğar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iaCzvcY42HihFxQBTZCTKMpsI0P.jpg",
+   "year": 1989,
+   "genreIds": [
+    18
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 405,
+   "title": "La Strada",
+   "overview": "Kaba bir sirk göstericisine satılan saf Gelsomina, onunla İtalya yollarına düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zykmPmJCwFdrrbmbsRcirYxXn7Q.jpg",
+   "year": 1954,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 409,
+   "title": "The English Patient",
+   "overview": "Savaşın sonunda ağır yaralı bir adam, hemşiresine çöldeki yasak aşkını anlatır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yqaKkARc9Ku8mIENQt8bGVHaowJ.jpg",
+   "year": 1996,
+   "genreIds": [
+    18,
+    10749,
+    10752
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 411,
+   "title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+   "overview": "Dört kardeş, bir dolabın ardındaki büyülü ülkede Beyaz Cadı'ya karşı savaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kzJip9vndXYSKQHCgekrgqbnUrA.jpg",
+   "year": 2005,
+   "genreIds": [
+    12,
+    10751,
+    14
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 422,
+   "title": "8½",
+   "overview": "Yeni filmine başlayamayan bir yönetmen, anıları ve düşleri arasında kaybolur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9wvOlM8f3obvG9tNTkpZvF0CUU1.jpg",
+   "year": 1963,
+   "genreIds": [
+    14,
+    18
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 423,
+   "title": "The Pianist",
+   "overview": "Yahudi bir piyanist, Nazi işgali altındaki Varşova'da saklanarak hayatta kalmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3DzePKMbLMIM636S6syCy3cLPqj.jpg",
+   "year": 2002,
+   "genreIds": [
+    18,
+    10752
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 425,
+   "title": "Ice Age",
+   "overview": "Bir mamut, bir tembel hayvan ve bir kaplan, bulduğu insan bebeğini ailesine götürür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gLhHHZUzeseRXShoDyC4VqLgsNv.jpg",
+   "year": 2002,
+   "genreIds": [
+    16,
+    35,
+    10751,
+    12
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 426,
+   "title": "Vertigo",
+   "overview": "Yükseklik korkusu olan eski bir dedektif, izlediği kadına saplantıyla bağlanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/15uOEfqBNTVtDUT7hGBVCka0rZz.jpg",
+   "year": 1958,
+   "genreIds": [
+    9648,
+    10749,
+    53
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 433,
+   "title": "Mary Poppins",
+   "overview": "Sihirli bir dadı, Londra'daki bir ailenin hayatına neşe getirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ei8hhYCMfURfPOXKBnyl61be2iV.jpg",
+   "year": 1964,
+   "genreIds": [
+    35,
+    10751,
+    14
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 439,
+   "title": "La Dolce Vita",
+   "overview": "Bir magazin muhabiri, Roma'nın gece hayatında mutluluğu ve anlamı arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5Zq9pAs3Y9TrFHxO0nEbq3QVTtj.jpg",
+   "year": 1960,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 453,
+   "title": "A Beautiful Mind",
+   "overview": "Matematik dehası John Nash, şizofreniyle savaşırken Nobel'e uzanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zwzWCmH72OSC9NA0ipoqw5Zjya8.jpg",
+   "year": 2001,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 462,
+   "title": "Erin Brockovich",
+   "overview": "Üç çocuklu işsiz bir anne, kasabanın suyunu zehirleyen dev şirkete dava açar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xbMEHLu36LyptPD29FxVTndpYZ1.jpg",
+   "year": 2000,
+   "genreIds": [
+    18
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 475,
+   "title": "Bonnie and Clyde",
+   "overview": "Buhran yıllarında genç bir çift, banka soygunlarıyla ülkenin en ünlü kaçakları olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sE0B42SAVLga4Qwzt4IgqwEsEUQ.jpg",
+   "year": 1967,
+   "genreIds": [
+    80,
+    18
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 490,
+   "title": "The Seventh Seal",
+   "overview": "Veba günlerinde bir şövalye, hayatı için Ölüm'le satranç oynar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wcZ21zrOsy0b52AfAF50XpTiv75.jpg",
+   "year": 1957,
+   "genreIds": [
+    14,
+    18
+   ],
+   "rating": 9.2
+  },
+  {
+   "id": 496,
+   "title": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
+   "overview": "Kazak bir televizyoncu, Amerika'yı tanımak için çıktığı yolda herkesi şaşkına çevirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kfkyALfD4G1mlBJI1lOt2QCra4i.jpg",
+   "year": 2006,
+   "genreIds": [
+    35
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 497,
+   "title": "The Green Mile",
+   "overview": "Bir gardiyan, idamı bekleyen dev bir mahkûmun mucizevi bir gücü olduğunu fark eder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/velWPhVMQeQKcxggNEU8YmIo52R.jpg",
+   "year": 1999,
+   "genreIds": [
+    14,
+    18,
+    80
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 500,
+   "title": "Reservoir Dogs",
+   "overview": "Ters giden bir soygunun ardından çete üyeleri, aralarındaki köstebeği arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/AjTtJNumZyUDz33VtMlF1K8JPsE.jpg",
+   "year": 1992,
+   "genreIds": [
+    80,
+    53
+   ],
+   "rating": 8.9
+  },
+  {
+   "id": 509,
+   "title": "Notting Hill",
+   "overview": "Londralı bir kitapçı, dünyaca ünlü bir film yıldızına âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/cBpef6K40Su2CcBb3c18WdwRFCL.jpg",
+   "year": 1999,
+   "genreIds": [
+    10749,
+    35,
+    18
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 510,
+   "title": "One Flew Over the Cuckoo's Nest",
+   "overview": "Akıl hastanesine gelen asi bir hükümlü, katı hemşireye karşı hastaları harekete geçirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3jcbDmRFiQ83drXNOvRDeKHxS0C.jpg",
+   "year": 1975,
+   "genreIds": [
+    18
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 524,
+   "title": "Casino",
+   "overview": "Las Vegas'ta mafya için kumarhane yöneten bir adam, dostu ve karısı yüzünden her şeyi kaybeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4TS5O1IP42bY2BvgMxL156EENy.jpg",
+   "year": 1995,
+   "genreIds": [
+    80,
+    18
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 525,
+   "title": "The Blues Brothers",
+   "overview": "İki müzisyen kardeş, büyüdükleri yetimhaneyi kurtarmak için eski gruplarını toplar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3DiSrcYELCLkwnjl9EZp2pkKGep.jpg",
+   "year": 1980,
+   "genreIds": [
+    10402,
+    35,
+    28,
+    80
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 533,
+   "title": "Wallace & Gromit: The Curse of the Were-Rabbit",
+   "overview": "Wallace ve Gromit, sebze yarışması öncesinde bahçelere saldıran dev tavşanı arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/cMQ2lNd7sBe6PCf6zF5QxrKzbRG.jpg",
+   "year": 2005,
+   "genreIds": [
+    12,
+    16,
+    35,
+    10751
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 548,
+   "title": "Rashomon",
+   "overview": "Bir cinayet, dört kişi tarafından birbirini tutmayan dört şekilde anlatılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/mwNCpjejHwq9KlpNB2gKII2yvbr.jpg",
+   "year": 1950,
+   "genreIds": [
+    80,
+    18,
+    9648
+   ],
+   "rating": 9.2
+  },
+  {
+   "id": 557,
+   "title": "Spider-Man",
+   "overview": "Bir örümceğin ısırdığı utangaç Peter Parker, yeni güçleriyle Yeşil Cin'e karşı koyar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gh4cZbhZxyTbgxQPxD0dOudNPTn.jpg",
+   "year": 2002,
+   "genreIds": [
+    14,
+    28
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 558,
+   "title": "Spider-Man 2",
+   "overview": "Peter Parker, kahramanlıkla özel hayatı arasında bocalarken Doktor Ahtapot ortaya çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/olxpyq9kJAZ2NU1siLshhhXEPR7.jpg",
+   "year": 2004,
+   "genreIds": [
+    28,
+    12,
+    14
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 559,
+   "title": "Spider-Man 3",
+   "overview": "Uzaydan gelen siyah bir madde, Örümcek Adam'ın karanlık yanını uyandırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sqZKCRYGovZ8aN99VVJSdL8Ja9k.jpg",
+   "year": 2007,
+   "genreIds": [
+    14,
+    28,
+    12
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 562,
+   "title": "Die Hard",
+   "overview": "New York'lu bir polis, teröristlerin ele geçirdiği gökdelende tek başına savaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1fq1IpnuVqkD5BMuaXAUW0eVB21.jpg",
+   "year": 1988,
+   "genreIds": [
+    28,
+    53
+   ],
+   "rating": 9.0
+  },
+  {
+   "id": 565,
+   "title": "The Ring",
+   "overview": "Bir gazeteci, izleyeni yedi gün sonra öldüren video kasetin sırrını araştırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gghD2ZIPjMzLnnBuT3AZQGYnIW9.jpg",
+   "year": 2002,
+   "genreIds": [
+    27,
+    9648
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 567,
+   "title": "Rear Window",
+   "overview": "Ayağı kırık bir fotoğrafçı, penceresinden izlediği komşusunun katil olduğundan kuşkulanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qitnZcLP7C9DLRuPpmvZ7GiEjJN.jpg",
+   "year": 1954,
+   "genreIds": [
+    53,
+    9648,
+    18
+   ],
+   "rating": 9.2
+  },
+  {
+   "id": 568,
+   "title": "Apollo 13",
+   "overview": "Ay yolunda arızalanan uzay aracındaki üç astronot, eve dönmeye çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/jokiCLdNS58eJTALfNcerQRhwAo.jpg",
+   "year": 1995,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 571,
+   "title": "The Birds",
+   "overview": "Küçük bir sahil kasabasına kuşlar nedensizce saldırmaya başlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/z0iYrJ6GsAMP3abOha7uGMuc5kZ.jpg",
+   "year": 1963,
+   "genreIds": [
+    27
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 576,
+   "title": "The Wild Bunch",
+   "overview": "Yaşlanan bir haydut çetesi, değişen Batı'da son bir vurgun peşine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zZhp7p8qvfVrSLKpOFHcKjpEj8f.jpg",
+   "year": 1969,
+   "genreIds": [
+    12,
+    37
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 578,
+   "title": "Jaws",
+   "overview": "Bir polis şefi, bir bilim insanı ve bir balıkçı, tatil kasabasını kana bulayan köpekbalığını avlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/s2xcqSFfT6F7ZXHxowjxfG0yisT.jpg",
+   "year": 1975,
+   "genreIds": [
+    27,
+    53,
+    12
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 581,
+   "title": "Dances with Wolves",
+   "overview": "Sınırda yalnız kalan bir subay, komşusu olan Siyu kabilesiyle dost olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/cvaBVpS0GzKqBd63pFT8f1E8OKv.jpg",
+   "year": 1990,
+   "genreIds": [
+    12,
+    18,
+    37
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 582,
+   "title": "The Lives of Others",
+   "overview": "Doğu Berlin'de bir gizli polis, dinlediği yazarın hayatından giderek etkilenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5BCyeLJHPcRwhu0YaRqUzw00JJ4.jpg",
+   "year": 2006,
+   "genreIds": [
+    18,
+    53
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 583,
+   "title": "Life of Brian",
+   "overview": "İsa ile aynı gün doğan Brian, istemeden mesih sanılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lSSA64WF0M0BXnjwr2quMh6shCl.jpg",
+   "year": 1979,
+   "genreIds": [
+    35
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 585,
+   "title": "Monsters, Inc.",
+   "overview": "Canavarlar şehrinde çalışan iki dost, dünyalarına giren küçük bir kızı evine döndürmeye çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sgheSKxZkttIe8ONsf2sWXPgip3.jpg",
+   "year": 2001,
+   "genreIds": [
+    16,
+    35,
+    10751
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 590,
+   "title": "The Hours",
+   "overview": "Farklı dönemlerde yaşayan üç kadının hayatı, Virginia Woolf'un bir romanıyla birbirine bağlanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bNxCndh11o28oJGgm85nkt1bmQV.jpg",
+   "year": 2002,
+   "genreIds": [
+    18
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 593,
+   "title": "Solaris",
+   "overview": "Bir psikolog, uzay istasyonunda ölmüş karısının canlı bir kopyasıyla karşılaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tn1ITjdVn6jwjKdG0rnm65RFbFb.jpg",
+   "year": 1972,
+   "genreIds": [
+    18,
+    878,
+    9648
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 595,
+   "title": "To Kill a Mockingbird",
+   "overview": "Irkçılığın hüküm sürdüğü bir kasabada bir avukat, haksız yere suçlanan siyahi bir adamı savunur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fqIj7oE79qbyqHv5NBjtTI7yXP7.jpg",
+   "year": 1962,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 8.9
+  },
+  {
+   "id": 598,
+   "title": "City of God",
+   "overview": "Rio'nun yoksul mahallesinde biri fotoğrafçı, diğeri çete lideri olan iki çocuk büyür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/k7eYdWvhYQyRQoU2TB2A2Xu2TfD.jpg",
+   "year": 2002,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 599,
+   "title": "Sunset Boulevard",
+   "overview": "Parasız bir senarist, eski günlerine dönmeyi düşleyen sessiz film yıldızının evine yerleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sC4Dpmn87oz9AuxZ15Lmip0Ftgr.jpg",
+   "year": 1950,
+   "genreIds": [
+    18
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 600,
+   "title": "Full Metal Jacket",
+   "overview": "Acımasız bir eğitimden geçen genç askerler, Vietnam'da savaşın gerçek yüzünü görür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kMKyx1k8hWWscYFnPbnxxN4Eqo4.jpg",
+   "year": 1987,
+   "genreIds": [
+    18,
+    10752
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 601,
+   "title": "E.T. the Extra-Terrestrial",
+   "overview": "Küçük bir çocuk, dünyada kalan bir uzaylıyı saklayıp evine dönmesine yardım eder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/an0nD6uq6byfxXCfk6lQBzdL2J1.jpg",
+   "year": 1982,
+   "genreIds": [
+    878,
+    12,
+    10751,
+    14
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 602,
+   "title": "Independence Day",
+   "overview": "Dev uzay gemileri şehirleri yok edince, sağ kalanlar 4 Temmuz'da karşı saldırıya geçer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/p0BPQGSPoSa8Ml0DAf2mB2kCU0R.jpg",
+   "year": 1996,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 604,
+   "title": "The Matrix Reloaded",
+   "overview": "Neo ve arkadaşları, makineler son insan şehrine ulaşmadan Matrix'in kaynağına varmalıdır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/aA5qHS0FbSXO8PxcxUIHbDrJyuh.jpg",
+   "year": 2003,
+   "genreIds": [
+    12,
+    28,
+    53,
+    878
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 606,
+   "title": "Out of Africa",
+   "overview": "Danimarkalı bir kadın, Kenya'da çiftlik kurarken özgür ruhlu bir avcıya âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3eLAm1kuVD5QZCOydbiu7j6GAbw.jpg",
+   "year": 1985,
+   "genreIds": [
+    36,
+    10749,
+    18
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 607,
+   "title": "Men in Black",
+   "overview": "İki gizli ajan, dünyada yaşayan uzaylıları denetler ve galaksiyi kurtarır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uLOmOF5IzWoyrgIF5MfUnh5pa1X.jpg",
+   "year": 1997,
+   "genreIds": [
+    28,
+    12,
+    35,
+    878
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 612,
+   "title": "Munich",
+   "overview": "1972 olimpiyat katliamının ardından bir Mossad ekibi, sorumluların peşine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3aU825BI4IsdCPGXANqH2tqePde.jpg",
+   "year": 2005,
+   "genreIds": [
+    18,
+    28,
+    36,
+    53
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 613,
+   "title": "Downfall",
+   "overview": "Berlin düşerken Hitler'in sığınağındaki son günler, sekreterinin gözünden anlatılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/cP1ElGjBhbZAAqmueXjHDKlSwiP.jpg",
+   "year": 2004,
+   "genreIds": [
+    18,
+    36,
+    10752
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 614,
+   "title": "Wild Strawberries",
+   "overview": "Ödül almaya giden yaşlı bir profesör, yol boyunca geçmişiyle yüzleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iyTD2QnySNMPUPE3IedZQipSWfz.jpg",
+   "year": 1957,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.9
+  },
+  {
+   "id": 616,
+   "title": "The Last Samurai",
+   "overview": "Samuraylarla savaşması istenen Amerikalı bir subay, onların yaşamına hayran kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lsasOSgYI85EHygtT5SvcxtZVYT.jpg",
+   "year": 2003,
+   "genreIds": [
+    18,
+    28,
+    10752,
+    36
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 620,
+   "title": "Ghostbusters",
+   "overview": "Üç bilim insanı, New York'u hayaletlerden temizlemek için iş kurar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/h5Qz8J4T8YQnbZzHXM73WVYYVPK.jpg",
+   "year": 1984,
+   "genreIds": [
+    35,
+    14
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 627,
+   "title": "Trainspotting",
+   "overview": "Edinburghlu bir grup eroin bağımlısından Renton, bu hayattan kurtulmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6UTzw3kipgTYAJCX8GExoXzcVOx.jpg",
+   "year": 1996,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 629,
+   "title": "The Usual Suspects",
+   "overview": "Bir katliamdan sağ çıkan dolandırıcı, efsanevi suç patronu Keyser Söze'yi anlatır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bUPmtQzrRhzqYySeiMpv7GurAfm.jpg",
+   "year": 1995,
+   "genreIds": [
+    18,
+    80,
+    53
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 640,
+   "title": "Catch Me If You Can",
+   "overview": "Bir FBI ajanı, pilot ve doktor kılığına giren genç bir dolandırıcıyı kovalar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ctjEj2xM32OvBXCq8zAdK3ZrsAj.jpg",
+   "year": 2002,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 641,
+   "title": "Requiem for a Dream",
+   "overview": "Coney Island'da dört kişinin hayalleri, bağımlılıklarıyla birlikte yok olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/nOd6vjEmzCT0k4VYqsA2hwyi87C.jpg",
+   "year": 2000,
+   "genreIds": [
+    80,
+    18,
+    53
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 642,
+   "title": "Butch Cassidy and the Sundance Kid",
+   "overview": "İki sevimli haydut, peşlerindeki amansız ekipten kaçıp Bolivya'ya gider.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/oDpDXln1x3sbnt8wQBKsU6J5txT.jpg",
+   "year": 1969,
+   "genreIds": [
+    37,
+    18,
+    80
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 644,
+   "title": "A.I. Artificial Intelligence",
+   "overview": "Sevmeye programlanan robot çocuk, annesinin sevgisi için gerçek bir çocuk olmak ister.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wnUAcUrMRGPPZUDroLeZhSjLkuu.jpg",
+   "year": 2001,
+   "genreIds": [
+    18,
+    878,
+    12
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 646,
+   "title": "Dr. No",
+   "overview": "James Bond, Jamaika'da bir ajanın ölümünü araştırırken Dr. No'nun planını keşfeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/f9HsemSsBEHN5eoMble1bj6fDxs.jpg",
+   "year": 1962,
+   "genreIds": [
+    12,
+    28,
+    53
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 654,
+   "title": "On the Waterfront",
+   "overview": "Eski bir boksör, liman sendikasını yöneten mafyaya karşı konuşmaya karar verir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/v1RtJ1qR4v9nrnfoBVBl6hjTW9.jpg",
+   "year": 1954,
+   "genreIds": [
+    80,
+    18
+   ],
+   "rating": 9.2
+  },
+  {
+   "id": 657,
+   "title": "From Russia with Love",
+   "overview": "Bond, bir şifre makinesi için İstanbul'a gelir ve SPECTRE'nin tuzağına düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zx4V17FP8oclNvOpTgs2iCCtiYk.jpg",
+   "year": 1963,
+   "genreIds": [
+    28,
+    53,
+    12
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 658,
+   "title": "Goldfinger",
+   "overview": "Bond, altına takıntılı bir iş adamının Fort Knox planını bozmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/r2sYC8RVVO37mSZchf8LuFPEYyP.jpg",
+   "year": 1964,
+   "genreIds": [
+    12,
+    28,
+    53
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 660,
+   "title": "Thunderball",
+   "overview": "SPECTRE iki atom bombasını çalınca Bond, Bahamalar'da zamana karşı yarışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kQdyq96yvqrPCkLdaiucsE92neO.jpg",
+   "year": 1965,
+   "genreIds": [
+    12,
+    28,
+    53
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 665,
+   "title": "Ben-Hur",
+   "overview": "Dostunun ihanetiyle köle olan Yahudi bir prens, intikamını araba yarışında arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/m4WQ1dBIrEIHZNCoAjdpxwSKWyH.jpg",
+   "year": 1959,
+   "genreIds": [
+    18,
+    28,
+    36
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 667,
+   "title": "You Only Live Twice",
+   "overview": "Bond, çalınan uzay araçlarının izini Japonya'daki gizli bir üsse kadar sürer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2fOOIEWVT4MgnsuSJ1JwAApBiAI.jpg",
+   "year": 1967,
+   "genreIds": [
+    28,
+    53,
+    12
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 668,
+   "title": "On Her Majesty's Secret Service",
+   "overview": "Bond, Blofeld'i Alplerde ararken hayatının kadınına rastlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/pMOZWDBtvocTVGNIgQZbxn6byyw.jpg",
+   "year": 1969,
+   "genreIds": [
+    12,
+    28,
+    53
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 670,
+   "title": "Oldboy",
+   "overview": "On beş yıl sebepsizce hapsedilen bir adam, serbest kalınca beş günde nedenini bulmalıdır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg",
+   "year": 2003,
+   "genreIds": [
+    18,
+    53,
+    9648,
+    28
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 672,
+   "title": "Harry Potter and the Chamber of Secrets",
+   "overview": "Hogwarts'ta öğrenciler taşa dönerken Harry, Sırlar Odası'nın gizemini araştırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sdEOH0992YZ0QSxgXNIGLq1ToUi.jpg",
+   "year": 2002,
+   "genreIds": [
+    12,
+    14
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 673,
+   "title": "Harry Potter and the Prisoner of Azkaban",
+   "overview": "Azkaban'dan kaçan Sirius Black'in Harry'nin peşinde olduğu düşünülür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/aWxwnYoe8p2d2fcxOqtvAtJ72Rw.jpg",
+   "year": 2004,
+   "genreIds": [
+    12,
+    14
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 674,
+   "title": "Harry Potter and the Goblet of Fire",
+   "overview": "Harry, istemeden tehlikeli Üçbüyücü Turnuvası'nın yarışmacısı olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fECBtHlr0RB3foNHDiCBXeg9Bv9.jpg",
+   "year": 2005,
+   "genreIds": [
+    12,
+    14,
+    10751
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 675,
+   "title": "Harry Potter and the Order of the Phoenix",
+   "overview": "Bakanlık Voldemort'un döndüğünü yok sayarken Harry, arkadaşlarını gizlice eğitir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/s836PRwHkLjrOJrfW0eo7B4NJOf.jpg",
+   "year": 2007,
+   "genreIds": [
+    12,
+    14,
+    9648
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 679,
+   "title": "Aliens",
+   "overview": "Ripley, bir kolonide çoğalan yaratıklarla savaşmak için askerlerle geri döner.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/r1x5JGpyqZU8PYhbs4UcrO1Xb6x.jpg",
+   "year": 1986,
+   "genreIds": [
+    28,
+    53,
+    878
+   ],
+   "rating": 8.9
+  },
+  {
+   "id": 686,
+   "title": "Contact",
+   "overview": "Bir gökbilimci, uzaydan gelen bir sinyalde dev bir makinenin planlarını bulur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bCpMIywuNZeWt3i5UMLEIc0VSwM.jpg",
+   "year": 1997,
+   "genreIds": [
+    18,
+    878,
+    9648
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 703,
+   "title": "Annie Hall",
+   "overview": "Nevrotik bir komedyen, Annie ile biten ilişkisinin nerede bozulduğunu düşünür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/dEtjPywhDbAXYjoFfhBC4U9unU7.jpg",
+   "year": 1977,
+   "genreIds": [
+    35,
+    18,
+    10749
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 705,
+   "title": "All About Eve",
+   "overview": "Hırslı bir genç kadın, hayranı olduğu tiyatro yıldızının yerini almaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6numIZH6uR3NlJgY9m7nGH0jhs.jpg",
+   "year": 1950,
+   "genreIds": [
+    18
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 708,
+   "title": "The Living Daylights",
+   "overview": "Bond, bir Sovyet generalinin kaçışının ardındaki silah kaçakçılığını ortaya çıkarır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/jcP0sarQXmx7XgwNoxJtqbllNyM.jpg",
+   "year": 1987,
+   "genreIds": [
+    28,
+    12,
+    53
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 710,
+   "title": "GoldenEye",
+   "overview": "Bond, uydu silahını çalan eski bir dostla hesaplaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bFzjdy6ucvNlXmJwoSoYfufV6lP.jpg",
+   "year": 1995,
+   "genreIds": [
+    12,
+    28,
+    53
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 745,
+   "title": "The Sixth Sense",
+   "overview": "Bir çocuk psikoloğu, ölüleri gördüğünü söyleyen bir çocuğa yardım etmeye çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fIssD3w3SvIhPPmVo4WMgZDVLID.jpg",
+   "year": 1999,
+   "genreIds": [
+    9648,
+    53,
+    18
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 746,
+   "title": "The Last Emperor",
+   "overview": "Çin'in son imparatoru Pu Yi'nin saraydan sıradan bir hayata uzanan öyküsü.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/dJFPPQHtRAOxMRf7DzdYbQ4rQBC.jpg",
+   "year": 1987,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 752,
+   "title": "V for Vendetta",
+   "overview": "Maskeli bir devrimci, baskıcı bir rejime karşı İngiltere'yi ayağa kaldırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kxekpqZUpO5W65QT12goucFvyx9.jpg",
+   "year": 2006,
+   "genreIds": [
+    28,
+    53,
+    14
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 756,
+   "title": "Fantasia",
+   "overview": "Klasik müzik eserleri, birbirinden renkli canlandırmalarla hayat bulur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/mSJgxrTaTgDSOoggIPcj3ZoZswT.jpg",
+   "year": 1940,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 759,
+   "title": "Gentlemen Prefer Blondes",
+   "overview": "Biri para, diğeri aşk peşindeki iki gösteri kızı, Paris'e giden bir gemiye biner.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/o37B6gW7L5S2bmY52nDcf4JcnwH.jpg",
+   "year": 1953,
+   "genreIds": [
+    10402,
+    35,
+    10749
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 762,
+   "title": "Monty Python and the Holy Grail",
+   "overview": "Kral Arthur ve şövalyeleri, birbirinden saçma engeller arasında Kutsal Kâse'yi arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/jVztLnCw6F5YNOgEchm3QFydbYZ.jpg",
+   "year": 1975,
+   "genreIds": [
+    12,
+    35,
+    14
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 764,
+   "title": "The Evil Dead",
+   "overview": "Orman kulübesine giden beş genç, okudukları kitapla şeytani güçleri uyandırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uYxQ6xhP3WjqPZtxyAOnZQWnZqn.jpg",
+   "year": 1981,
+   "genreIds": [
+    27
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 767,
+   "title": "Harry Potter and the Half-Blood Prince",
+   "overview": "Dumbledore, Harry'yi Voldemort'un geçmişindeki sırla son savaşa hazırlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/z7uo9zmQdQwU5ZJHFpv2Upl30i1.jpg",
+   "year": 2009,
+   "genreIds": [
+    12,
+    14
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 769,
+   "title": "GoodFellas",
+   "overview": "Henry Hill, çocukluğundan beri hayran olduğu mafyanın içinde yükselir ve düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6QMSLvU5ziIL2T6VrkaKzN2YkxK.jpg",
+   "year": 1990,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 9.0
+  },
+  {
+   "id": 770,
+   "title": "Gone with the Wind",
+   "overview": "İç Savaş sırasında inatçı Scarlett O'Hara, evi ve aşkı için savaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/pDXbS9V8ZoF7oiL4LUL5U31T1B5.jpg",
+   "year": 1939,
+   "genreIds": [
+    18,
+    10752,
+    10749
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 783,
+   "title": "Gandhi",
+   "overview": "Genç bir avukat, şiddetsiz direnişle Hindistan'ı bağımsızlığa götürür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/mGIDXmuCeLu1nzOxLbN8fWwn1fN.jpg",
+   "year": 1982,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 786,
+   "title": "Almost Famous",
+   "overview": "On beş yaşındaki bir yazar, dergi için bir rock grubuyla turneye çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/asGfT3PExH4CUyyiClt5X6wJedk.jpg",
+   "year": 2000,
+   "genreIds": [
+    18,
+    10402
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 792,
+   "title": "Platoon",
+   "overview": "Vietnam'a gönüllü giden bir genç, iki çavuşun çatışması arasında kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/m3mmFkPQKvPZq5exmh0bDuXlD9T.jpg",
+   "year": 1986,
+   "genreIds": [
+    18,
+    10752,
+    28
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 793,
+   "title": "Blue Velvet",
+   "overview": "Bulduğu kesik kulağın izini süren bir genç, kasabasının karanlık yüzünü görür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7hlgzJXLgyECS1mk3LSN3E72l5N.jpg",
+   "year": 1986,
+   "genreIds": [
+    80,
+    9648,
+    53
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 804,
+   "title": "Roman Holiday",
+   "overview": "Görevlerinden kaçan bir prenses, Roma'yı bir gazeteciyle gezer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7W3afdX2eDuRGIBm1YJgGcLJx8q.jpg",
+   "year": 1953,
+   "genreIds": [
+    35,
+    10749,
+    18
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 808,
+   "title": "Shrek",
+   "overview": "Huysuz bir dev, bataklığını geri almak için bir prensesi kurtarmayı kabul eder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iB64vpL3dIObOtMZgX3RqdVdQDc.jpg",
+   "year": 2001,
+   "genreIds": [
+    16,
+    35,
+    14,
+    12
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 809,
+   "title": "Shrek 2",
+   "overview": "Shrek, Fiona'nın ailesiyle tanışmak için Çok Çok Uzaktaki Krallık'a gider.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/oljiDFPyMY437BRRV69AzVDSiKy.jpg",
+   "year": 2004,
+   "genreIds": [
+    16,
+    10751,
+    35,
+    14,
+    12
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 812,
+   "title": "Aladdin",
+   "overview": "Sokak hırsızı Aladdin, sihirli lambanın cini sayesinde prensesin kalbini kazanmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/eLFfl7vS8dkeG1hKp5mwbm37V83.jpg",
+   "year": 1992,
+   "genreIds": [
+    16,
+    10751,
+    12,
+    14,
+    10749
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 824,
+   "title": "Moulin Rouge!",
+   "overview": "Parasız bir şair, Paris'in ünlü kabaresinin yıldızına âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/elj5J1p09UdO1eqjfQuIafSpftp.jpg",
+   "year": 2001,
+   "genreIds": [
+    18,
+    10749,
+    10402
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 826,
+   "title": "The Bridge on the River Kwai",
+   "overview": "Japon esir kampındaki İngiliz albay, düşman için köprü yapmayı gurur meselesine çevirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fuWtWy49Dbzz9UAnIHhKA0Z5LuT.jpg",
+   "year": 1957,
+   "genreIds": [
+    18,
+    36,
+    10752
+   ],
+   "rating": 9.4
+  },
+  {
+   "id": 829,
+   "title": "Chinatown",
+   "overview": "Bir özel dedektif, basit bir aldatma davasından Los Angeles'ın su yolsuzluğuna ulaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/AmPEv5Tve4DuJ4QWhpY5lSsmXcv.jpg",
+   "year": 1974,
+   "genreIds": [
+    80,
+    18,
+    9648,
+    53
+   ],
+   "rating": 9.4
+  },
+  {
+   "id": 854,
+   "title": "The Mask",
+   "overview": "Çekingen bir banka memuru, bulduğu maskeyle durdurulamaz birine dönüşür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zJUvFtaGPQkcQYE8nmhU66ESpWe.jpg",
+   "year": 1994,
+   "genreIds": [
+    10749,
+    35,
+    80,
+    14
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 856,
+   "title": "Who Framed Roger Rabbit",
+   "overview": "Çizgi filmlerden nefret eden bir dedektif, cinayetle suçlanan Roger Rabbit'i aklamaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5xwYo64Wc64llsfF0tQk3RpvZ5Q.jpg",
+   "year": 1988,
+   "genreIds": [
+    14,
+    16,
+    35,
+    80,
+    10751
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 861,
+   "title": "Total Recall",
+   "overview": "Hafızasına Mars tatili ekletmek isteyen bir işçi, gerçekte kim olduğunu sorgular.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg",
+   "year": 1990,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 863,
+   "title": "Toy Story 2",
+   "overview": "Woody bir oyuncakçı tarafından çalınınca Buzz ve arkadaşları onu kurtarmaya gider.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/eVGu0zsezaSCuN67zgNhzjeNI9Z.jpg",
+   "year": 1999,
+   "genreIds": [
+    16,
+    35,
+    10751
+   ],
+   "rating": 9.2
+  },
+  {
+   "id": 872,
+   "title": "Singin' in the Rain",
+   "overview": "Sessiz film yıldızları, Hollywood sesli sinemaya geçerken ayakta kalmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/62plaLItfJDXKcLUJdOQ35wASms.jpg",
+   "year": 1952,
+   "genreIds": [
+    35,
+    10402,
+    10749
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 907,
+   "title": "Doctor Zhivago",
+   "overview": "Rus Devrimi sırasında şair bir doktor, iki kadın arasında kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/mTy6RoFAOtvFsdELTSN838JuvSD.jpg",
+   "year": 1965,
+   "genreIds": [
+    18,
+    10749,
+    10752
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 914,
+   "title": "The Great Dictator",
+   "overview": "Yahudi bir berber, tıpatıp benzediği diktatörle karıştırılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1QpO9wo7JWecZ4NiBuu625FiY1j.jpg",
+   "year": 1940,
+   "genreIds": [
+    35
+   ],
+   "rating": 8.9
+  },
+  {
+   "id": 920,
+   "title": "Cars",
+   "overview": "Kibirli bir yarış arabası, yolunu kaybettiği küçük kasabada dostluğu öğrenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qa6HCwP4Z15l3hpsASz3auugEW6.jpg",
+   "year": 2006,
+   "genreIds": [
+    16,
+    12,
+    35,
+    10751
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 922,
+   "title": "Dead Man",
+   "overview": "Kaçak düşen bir muhasebeci, ölüme doğru yolculuğunda bir yerliyle dost olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/65iVwc0t5eTDhQJsddsR14uBuGr.jpg",
+   "year": 1995,
+   "genreIds": [
+    18,
+    14,
+    37
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 935,
+   "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+   "overview": "Çılgın bir general nükleer saldırı emri verince politikacılar felaketi durdurmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3clod4q8qkgU7pyOmZ7Re0G7GDc.jpg",
+   "year": 1964,
+   "genreIds": [
+    18,
+    35,
+    10752
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 938,
+   "title": "For a Few Dollars More",
+   "overview": "İki ödül avcısı, acımasız bir haydudu yakalamak için güçlerini birleştirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3yv5WcpTqzIq8FsoVUs4pvFqk9j.jpg",
+   "year": 1965,
+   "genreIds": [
+    37
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 947,
+   "title": "Lawrence of Arabia",
+   "overview": "İngiliz subay T. E. Lawrence, Arap kabilelerini Osmanlı'ya karşı birleştirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yBc8a5wQL7FmSra4TgcdNrBcoP9.jpg",
+   "year": 1962,
+   "genreIds": [
+    12,
+    18,
+    36,
+    10752
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 948,
+   "title": "Halloween",
+   "overview": "Akıl hastanesinden kaçan Michael Myers, Cadılar Bayramı gecesi kasabasına döner.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yzVhqSi3XkEQOovR4yy2lVTZiQO.jpg",
+   "year": 1978,
+   "genreIds": [
+    27,
+    53
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 949,
+   "title": "Heat",
+   "overview": "Usta bir hırsızla kendini işine adamış bir dedektif, Los Angeles'ta karşı karşıya gelir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/obpPQskaVpSiC9RcJRB6iWDTCXS.jpg",
+   "year": 1995,
+   "genreIds": [
+    28,
+    80,
+    18,
+    53
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 953,
+   "title": "Madagascar",
+   "overview": "Hayvanat bahçesinin şımarık hayvanları, kendilerini Madagaskar ormanlarında bulur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uHkmbxb70IQhV4q94MiBe9dqVqv.jpg",
+   "year": 2005,
+   "genreIds": [
+    10751,
+    16,
+    12,
+    35
+   ],
+   "rating": 6.3
+  },
+  {
+   "id": 956,
+   "title": "Mission: Impossible III",
+   "overview": "Ethan Hunt, nişanlısını kaçıran acımasız bir silah tüccarına karşı zamanla yarışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5l0hS4A119jCA1A02XsFZHq1uRD.jpg",
+   "year": 2006,
+   "genreIds": [
+    12,
+    28,
+    53
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 966,
+   "title": "The Magnificent Seven",
+   "overview": "Bir Meksika köyü, haydutlara karşı yedi silahşor tutar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6rVIjriV3Sv1B9INrzGRXW8Q7aY.jpg",
+   "year": 1960,
+   "genreIds": [
+    37
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 967,
+   "title": "Spartacus",
+   "overview": "Köle gladyatör Spartaküs, Roma'ya karşı büyük bir isyan başlatır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/prdCmV8GkDLpguwoxBQczFAwvci.jpg",
+   "year": 1960,
+   "genreIds": [
+    12,
+    18,
+    36,
+    10752
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 984,
+   "title": "Dirty Harry",
+   "overview": "Kural tanımaz dedektif Harry, San Francisco'yu korkutan keskin nişancıyı kovalar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/UHxxkYe9tRdiPu0JFgcEL5hmQ4.jpg",
+   "year": 1971,
+   "genreIds": [
+    28,
+    80,
+    53
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 985,
+   "title": "Eraserhead",
+   "overview": "Kasvetli bir sanayi şehrinde bir adam, tuhaf bebeğiyle kâbus gibi günler geçirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fjq2xZvWWKZJtg8FGNHXdbVoAAf.jpg",
+   "year": 1978,
+   "genreIds": [
+    14,
+    27
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 995,
+   "title": "Stagecoach",
+   "overview": "Tehlikeli topraklardan geçen bir posta arabasında dokuz yabancının kaderi birleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kXJISFExDX9MbI9YzJznvUs9unY.jpg",
+   "year": 1939,
+   "genreIds": [
+    37,
+    12,
+    28
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 1051,
+   "title": "The French Connection",
+   "overview": "İki New York polisi, Fransa'dan gelen büyük bir eroin sevkiyatının peşine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5XSGvIKl2yPvOkieFjc3rzLw7x0.jpg",
+   "year": 1971,
+   "genreIds": [
+    28,
+    80,
+    53
+   ],
+   "rating": 8.9
+  },
+  {
+   "id": 1091,
+   "title": "The Thing",
+   "overview": "Antarktika'daki bir ekip, herkesin kılığına girebilen bir uzaylıyla mahsur kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+   "year": 1982,
+   "genreIds": [
+    27,
+    9648,
+    878
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 1092,
+   "title": "The Third Man",
+   "overview": "Savaş sonrası Viyana'da bir yazar, dostunun şüpheli ölümünü araştırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rO2Fq0AZZx9obs52KJdx4mRE8p5.jpg",
+   "year": 1949,
+   "genreIds": [
+    53,
+    9648
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 1164,
+   "title": "Babel",
+   "overview": "Fas'ta sıkılan tek bir kurşun, dört ülkedeki insanların hayatını birbirine bağlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uGj7NH3rFsUOmSBiPxsv4EBqHk5.jpg",
+   "year": 2006,
+   "genreIds": [
+    18
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 1267,
+   "title": "Meet the Robinsons",
+   "overview": "Yetim bir mucit, gelecekten gelen bir çocukla ailesini bulacağı bir yolculuğa çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/swsjj0jZtsx53Yp9zBORPwsmGWj.jpg",
+   "year": 2007,
+   "genreIds": [
+    16,
+    35,
+    10751
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 1359,
+   "title": "American Psycho",
+   "overview": "Zengin bir borsacı, kusursuz görünüşünün ardında kanlı bir hayat sürer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3ddHhfMlZHZCefHDeaP8FzSoH4Y.jpg",
+   "year": 2000,
+   "genreIds": [
+    53,
+    18,
+    80,
+    27
+   ],
+   "rating": 6.3
+  },
+  {
+   "id": 1366,
+   "title": "Rocky",
+   "overview": "Philadelphia'lı sıradan bir boksör, dünya şampiyonuyla dövüşme şansı yakalar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/i5xiwdSsrecBvO7mIfAJixeEDSg.jpg",
+   "year": 1976,
+   "genreIds": [
+    18,
+    28
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 1368,
+   "title": "First Blood",
+   "overview": "Vietnam gazisi Rambo, kendisine zulmeden şerife karşı ormanda savaş açar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fVamGe8rfEQUrMbzumL1t0DslCA.jpg",
+   "year": 1982,
+   "genreIds": [
+    28,
+    12,
+    53,
+    10752
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 1372,
+   "title": "Blood Diamond",
+   "overview": "Sierra Leone'de bir balıkçıyla bir kaçakçı, nadir bir pembe elması arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/m6rZ3dmqjcTvVNKtqwQ6hxYQ9nk.jpg",
+   "year": 2006,
+   "genreIds": [
+    18,
+    53,
+    28
+   ],
+   "rating": 6.3
+  },
+  {
+   "id": 1398,
+   "title": "Stalker",
+   "overview": "Bir rehber, iki adamı dilekleri gerçekleştiren yasak bölgeye götürür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lUE0Bp7wH0EterJ44qMRsqtKFnp.jpg",
+   "year": 1979,
+   "genreIds": [
+    878,
+    18
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 1402,
+   "title": "The Pursuit of Happyness",
+   "overview": "Evsiz kalan bir baba, oğluyla birlikte ücretsiz bir stajdan yeni bir hayat kurmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lBYOKAMcxIvuk9s9hMuecB9dPBV.jpg",
+   "year": 2006,
+   "genreIds": [
+    18
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 1407,
+   "title": "La Vie en Rose",
+   "overview": "Edith Piaf'ın Paris sokaklarından dünya sahnelerine uzanan çalkantılı hayatı.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/pmKVYXBb57iQ9cKXuYF1GCWxBip.jpg",
+   "year": 2007,
+   "genreIds": [
+    10402,
+    18
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 1417,
+   "title": "Pan's Labyrinth",
+   "overview": "Savaş sonrası İspanya'da küçük bir kız, üvey babasının zulmünden masalsı bir labirente sığınır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hyZ8srM2hmrtDhw1ED9Ny9r0AKW.jpg",
+   "year": 2006,
+   "genreIds": [
+    14,
+    18,
+    10752
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 1538,
+   "title": "Collateral",
+   "overview": "Bir taksici, bir gecede beş kişiyi öldürecek kiralık katili taşımak zorunda kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iOpi3ut5DhQIbrVVjlnmfy2U7dI.jpg",
+   "year": 2004,
+   "genreIds": [
+    18,
+    80,
+    53
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 1571,
+   "title": "Live Free or Die Hard",
+   "overview": "John McClane, ülkenin sistemlerini çökerten siber teröristlere karşı bir bilgisayar korsanıyla birleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/smfNnLNbjNgpiOS7npW8mxF9A5Z.jpg",
+   "year": 2007,
+   "genreIds": [
+    28,
+    53
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 1574,
+   "title": "Chicago",
+   "overview": "1920'lerde iki kadın mahkûm, cinayet davalarını şöhrete çevirmek için yarışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/v1Sg3GuHDz9uhrKqYozOeCMLSpj.jpg",
+   "year": 2002,
+   "genreIds": [
+    35,
+    80,
+    18
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 1578,
+   "title": "Raging Bull",
+   "overview": "Boksör Jake LaMotta'nın ringde kazandıran öfkesi, özel hayatını yıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rEviyDWNbAFmvvCPlkMRPAGUElG.jpg",
+   "year": 1980,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 1579,
+   "title": "Apocalypto",
+   "overview": "Kurban edilmek üzere yakalanan bir Maya avcısı, ailesine dönmek için kaçar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/cBFQsU1LDBEOl0Ik0cygeB6wCLE.jpg",
+   "year": 2006,
+   "genreIds": [
+    28,
+    12,
+    18,
+    53
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 1584,
+   "title": "School of Rock",
+   "overview": "İşsiz bir rockçı, sahte öğretmen olarak girdiği sınıftan bir rock grubu çıkarır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zXLXaepIBvFVLU25DH3wv4IPSbe.jpg",
+   "year": 2003,
+   "genreIds": [
+    35,
+    10402
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 1637,
+   "title": "Speed",
+   "overview": "Bir polis, hızı düşerse patlayacak bir otobüsü durdurmadan yolcuları kurtarmalıdır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/o1Zs7VaS9y2GYH9CLeWxaVLWd3x.jpg",
+   "year": 1994,
+   "genreIds": [
+    28,
+    12,
+    80
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 1640,
+   "title": "Crash",
+   "overview": "Los Angeles'ta farklı kökenden insanların önyargıları, iki gün içinde çarpışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/86BdPC6RDX88NC880pLidKn2LCj.jpg",
+   "year": 2005,
+   "genreIds": [
+    18
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 1667,
+   "title": "March of the Penguins",
+   "overview": "İmparator penguenlerin Antarktika'da üremek için yaptığı zorlu yolculuk.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/o9xJ1xG1WKlHkl8ACqq0LShOuMu.jpg",
+   "year": 2005,
+   "genreIds": [
+    99,
+    10751
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 1712,
+   "title": "Giant",
+   "overview": "Teksaslı bir çiftlik ailesinin petrol, aşk ve önyargıyla geçen onlarca yılı.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/oQ1Arue52pFLSvvwfcNTy16hTCG.jpg",
+   "year": 1956,
+   "genreIds": [
+    18,
+    37
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 1724,
+   "title": "The Incredible Hulk",
+   "overview": "Bruce Banner, içindeki yeşil devden kurtulmanın yolunu ararken ordudan kaçar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/odVVJrCOveHXCBc5Pf2k4XmOhIz.jpg",
+   "year": 2008,
+   "genreIds": [
+    878,
+    28,
+    12
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 1725,
+   "title": "West Side Story",
+   "overview": "New York'ta iki rakip çetenin arasında Tony ile Maria birbirine âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/vCtErvzF6S93DtoD7URwy9Mr7oe.jpg",
+   "year": 1961,
+   "genreIds": [
+    80,
+    18,
+    10749
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 1771,
+   "title": "Captain America: The First Avenger",
+   "overview": "Zayıf bir genç, deneysel bir serumla süper asker olur ve Red Skull'a karşı savaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg",
+   "year": 2011,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 1777,
+   "title": "Fahrenheit 9/11",
+   "overview": "Michael Moore, 11 Eylül sonrası Amerikan politikalarını ve Irak Savaşı'nı sorgular.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fqYHw4cCgEbbWqhA4MIuWKZZ4RA.jpg",
+   "year": 2004,
+   "genreIds": [
+    99
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 1781,
+   "title": "An Inconvenient Truth",
+   "overview": "Al Gore, küresel ısınmanın nedenlerini ve sonuçlarını anlatır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xgxVyBK0ZSAvWDi88KtPMBf4teo.jpg",
+   "year": 2006,
+   "genreIds": [
+    99
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 1892,
+   "title": "Return of the Jedi",
+   "overview": "Luke, Han Solo'yu kurtarıp İmparator ve Darth Vader'la son kez yüzleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/mDCBQNhR6R0PVFucJl0O4Hp5klZ.jpg",
+   "year": 1983,
+   "genreIds": [
+    12,
+    28,
+    878
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 1894,
+   "title": "Star Wars: Episode II - Attack of the Clones",
+   "overview": "Anakin ile Padmé yakınlaşırken galaksi bir klon savaşına sürüklenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/oZNPzxqM2s5DyVWab09NTQScDQt.jpg",
+   "year": 2002,
+   "genreIds": [
+    12,
+    28,
+    878
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 1895,
+   "title": "Star Wars: Episode III - Revenge of the Sith",
+   "overview": "Anakin Skywalker karanlık tarafa geçer ve Darth Vader doğar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xfSAoBEm9MNBjmlNcDYLvLSMlnq.jpg",
+   "year": 2005,
+   "genreIds": [
+    878,
+    12,
+    28
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 1930,
+   "title": "The Amazing Spider-Man",
+   "overview": "Peter Parker, babasının sırrını araştırırken Kertenkele'ye karşı savaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/dQ8TOCYgP9pzQvSb1cmaalYqdb5.jpg",
+   "year": 2012,
+   "genreIds": [
+    28,
+    12,
+    14
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 1934,
+   "title": "Shakespeare in Love",
+   "overview": "İlhamını yitiren genç Shakespeare, tiyatro tutkunu bir kadına âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iNCTveBiq7jQ4Av4ynWSdWXN6Cc.jpg",
+   "year": 1998,
+   "genreIds": [
+    36,
+    10749,
+    35
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 1955,
+   "title": "The Elephant Man",
+   "overview": "Bir cerrah, görünüşü yüzünden sergilenen John Merrick'e insanca bir hayat sunar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rk2lKgEtjF9HO9N2UFMRc2cMGdj.jpg",
+   "year": 1980,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 2062,
+   "title": "Ratatouille",
+   "overview": "Yemek yapmayı seven bir fare, Paris'te acemi bir çırakla mutfağı fetheder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/npHNjldbeTHdKKw28bJKs7lzqzj.jpg",
+   "year": 2007,
+   "genreIds": [
+    16,
+    35,
+    10751,
+    14
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 2118,
+   "title": "L.A. Confidential",
+   "overview": "1950'lerde üç farklı polis, Los Angeles'ın yozlaşmış yüzünü ortaya çıkarır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/Rzope4Pk93Rg1Q2Ae8H0FYwa7n.jpg",
+   "year": 1997,
+   "genreIds": [
+    80,
+    53
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 2567,
+   "title": "The Aviator",
+   "overview": "Havacı ve yapımcı Howard Hughes'un başarıları ve büyüyen takıntıları.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lx4kWcZc3o9PaNxlQpEJZM17XUI.jpg",
+   "year": 2004,
+   "genreIds": [
+    18
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 2668,
+   "title": "Sleepy Hollow",
+   "overview": "Müfettiş Ichabod Crane, başsız bir süvarinin cinayetlerini araştırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/660DFxWpSfZ1d1PruZ6Nd9vKXNE.jpg",
+   "year": 1999,
+   "genreIds": [
+    18,
+    14,
+    53,
+    9648,
+    27
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 2769,
+   "title": "An American in Paris",
+   "overview": "Paris'te yaşayan Amerikalı bir ressam, arkadaşının nişanlısına âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lyDXkvG53ldz6Cf7dbjJl7TaoP5.jpg",
+   "year": 1951,
+   "genreIds": [
+    35,
+    10402,
+    10749
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 2898,
+   "title": "As Good as It Gets",
+   "overview": "Takıntılı ve huysuz bir yazar, bir garson ve komşusu sayesinde değişmeye başlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/e4DQl8UobpJ0DqTEmQInbWH174A.jpg",
+   "year": 1997,
+   "genreIds": [
+    35,
+    10749
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 3090,
+   "title": "The Treasure of the Sierra Madre",
+   "overview": "Meksika'da altın arayan üç adamın arasına açgözlülük girer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qvExr87oqKHvNiFRK5VqDoZrS5D.jpg",
+   "year": 1948,
+   "genreIds": [
+    12,
+    18,
+    37
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 3110,
+   "title": "Shane",
+   "overview": "Gizemli bir silahşor, çiftçileri zalim bir sığır baronuna karşı savunur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fPCjyrZK1evjm2vocMpsHZ0xFOa.jpg",
+   "year": 1953,
+   "genreIds": [
+    18,
+    37
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 3114,
+   "title": "The Searchers",
+   "overview": "Bir savaş gazisi, kaçırılan yeğenini bulmak için yıllarca iz sürer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/jLBmgW0epNzJ1N9uzaVCjbyT94v.jpg",
+   "year": 1956,
+   "genreIds": [
+    37
+   ],
+   "rating": 9.0
+  },
+  {
+   "id": 3116,
+   "title": "Midnight Cowboy",
+   "overview": "Saf bir Teksaslı, New York'ta küçük bir dolandırıcıyla dost olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/f7YLzOxwWzeEdo7RhAlPSBTYa8.jpg",
+   "year": 1969,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 3131,
+   "title": "Gangs of New York",
+   "overview": "1863 New York'unda bir genç, babasını öldüren çete liderinden intikam almak ister.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lemqKtcCuAano5aqrzxYiKC8kkn.jpg",
+   "year": 2002,
+   "genreIds": [
+    18,
+    36,
+    80
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 3170,
+   "title": "Bambi",
+   "overview": "Yavru geyik Bambi, ormanda dostluğu, kaybı ve büyümeyi öğrenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wV9e2y4myJ4KMFsyFfWYcUOawyK.jpg",
+   "year": 1942,
+   "genreIds": [
+    16,
+    18,
+    10751
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 3175,
+   "title": "Barry Lyndon",
+   "overview": "İrlandalı bir serüvenci, 18. yüzyıl soyluları arasında yükselir ve düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3YJEv83HWWgCKezTiQ9LhdR7cFU.jpg",
+   "year": 1975,
+   "genreIds": [
+    18,
+    10749,
+    10752
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 3933,
+   "title": "Corpse Bride",
+   "overview": "Utangaç bir damat, yanlışlıkla ölü bir gelinle evlenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/isb2Qow76GpqYmsSyfdMfsYAjts.jpg",
+   "year": 2005,
+   "genreIds": [
+    10749,
+    14,
+    16
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 4232,
+   "title": "Scream",
+   "overview": "Maskeli bir katil, korku filmi kurallarıyla bir kasabanın gençlerini avlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/aXAByjBN8UhaYvotqRCwa5MsMGu.jpg",
+   "year": 1996,
+   "genreIds": [
+    80,
+    27,
+    9648
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 4233,
+   "title": "Scream 2",
+   "overview": "Sidney üniversiteye başlamışken Ghostface cinayetleri yeniden başlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/mumarnp1ZBHFdmt2q6x9ELuC3x0.jpg",
+   "year": 1997,
+   "genreIds": [
+    27,
+    9648
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 4347,
+   "title": "Atonement",
+   "overview": "Küçük bir kızın yanlış suçlaması, ablasıyla sevgilisinin hayatını değiştirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hMRIyBjPzxaSXWM06se3OcNjIQa.jpg",
+   "year": 2007,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 4348,
+   "title": "Pride & Prejudice",
+   "overview": "Elizabeth Bennet ile mağrur Bay Darcy, önyargılarını aşıp birbirine yaklaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sZEXhhnEKh9hjzoiIi9XgHGqtYm.jpg",
+   "year": 2005,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 4512,
+   "title": "The Assassination of Jesse James by the Coward Robert Ford",
+   "overview": "Genç Robert Ford, hayran olduğu haydut Jesse James'i giderek kıskanmaya başlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2d1S6fJS80fvseg6mJE8eq5o7Kx.jpg",
+   "year": 2007,
+   "genreIds": [
+    28,
+    18,
+    37
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 4922,
+   "title": "The Curious Case of Benjamin Button",
+   "overview": "Yaşlı doğan ve gençleşen bir adam, hayatının aşkıyla ortada buluşur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/26wEWZYt6yJkwRVkjcbwJEFh9IS.jpg",
+   "year": 2008,
+   "genreIds": [
+    18,
+    14,
+    10749
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 5156,
+   "title": "Bicycle Thieves",
+   "overview": "Savaş sonrası Roma'da bir baba ile oğlu, işi için gereken çalıntı bisikleti arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7ZiSTZN5FWsphVmlwFVFfn5EOl.jpg",
+   "year": 1948,
+   "genreIds": [
+    18
+   ],
+   "rating": 9.2
+  },
+  {
+   "id": 5176,
+   "title": "3:10 to Yuma",
+   "overview": "Yoksul bir çiftçi, ünlü bir haydudu hapishane trenine yetiştirmeyi kabul eder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/voMB69AsLnPNmtfbrBl0lbeFKDH.jpg",
+   "year": 2007,
+   "genreIds": [
+    37
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 5548,
+   "title": "RoboCop",
+   "overview": "Öldürülen bir polis, suçla savaşan yarı makine bir güce dönüştürülür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hHtOgGb3NihlyRATHlKPaFApbrd.jpg",
+   "year": 1987,
+   "genreIds": [
+    28,
+    53,
+    878
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 5915,
+   "title": "Into the Wild",
+   "overview": "Her şeyini geride bırakan bir genç, Alaska'nın yabanında özgürlüğü arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2MSGZEE6XZd2r4ODNziwAw7Hpw0.jpg",
+   "year": 2007,
+   "genreIds": [
+    12,
+    18
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 6114,
+   "title": "Bram Stoker's Dracula",
+   "overview": "Kont Drakula, yüzyıllar önce kaybettiği aşkının benzerini Londra'da bulur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/n39glC4GkBeCbwdenES8ZBodim8.jpg",
+   "year": 1992,
+   "genreIds": [
+    10749,
+    27
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 6479,
+   "title": "I Am Legend",
+   "overview": "New York'ta sağ kalan son bilim insanı, geceleri çıkan yaratıklara karşı tedavi arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iPDkaSdKk2jRLTM65UOEoKtsIZ8.jpg",
+   "year": 2007,
+   "genreIds": [
+    18,
+    878,
+    53
+   ],
+   "rating": 6.3
+  },
+  {
+   "id": 6977,
+   "title": "No Country for Old Men",
+   "overview": "Çölde iki milyon dolar bulan bir avcı, soğukkanlı bir katilin hedefi olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6d5XOczc226jECq0LIX0siKtgHR.jpg",
+   "year": 2007,
+   "genreIds": [
+    80,
+    18,
+    53
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 7340,
+   "title": "Carrie",
+   "overview": "Okulda ezilen Carrie, zihin gücüyle mezuniyet balosunu kana bular.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uc3OvgmbnYaS5Y0BOjSmC1EmSz1.jpg",
+   "year": 1976,
+   "genreIds": [
+    27,
+    53
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 7345,
+   "title": "There Will Be Blood",
+   "overview": "Hırslı bir petrolcü, servet uğruna ailesini ve insanlığını kaybeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fa0RDkAlCec0STeMNAhPaF89q6U.jpg",
+   "year": 2007,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 7443,
+   "title": "Chicken Run",
+   "overview": "Çiftlikteki tavuklar, böreğe dönüşmeden kaçmak için plan yapar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/8XgmIsbpVamdhwcNVsYzohFZTtT.jpg",
+   "year": 2000,
+   "genreIds": [
+    16,
+    35,
+    10751
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 7518,
+   "title": "Over the Hedge",
+   "overview": "Orman hayvanları, yanı başlarına kurulan banliyöden yiyecek çalmaya girişir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6qKM3Rl1tQgOFO1fMA7DAizWZ5n.jpg",
+   "year": 2006,
+   "genreIds": [
+    10751,
+    35,
+    16
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 7857,
+   "title": "Amarcord",
+   "overview": "Fellini'nin gözünden 1930'larda bir İtalyan kasabasında büyümenin öyküsü.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ruVrgGjSMDfDL3dABWzPxUXNNi6.jpg",
+   "year": 1973,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 8055,
+   "title": "The Reader",
+   "overview": "Bir genç, yıllar önce âşık olduğu kadını savaş suçları davasında sanık olarak görür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/r0WURbmnhgKeBpHcpDULBgRedQM.jpg",
+   "year": 2008,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 8321,
+   "title": "In Bruges",
+   "overview": "İki kiralık katil, Brugge'de patronlarından haber beklerken işler karışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/jMiBBqk72VRo1Y39x2ZbbenEU3a.jpg",
+   "year": 2008,
+   "genreIds": [
+    35,
+    18,
+    80
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 8358,
+   "title": "Cast Away",
+   "overview": "Uçağı düşen bir kargo yöneticisi, ıssız bir adada yıllarca tek başına yaşar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4x4puNUAqBpi9sUMYL5dNPSdB6I.jpg",
+   "year": 2000,
+   "genreIds": [
+    12,
+    18
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 8392,
+   "title": "My Neighbor Totoro",
+   "overview": "Kırsala taşınan iki kız kardeş, ormandaki dev ve sevimli ruhla dost olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rtGDOeG9LzoerkDGZF9dnVeLppL.jpg",
+   "year": 1988,
+   "genreIds": [
+    14,
+    16,
+    10751
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 8584,
+   "title": "Shanghai Noon",
+   "overview": "Çinli bir muhafız, kaçırılan prensesi Vahşi Batı'da beceriksiz bir haydutla arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/b0WwWRcDiDahkah5vZ0KjB4N9ZZ.jpg",
+   "year": 2000,
+   "genreIds": [
+    12,
+    28,
+    35,
+    37
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 8741,
+   "title": "The Thin Red Line",
+   "overview": "Guadalcanal'da savaşan askerler, doğanın ortasında ölümü ve yaşamı sorgular.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/seMydAaoxQP6F0xbE1jOcTmn5Jr.jpg",
+   "year": 1998,
+   "genreIds": [
+    18,
+    36,
+    10752
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 8916,
+   "title": "Antz",
+   "overview": "Kendini sıradan hisseden bir karınca, prensese ulaşmak için askerle yer değiştirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lWPjxbUMpAHFkJpZHHNWhQaRsax.jpg",
+   "year": 1998,
+   "genreIds": [
+    12,
+    16,
+    35,
+    10751
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 9016,
+   "title": "Treasure Planet",
+   "overview": "Genç Jim Hawkins, uzaydaki efsanevi hazine gezegenini arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zMKatZ0c0NCoKzfizaCzVUcbKMf.jpg",
+   "year": 2002,
+   "genreIds": [
+    12,
+    16,
+    10751,
+    14,
+    878
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 9023,
+   "title": "Spirit: Stallion of the Cimarron",
+   "overview": "Yabani bir at, özgürlüğünü elinden almak isteyen insanlara direnir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/cUgYrz4twiJ3QgVGpRfey984NIB.jpg",
+   "year": 2002,
+   "genreIds": [
+    37,
+    16,
+    12,
+    35,
+    10751,
+    18
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 9277,
+   "title": "The Sting",
+   "overview": "İki dolandırıcı, dostlarını öldürten gangsteri büyük bir oyunla soymaya kalkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fpxhmgeCuPQOeatfeCPwtOwUwlb.jpg",
+   "year": 1973,
+   "genreIds": [
+    35,
+    80,
+    18
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 9325,
+   "title": "The Jungle Book",
+   "overview": "Kurtların büyüttüğü Mowgli, ayı Baloo ve panter Bagheera ile insan köyüne doğru yola çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xzpNa3RjKHfIijeqVuL72IgBvwy.jpg",
+   "year": 1967,
+   "genreIds": [
+    10751,
+    16,
+    12
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 9342,
+   "title": "The Mask of Zorro",
+   "overview": "Yaşlı Zorro, yerini alacak genç bir hırsızı eğitir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bdMufwGDDzqu4kTSQwrKc5WR4bu.jpg",
+   "year": 1998,
+   "genreIds": [
+    28,
+    12,
+    37
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 9443,
+   "title": "Chariots of Fire",
+   "overview": "İki İngiliz atlet, 1924 Olimpiyatları'nda inançları uğruna koşar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/b7iAj7hTmK0djaTc4byG9wQhcqE.jpg",
+   "year": 1981,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 9444,
+   "title": "Anastasia",
+   "overview": "Geçmişini hatırlamayan genç bir kadın, kayıp Rus prensesi olabilir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lQwTsdtJwxanuJPdS4Ltx5ngUBJ.jpg",
+   "year": 1997,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 9475,
+   "title": "Scent of a Woman",
+   "overview": "Bir öğrenci, görme engelli emekli bir albaya New York'ta unutulmaz bir hafta sonu eşlik eder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4adI7IaveWb7EidYXfLb3MK3CgO.jpg",
+   "year": 1992,
+   "genreIds": [
+    18
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 9479,
+   "title": "The Nightmare Before Christmas",
+   "overview": "Cadılar Bayramı kasabasının kralı Jack, Noel'i ele geçirmeye karar verir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
+   "year": 1993,
+   "genreIds": [
+    14,
+    16,
+    10751
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 9487,
+   "title": "A Bug's Life",
+   "overview": "Bir karınca, kolonisini çekirgelerden korumak için yanlışlıkla sirk böcekleri tutar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/Ah3J9OJVc2CNCuH2zMydXy9fmIC.jpg",
+   "year": 1998,
+   "genreIds": [
+    12,
+    16,
+    35,
+    10751
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 9495,
+   "title": "The Crow",
+   "overview": "Öldürülen bir müzisyen, nişanlısının intikamı için mezarından döner.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wF2Tnf0bdYrzCKVbWh0mFwPJS6k.jpg",
+   "year": 1994,
+   "genreIds": [
+    14,
+    28,
+    53
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 9502,
+   "title": "Kung Fu Panda",
+   "overview": "Beceriksiz panda Po, efsanevi Ejder Savaşçısı seçilir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg",
+   "year": 2008,
+   "genreIds": [
+    28,
+    12,
+    16,
+    10751,
+    35
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 9552,
+   "title": "The Exorcist",
+   "overview": "Kızının içine şeytan giren bir anne, iki rahipten yardım ister.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4ucLGcXVVSVnsfkGtbLY4XAius8.jpg",
+   "year": 1973,
+   "genreIds": [
+    27
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 9576,
+   "title": "Tootsie",
+   "overview": "İş bulamayan bir aktör, kadın kılığına girince televizyon yıldızı olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ngyCzZwb9y5sMUCig5JQT4Y33Q.jpg",
+   "year": 1982,
+   "genreIds": [
+    35,
+    10749
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 9693,
+   "title": "Children of Men",
+   "overview": "Çocukların doğmadığı bir gelecekte bir adam, mucizevi şekilde hamile kalan kadını korur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5Q1biVlMz8sUWZhOLysgjnUTGfs.jpg",
+   "year": 2006,
+   "genreIds": [
+    18,
+    28,
+    53,
+    878
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 9800,
+   "title": "Philadelphia",
+   "overview": "AIDS olduğu için kovulan bir avukat, şirketine karşı önyargılı bir meslektaşıyla dava açar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tFe5Yoo5zT495okA49bq1vPPkiV.jpg",
+   "year": 1993,
+   "genreIds": [
+    18
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 9806,
+   "title": "The Incredibles",
+   "overview": "Emekli bir süper kahraman ailesi, dünyayı kurtarmak için yeniden göreve döner.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2LqaLgk4Z226KkgPJuiOQ58wvrm.jpg",
+   "year": 2004,
+   "genreIds": [
+    28,
+    12,
+    16,
+    10751
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 9836,
+   "title": "Happy Feet",
+   "overview": "Şarkı söyleyemeyen bir penguen, kalbini dansıyla kazanmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/za41IHkj6LnkilfTzv5B2qmthKD.jpg",
+   "year": 2006,
+   "genreIds": [
+    16,
+    35,
+    10751
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 9837,
+   "title": "The Prince of Egypt",
+   "overview": "Mısır prensi olarak büyüyen Musa, halkını kölelikten kurtarmakla görevlendirilir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2xUjYwL6Ol7TLJPPKs7sYW5PWLX.jpg",
+   "year": 1998,
+   "genreIds": [
+    12,
+    16,
+    18,
+    10751
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 9928,
+   "title": "Robots",
+   "overview": "Genç bir robot mucit, büyük şehirde açgözlü bir şirkete karşı durur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fnKCh67l2DDG9NxxIlk9IpsXQ99.jpg",
+   "year": 2005,
+   "genreIds": [
+    16,
+    35,
+    10751,
+    878
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 9994,
+   "title": "The Great Mouse Detective",
+   "overview": "Fare dedektif Basil, kaçırılan bir oyuncakçıyı kurtarmak için Profesör Ratigan'la kapışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6hZAOLb9HdPfqqvPpm5GD2BN7fT.jpg",
+   "year": 1986,
+   "genreIds": [
+    16,
+    10751,
+    12,
+    9648
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 10020,
+   "title": "Beauty and the Beast",
+   "overview": "Babasının yerine esir kalan Belle, korkunç görünen canavarın içindeki insanı keşfeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7oCAPOphDKpIaxTrnukmDrZ8XKD.jpg",
+   "year": 1991,
+   "genreIds": [
+    10749,
+    10751,
+    16,
+    14
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 10138,
+   "title": "Iron Man 2",
+   "overview": "Tony Stark, hükümet, bir rakip ve öfkeli bir Rus mucitle aynı anda uğraşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6WBeq4fCfn7AN0o21W9qNcRF2l9.jpg",
+   "year": 2010,
+   "genreIds": [
+    12,
+    28,
+    878
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 10139,
+   "title": "Milk",
+   "overview": "Harvey Milk, eşcinsel hakları için savaşarak San Francisco'da göreve seçilir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ot4ImF4b7QbS6XsTdMH3pWxNmX2.jpg",
+   "year": 2008,
+   "genreIds": [
+    36,
+    18
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 10144,
+   "title": "The Little Mermaid",
+   "overview": "Deniz kızı Ariel, bir prens için sesini deniz cadısına verir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9nJ9rm6RwYgIggnGVy8Dej4olef.jpg",
+   "year": 1989,
+   "genreIds": [
+    16,
+    10751,
+    14
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 10191,
+   "title": "How to Train Your Dragon",
+   "overview": "Genç bir Viking, avlaması gereken bir ejderhayla dost olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg",
+   "year": 2010,
+   "genreIds": [
+    14,
+    12,
+    16,
+    10751
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 10193,
+   "title": "Toy Story 3",
+   "overview": "Andy üniversiteye giderken oyuncaklar kendilerini bir kreşte bulur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4cpGytCB0eqvRks4FAlJoUJiFPG.jpg",
+   "year": 2010,
+   "genreIds": [
+    16,
+    10751,
+    35
+   ],
+   "rating": 9.1
+  },
+  {
+   "id": 10195,
+   "title": "Thor",
+   "overview": "Tanrı Thor, kibri yüzünden Dünya'ya sürülür ve kahramanlığı öğrenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/prSfAi1xGrhLQNxVSUFh61xQ4Qy.jpg",
+   "year": 2011,
+   "genreIds": [
+    12,
+    14,
+    28
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 10198,
+   "title": "The Princess and the Frog",
+   "overview": "Kurbağa prensi öpen Tiana, kendisi de kurbağaya dönüşür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yprv5PbnEksoVj2v6XEnDBg9joR.jpg",
+   "year": 2009,
+   "genreIds": [
+    10749,
+    10751,
+    16
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 10315,
+   "title": "Fantastic Mr. Fox",
+   "overview": "Usta hırsız Bay Tilki, üç çiftçiyi birden kızdırınca ailesini tehlikeye atar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/njbTizADSZg4PqeyJdDzZGooikv.jpg",
+   "year": 2009,
+   "genreIds": [
+    12,
+    16,
+    35,
+    10751
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 10331,
+   "title": "Night of the Living Dead",
+   "overview": "Mezarlarından kalkan ölüler, bir grup insanı çiftlik evine hapseder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rSBkU4g4uvZQIMOSpvrmvR4VwhA.jpg",
+   "year": 1968,
+   "genreIds": [
+    27,
+    53
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 10340,
+   "title": "Lady and the Tramp",
+   "overview": "Ev köpeği Leydi ile sokak köpeği Tramp birbirine âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wXKeGea4htM7Yz3yo7hYXbs3FhV.jpg",
+   "year": 1955,
+   "genreIds": [
+    10751,
+    16,
+    10749
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 10515,
+   "title": "Castle in the Sky",
+   "overview": "Bir çocukla gizemli bir kız, gökyüzündeki efsanevi şehri arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/npOnzAbLh6VOIu3naU5QaEcTepo.jpg",
+   "year": 1986,
+   "genreIds": [
+    12,
+    14,
+    16,
+    28,
+    10751,
+    10749
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 10530,
+   "title": "Pocahontas",
+   "overview": "Bir yerli reisinin kızı, halkıyla İngiliz sömürgeciler arasında barış arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kZ1ft0QZ4e3zDUPMBftEkwI9ftd.jpg",
+   "year": 1995,
+   "genreIds": [
+    12,
+    16,
+    10751,
+    10749
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 10545,
+   "title": "The Hunchback of Notre Dame",
+   "overview": "Notre Dame'ın kambur zangoçu Quasimodo, dışarıdaki dünyaya ve Esmeralda'ya özlem duyar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7k0fr2xLCTChjN8MnGNThTP9uEB.jpg",
+   "year": 1996,
+   "genreIds": [
+    18,
+    16,
+    10751
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 10625,
+   "title": "Mean Girls",
+   "overview": "Afrika'da büyüyen Cady, yeni okulunun acımasız popüler kızları arasına karışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fXm3YKXAEjx7d2tIWDg9TfRZtsU.jpg",
+   "year": 2004,
+   "genreIds": [
+    35
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 10633,
+   "title": "In the Heat of the Night",
+   "overview": "Siyahi bir dedektif, ırkçı bir güney kasabasında şerifle birlikte cinayet çözer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fvqHTabYej3LwzKRRZCm6jV3g0O.jpg",
+   "year": 1967,
+   "genreIds": [
+    80,
+    18,
+    9648,
+    53
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 10674,
+   "title": "Mulan",
+   "overview": "Babasının yerine orduya katılan Mulan, erkek kılığında Çin'i savunur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bJ0DxWQDLdjSJmFHwtximVdgJ5P.jpg",
+   "year": 1998,
+   "genreIds": [
+    16,
+    10751,
+    12
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 10693,
+   "title": "Peter Pan",
+   "overview": "Peter Pan, Darling kardeşleri hiç büyünmeyen Varolmayan Ülke'ye götürür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6UTZmeQcxbtW32MyR5nKIx7ID4f.jpg",
+   "year": 1953,
+   "genreIds": [
+    16,
+    10751,
+    12,
+    14
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 10747,
+   "title": "The Outlaw Josey Wales",
+   "overview": "Ailesi öldürülen bir çiftçi, İç Savaş sonrası kanun kaçağına dönüşür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/92BZIFPbyCPNhExyFScxA3xF1dy.jpg",
+   "year": 1976,
+   "genreIds": [
+    37
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 10784,
+   "title": "Cabaret",
+   "overview": "Naziler yükselirken Berlin'de bir kabare yıldızı, iki erkek arasında kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1RmUfX3LcS897GhUWrWp5nRADo4.jpg",
+   "year": 1972,
+   "genreIds": [
+    18,
+    10402,
+    10749
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 10882,
+   "title": "Sleeping Beauty",
+   "overview": "Lanetlenen Prenses Aurora, uykusundan ancak gerçek aşkın öpücüğüyle uyanabilir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hsQD3U3P8wkU63jgKg9TlK5oxK3.jpg",
+   "year": 1959,
+   "genreIds": [
+    14,
+    16,
+    10749,
+    10751
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 10895,
+   "title": "Pinocchio",
+   "overview": "Tahta kukla Pinokyo, gerçek bir çocuk olmak için cesaretini ve dürüstlüğünü kanıtlamalıdır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/eGtNJvZXGl1iglpyzH5RPgWhQ85.jpg",
+   "year": 1940,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 9.3
+  },
+  {
+   "id": 10948,
+   "title": "The Fox and the Hound",
+   "overview": "Birlikte büyüyen tilki ve av köpeği, düşman olmaları gerektiğini öğrenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1382VHxqZDXu2t8i46zf4fP71JG.jpg",
+   "year": 1981,
+   "genreIds": [
+    12,
+    16,
+    18,
+    10751
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 11072,
+   "title": "Blazing Saddles",
+   "overview": "Irkçı bir kasabaya atanan siyahi şerif, onu yıldırmak isteyenleri alt eder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/nb1MLEOXVFBKTM4J9GLoksqgDBk.jpg",
+   "year": 1974,
+   "genreIds": [
+    37,
+    35
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 11113,
+   "title": "My Fair Lady",
+   "overview": "Bir dilbilimci, çiçekçi bir kızı hanımefendiye dönüştüreceğine bahse girer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bTXVc29lGSNclf94VIZ49W4gGKl.jpg",
+   "year": 1964,
+   "genreIds": [
+    18,
+    10749,
+    10402
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 11202,
+   "title": "Patton",
+   "overview": "Sert ve tartışmalı General Patton'ın İkinci Dünya Savaşı'ndaki yükselişi ve düşüşü.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rLM7jIEPTjj4CF7F1IrzzNjLUCu.jpg",
+   "year": 1970,
+   "genreIds": [
+    18,
+    36,
+    10752
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 11224,
+   "title": "Cinderella",
+   "overview": "Üvey annesinin ezdiği Külkedisi, peri annesi sayesinde baloya gider.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4nssBcQUBadCTBjrAkX46mVEKts.jpg",
+   "year": 1950,
+   "genreIds": [
+    10751,
+    14,
+    16,
+    10749
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 11314,
+   "title": "Koyaanisqatsi",
+   "overview": "Doğa ile modern yaşamın çarpışmasını yalnızca görüntü ve müzikle anlatan bir belgesel.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iuaqA96jTYQ1a7ceBJoWZaInPsO.jpg",
+   "year": 1982,
+   "genreIds": [
+    99,
+    10402
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 11319,
+   "title": "The Rescuers",
+   "overview": "İki fare, kaçırılan yetim bir kızı kurtarmak için bataklığa gider.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/49rGpB2x6AFB83SC4IBl9foRIGp.jpg",
+   "year": 1977,
+   "genreIds": [
+    14,
+    10751,
+    16,
+    12
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 11360,
+   "title": "Dumbo",
+   "overview": "Dev kulaklarıyla alay edilen yavru fil Dumbo, uçabildiğini keşfeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hKDdllslMtsU9JixAv5HR9biXlp.jpg",
+   "year": 1941,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 11426,
+   "title": "From Here to Eternity",
+   "overview": "Pearl Harbor öncesinde Hawaii'deki askerlerin aşkları ve çatışmaları.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/aNOE27x6C4yeAW9Y2vPnM2OR0Ql.jpg",
+   "year": 1953,
+   "genreIds": [
+    18,
+    10749,
+    10752
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 11544,
+   "title": "Lilo & Stitch",
+   "overview": "Yalnız bir kız, köpek sandığı kaçak bir uzaylıyı ailesine katar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/d73UqZWyw3MUMpeaFcENgLZ2kWS.jpg",
+   "year": 2002,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 11621,
+   "title": "Porco Rosso",
+   "overview": "Domuza dönüşmüş bir pilot, Adriyatik'te hava korsanlarıyla savaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/byKAndF6KQSDpGxp1mTr23jPbYp.jpg",
+   "year": 1992,
+   "genreIds": [
+    35,
+    16,
+    12
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 11688,
+   "title": "The Emperor's New Groove",
+   "overview": "Bencil bir imparator lamaya dönüşünce iyi kalpli bir köylüye muhtaç kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wwbgkXQBEKtnyIJapk6gUgWkVw8.jpg",
+   "year": 2000,
+   "genreIds": [
+    12,
+    16,
+    35,
+    10751,
+    14
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 11778,
+   "title": "The Deer Hunter",
+   "overview": "Vietnam'a giden üç işçi arkadaşın hayatı, esaretle sonsuza dek değişir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wT3DeCZ3Ax5VYhKu6ajyEvA1hXG.jpg",
+   "year": 1978,
+   "genreIds": [
+    18,
+    10752
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 11897,
+   "title": "How the West Was Won",
+   "overview": "Bir ailenin üç kuşağının gözünden Amerikan Batı'sının yerleşime açılması.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wFgIHnrX3hGZgOE8gq3bq3XGYOY.jpg",
+   "year": 1962,
+   "genreIds": [
+    37
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 11970,
+   "title": "Hercules",
+   "overview": "Tanrıların oğlu Herkül, Olimpos'a dönmek için gerçek bir kahraman olmalıdır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hdOS8bvta2DmDF8NHcgKWQDx0OX.jpg",
+   "year": 1997,
+   "genreIds": [
+    16,
+    10751,
+    14,
+    12,
+    35,
+    10749
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 12092,
+   "title": "Alice in Wonderland",
+   "overview": "Beyaz tavşanı izleyen Alice, mantığın işlemediği tuhaf bir dünyaya düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1cbF3s99hCQcFdWG8hrGhKSBles.jpg",
+   "year": 1951,
+   "genreIds": [
+    16,
+    10751,
+    14,
+    12
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 12102,
+   "title": "Kramer vs. Kramer",
+   "overview": "Karısı evi terk eden bir adam, oğluna babalık yapmayı öğrenir ve velayet için savaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6IVQjDTbr7pXx2AR8jovbYwpyiF.jpg",
+   "year": 1979,
+   "genreIds": [
+    18
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 12162,
+   "title": "The Hurt Locker",
+   "overview": "Irak'ta bomba imha ekibinin başına geçen korkusuz çavuş, ekibini tehlikeye atar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/m2duGsKjBOl3BB8uFOTnRUzdEhg.jpg",
+   "year": 2008,
+   "genreIds": [
+    18,
+    53,
+    10752
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 12230,
+   "title": "One Hundred and One Dalmatians",
+   "overview": "Kötü kalpli Cruella, kürkleri için Dalmaçyalı yavrularını kaçırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/8wvpxSTgCcTNyZcDHH3o46KuNap.jpg",
+   "year": 1961,
+   "genreIds": [
+    12,
+    16,
+    35,
+    10751
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 12405,
+   "title": "Slumdog Millionaire",
+   "overview": "Mumbai'nin yoksul mahallesinden bir genç, bilgi yarışmasında kazanınca hileyle suçlanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5WU6uusqJrLfiBaNs3KpF4o8Lnj.jpg",
+   "year": 2008,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 12429,
+   "title": "Ponyo",
+   "overview": "Küçük bir balık kız, dost olduğu çocuk için insan olmak ister.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yp8vEZflGynlEylxEesbYasc06i.jpg",
+   "year": 2008,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 12444,
+   "title": "Harry Potter and the Deathly Hallows: Part 1",
+   "overview": "Harry, Ron ve Hermione, Voldemort'un ruhunu sakladığı nesneleri yok etmek için yola çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iGoXIpQb7Pot00EEdwpwPajheZ5.jpg",
+   "year": 2010,
+   "genreIds": [
+    12,
+    14
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 12445,
+   "title": "Harry Potter and the Deathly Hallows: Part 2",
+   "overview": "Harry ile Voldemort arasındaki son savaş Hogwarts'ta yaşanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/da22ZBmrDOXOCDRvr8Gic8ldhv4.jpg",
+   "year": 2011,
+   "genreIds": [
+    14,
+    12
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 13053,
+   "title": "Bolt",
+   "overview": "Güçlerinin gerçek olduğunu sanan televizyon yıldızı bir köpek, evine dönmeye çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/z9VHoUcZ1GiH3f3qYz7Me7Zc1Fd.jpg",
+   "year": 2008,
+   "genreIds": [
+    16,
+    10751,
+    12,
+    35
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 13223,
+   "title": "Gran Torino",
+   "overview": "Huysuz bir savaş gazisi, komşusu olan Hmong gencini çetelerden korur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/89eFUED55UqZA3JqYEofA22fWlQ.jpg",
+   "year": 2008,
+   "genreIds": [
+    18
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 13475,
+   "title": "Star Trek",
+   "overview": "Genç Kirk ve Spock, Atılgan'ın ilk görevinde intikamcı bir Romulan'a karşı birleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lV5OpzAss1z06YNagOVap1I35mH.jpg",
+   "year": 2009,
+   "genreIds": [
+    878,
+    28,
+    12
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 13885,
+   "title": "Sweeney Todd: The Demon Barber of Fleet Street",
+   "overview": "Haksız yere sürülen bir berber, Londra'ya intikam için usturasıyla döner.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gAW4J1bkRjZKmFsJsIiOBASeoAp.jpg",
+   "year": 2007,
+   "genreIds": [
+    18,
+    27
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 14836,
+   "title": "Coraline",
+   "overview": "Coraline, gizli bir kapının ardında daha güzel ama tehlikeli bir ailesi olduğunu görür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gPMh5rsVrDDAYMDbTcz6Up1DQ4z.jpg",
+   "year": 2009,
+   "genreIds": [
+    16,
+    10751,
+    14
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 15121,
+   "title": "The Sound of Music",
+   "overview": "Neşeli bir mürebbiye, katı bir kaptanın yedi çocuğuna müziği sevdirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xvXiJggaxRrU4jLjTXCmqnqEsGd.jpg",
+   "year": 1965,
+   "genreIds": [
+    18,
+    10751,
+    10402,
+    10749
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 15171,
+   "title": "Charlotte's Web",
+   "overview": "Örümcek Charlotte, domuz Wilbur'u kesilmekten kurtarmak için ağına sözler yazar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/eLq5bed09bkNVjUfknlbSil2cfR.jpg",
+   "year": 1973,
+   "genreIds": [
+    10402,
+    16,
+    18,
+    10751,
+    35
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 16859,
+   "title": "Kiki's Delivery Service",
+   "overview": "Genç cadı Kiki, yeni bir şehirde uçan kuryelik yaparak kendi ayakları üzerinde durur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7nO5DUMnGUuXrA4r2h6ESOKQRrx.jpg",
+   "year": 1989,
+   "genreIds": [
+    16,
+    10751,
+    14,
+    12
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 16869,
+   "title": "Inglourious Basterds",
+   "overview": "İşgal altındaki Fransa'da bir grup asker ve genç bir kadın, Nazi liderlerini öldürmeyi planlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7sfbEnaARXDDhKm0CZ7D7uc2sbo.jpg",
+   "year": 2009,
+   "genreIds": [
+    18,
+    28,
+    53,
+    10752
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 17578,
+   "title": "The Adventures of Tintin",
+   "overview": "Muhabir Tenten, Kaptan Haddock'la batık bir geminin hazinesini arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/mKYkNro2btaWMsnYSuyqrBdHQo3.jpg",
+   "year": 2011,
+   "genreIds": [
+    12,
+    16,
+    9648
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 17654,
+   "title": "District 9",
+   "overview": "Dünyada gettoya kapatılan uzaylıları taşımakla görevli bir memur, onlardan birine dönüşmeye başlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tuGlQkqLxnodDSk6mp5c2wvxUEd.jpg",
+   "year": 2009,
+   "genreIds": [
+    878
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 19908,
+   "title": "Zombieland",
+   "overview": "Zombilerin sardığı Amerika'da dört yabancı, güvenli bir yer ararken aile olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/dUkAmAyPVqubSBNRjRqCgHggZcK.jpg",
+   "year": 2009,
+   "genreIds": [
+    35,
+    27
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 19995,
+   "title": "Avatar",
+   "overview": "Engelli bir asker, Pandora gezegeninde yerli Na'vi halkıyla kendi türü arasında kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6EiRUJpuoeQPghrs3YNktfnqOVh.jpg",
+   "year": 2009,
+   "genreIds": [
+    28,
+    12,
+    14,
+    878
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 20352,
+   "title": "Despicable Me",
+   "overview": "Ay'ı çalmayı planlayan kötü adam Gru'nun kalbini üç yetim kız eritir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wqtH95Ri9Au2euC4p86lLoFCJQk.jpg",
+   "year": 2010,
+   "genreIds": [
+    10751,
+    16,
+    35
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 20453,
+   "title": "3 Idiots",
+   "overview": "İki arkadaş, üniversitede hayata bakışlarını değiştiren kayıp dostlarını arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/k1iWMypGjk1b59oCHLtyfd4hw99.jpg",
+   "year": 2009,
+   "genreIds": [
+    18,
+    35
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 22538,
+   "title": "Scott Pilgrim vs. the World",
+   "overview": "Scott, sevdiği kızla olmak için onun yedi kötü eski sevgilisini yenmelidir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/g5IoYeudx9XBEfwNL0fHvSckLBz.jpg",
+   "year": 2010,
+   "genreIds": [
+    35,
+    28,
+    10749,
+    10402,
+    14
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 22970,
+   "title": "The Cabin in the Woods",
+   "overview": "Orman kulübesine giden beş arkadaş, birilerinin onları izleyip yönettiğini bilmez.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zZZe5wn0udlhMtdlDjN4NB72R6e.jpg",
+   "year": 2012,
+   "genreIds": [
+    27,
+    35,
+    14,
+    53
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 24428,
+   "title": "The Avengers",
+   "overview": "Iron Man, Thor, Hulk ve diğerleri, Loki'nin ordusuna karşı ilk kez birleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
+   "year": 2012,
+   "genreIds": [
+    878,
+    28,
+    12
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 28971,
+   "title": "Limelight",
+   "overview": "Unutulmuş bir palyaço, intihar etmek isteyen genç balerine yaşama gücü verir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sC31TDVXloovIsLLiTvVJERvjFS.jpg",
+   "year": 1952,
+   "genreIds": [
+    18,
+    10402,
+    10749
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 36557,
+   "title": "Casino Royale",
+   "overview": "Yeni 007 olan Bond, teröristlerin bankacısını yüksek bahisli bir poker masasında yenmelidir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fQTZNBNDEQjOZhsP0SQkrnBa3Io.jpg",
+   "year": 2006,
+   "genreIds": [
+    12,
+    28,
+    53
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 37135,
+   "title": "Tarzan",
+   "overview": "Gorillerin büyüttüğü Tarzan, Jane'le tanışınca iki dünya arasında kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/a0Syo09bmNJgehjfeVL6meR9Mjh.jpg",
+   "year": 1999,
+   "genreIds": [
+    10751,
+    12,
+    16,
+    18
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 37247,
+   "title": "The Graduate",
+   "overview": "Okulunu yeni bitiren Benjamin, yaşça büyük Bayan Robinson'ın kızına âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qtVvdSsm2hvau6ItLe4gWdFKe2M.jpg",
+   "year": 1967,
+   "genreIds": [
+    35,
+    18
+   ],
+   "rating": 8.9
+  },
+  {
+   "id": 37724,
+   "title": "Skyfall",
+   "overview": "M'nin geçmişinden gelen biri MI6'ya saldırınca Bond onu korumak için her şeyi göze alır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/izrHg2UzxG3YXTBcKFaUbYp9LWA.jpg",
+   "year": 2012,
+   "genreIds": [
+    28,
+    12,
+    53
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 37799,
+   "title": "The Social Network",
+   "overview": "Harvard öğrencisi Mark Zuckerberg, Facebook'u kurarken dostlarını kaybeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg",
+   "year": 2010,
+   "genreIds": [
+    18
+   ],
+   "rating": 9.0
+  },
+  {
+   "id": 38757,
+   "title": "Tangled",
+   "overview": "Kulede büyüyen uzun saçlı Rapunzel, bir hırsızla dış dünyayı keşfe çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ym7Kst6a4uodryxqbGOxmewF235.jpg",
+   "year": 2010,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 43266,
+   "title": "How Green Was My Valley",
+   "overview": "Galli bir madenci ailesinin en küçüğü, değişen köyünü ve çocukluğunu anlatır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zmYNtzq3B17DSpDYkF3JUHBa8Yx.jpg",
+   "year": 1941,
+   "genreIds": [
+    18
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 44115,
+   "title": "127 Hours",
+   "overview": "Kolu bir kayaya sıkışan dağcı, kurtulmak için korkunç bir karar vermek zorunda kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/dC4OeWxsQBqHEKnoUh9nF7S8Cm6.jpg",
+   "year": 2010,
+   "genreIds": [
+    12,
+    18,
+    53
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 44214,
+   "title": "Black Swan",
+   "overview": "Kuğu Gölü'nün başrolünü alan balerin, mükemmellik uğruna gerçeklikten kopar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/8XYghKF0xkxp5A7QtK2F5vffdpZ.jpg",
+   "year": 2010,
+   "genreIds": [
+    18,
+    53,
+    27
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 44264,
+   "title": "True Grit",
+   "overview": "On dört yaşındaki bir kız, babasının katilini bulmak için sert bir kanun adamı tutar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rxeRwN7dxHSLE0asOEIc1Q5Mcxy.jpg",
+   "year": 2010,
+   "genreIds": [
+    18,
+    12,
+    37
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 44826,
+   "title": "Hugo",
+   "overview": "Paris'te bir tren garında yaşayan yetim çocuk, babasından kalan robotun sırrını çözer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/vDAhBTIHvIoNOlgCfmLirVgUK2p.jpg",
+   "year": 2011,
+   "genreIds": [
+    12,
+    18,
+    10751
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 44896,
+   "title": "Rango",
+   "overview": "Evcil bir bukalemun, susuz bir Vahşi Batı kasabasına tesadüfen şerif olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/h9GJiKuuJ650dte0gyzLD3ILcIh.jpg",
+   "year": 2011,
+   "genreIds": [
+    16,
+    35,
+    10751,
+    37,
+    12
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 45269,
+   "title": "The King's Speech",
+   "overview": "Kekeme Kral George, sıra dışı bir konuşma terapistiyle halkına seslenmeyi öğrenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uQ538BfYLDJh3GXlzRZLo0j7PFj.jpg",
+   "year": 2010,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 46195,
+   "title": "Rio",
+   "overview": "Uçamayan evcil papağan Blu, türünün son dişisiyle Rio'da maceraya atılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/i8QoA3gOrvhU7sfihVVneNqlBuS.jpg",
+   "year": 2011,
+   "genreIds": [
+    16,
+    12,
+    35,
+    10751
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 49026,
+   "title": "The Dark Knight Rises",
+   "overview": "Batman, Gotham'ı yok etmek isteyen Bane'e karşı sürgünden döner.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/vzvKcPQ4o7TjWeGIn0aGC9FeVNu.jpg",
+   "year": 2012,
+   "genreIds": [
+    28,
+    80,
+    18,
+    53
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 49047,
+   "title": "Gravity",
+   "overview": "Mekiği parçalanan iki astronot, uzay boşluğunda hayatta kalmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wmUeEacsFZzDndaeOtNNmy26rYJ.jpg",
+   "year": 2013,
+   "genreIds": [
+    878,
+    53,
+    18
+   ],
+   "rating": 9.0
+  },
+  {
+   "id": 49051,
+   "title": "The Hobbit: An Unexpected Journey",
+   "overview": "Hobbit Bilbo, cücelerin ejderha Smaug'dan yurdunu geri alma yolculuğuna katılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yHA9Fc37VmpUA5UncTxxo3rTGVA.jpg",
+   "year": 2012,
+   "genreIds": [
+    12,
+    14,
+    28
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 49444,
+   "title": "Kung Fu Panda 2",
+   "overview": "Po, kung fu'yu yok edecek bir silaha sahip tavus kuşunu durdurmalıdır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/mtqqD00vB4PGRt20gWtGqFhrkd0.jpg",
+   "year": 2011,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 49519,
+   "title": "The Croods",
+   "overview": "Mağarası yıkılan ilk çağ ailesi, yeni ve şaşırtıcı bir dünyaya adım atar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/27zvjVOtOi5ped1HSlJKNsKXkFH.jpg",
+   "year": 2013,
+   "genreIds": [
+    28,
+    12,
+    16,
+    35,
+    10751,
+    14
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 49948,
+   "title": "Fantasia 2000",
+   "overview": "Ünlü klasik müzik eserleri, yeni canlandırma bölümleriyle buluşur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6JszBEg8OEbkMzpY5IPTMVzxmYZ.jpg",
+   "year": 1999,
+   "genreIds": [
+    16,
+    10751,
+    10402
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 50014,
+   "title": "The Help",
+   "overview": "1960'ların Mississippi'sinde siyahi hizmetçiler, yaşadıklarını genç bir yazara anlatır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7XLSwxpfpPoJyTdJVot6a42TS2V.jpg",
+   "year": 2011,
+   "genreIds": [
+    18
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 51162,
+   "title": "Winnie the Pooh",
+   "overview": "Winnie ve dostları, Christopher Robin'i kaçırdığını sandıkları bir yaratığın peşine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wMZU69sPEP8dSNU0nMWVt7b54EQ.jpg",
+   "year": 2011,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 54138,
+   "title": "Star Trek Into Darkness",
+   "overview": "Kirk ve ekibi, Yıldız Filosu'na içeriden saldıran tek kişilik bir ordunun peşine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7XrRkhMa9lQ71RszzSyVrJVvhyS.jpg",
+   "year": 2013,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 57158,
+   "title": "The Hobbit: The Desolation of Smaug",
+   "overview": "Bilbo ve cüceler, tehlikeli ormanları aşıp ejderha Smaug'un karşısına çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xQYiXsheRCDBA39DOrmaw1aSpbk.jpg",
+   "year": 2013,
+   "genreIds": [
+    14,
+    12,
+    28
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 59436,
+   "title": "Midnight in Paris",
+   "overview": "Bir yazar, Paris'te her gece yarısı kendini 1920'lerin sanatçıları arasında bulur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4wBG5kbfagTQclETblPRRGihk0I.jpg",
+   "year": 2011,
+   "genreIds": [
+    14,
+    35,
+    10749
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 61791,
+   "title": "Rise of the Planet of the Apes",
+   "overview": "İlaç deneyiyle zekâsı gelişen maymun Sezar, türdeşlerini özgürlüğe götürür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7HBHA1YMhTmfMX91i1hauakIKo5.jpg",
+   "year": 2011,
+   "genreIds": [
+    53,
+    28,
+    18,
+    878
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 62177,
+   "title": "Brave",
+   "overview": "Geleneklere karşı çıkan Prenses Merida, ailesine düşen laneti bozmalıdır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/L6qqU6Q3k4MmPojncNbT43FSTL.jpg",
+   "year": 2012,
+   "genreIds": [
+    16,
+    12,
+    35,
+    10751,
+    28,
+    14
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 62211,
+   "title": "Monsters University",
+   "overview": "Mike ile Sulley'nin üniversitedeki rekabeti, büyük bir dostluğa dönüşür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/upaMBEonGeZGQc3xtUVZOfe1lGl.jpg",
+   "year": 2013,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 68721,
+   "title": "Iron Man 3",
+   "overview": "Tony Stark, dünyasını yıkan Mandarin'e karşı zırhından fazlasına ihtiyaç duyar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qhPtAc1TKbMPqNvcdXSOn9Bn7hZ.jpg",
+   "year": 2013,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 68734,
+   "title": "Argo",
+   "overview": "Bir CIA ajanı, Tahran'daki Amerikalıları sahte bir film ekibiyle kaçırmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2HVkfkgY1nvWTCRj3H1zTmlghUG.jpg",
+   "year": 2012,
+   "genreIds": [
+    18,
+    53
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 70981,
+   "title": "Prometheus",
+   "overview": "İnsanlığın kökenini arayan bir ekip, uzak bir gezegende korkunç bir tehditle karşılaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qsYQflQhOuhDpQ0W2aOcwqgDAeI.jpg",
+   "year": 2012,
+   "genreIds": [
+    878,
+    12,
+    9648
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 72976,
+   "title": "Lincoln",
+   "overview": "Başkan Lincoln, savaş biterken köleliği kaldıracak yasa için oy toplar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/oosQMP9sh9LF2xR2eKcQ1iSscWM.jpg",
+   "year": 2012,
+   "genreIds": [
+    36,
+    18
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 74643,
+   "title": "The Artist",
+   "overview": "Bir sessiz film yıldızı, sesli sinemayla unutulurken keşfettiği genç oyuncu yükselir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/khtVL4abxYczXAWbo1wAz13CLx3.jpg",
+   "year": 2011,
+   "genreIds": [
+    18,
+    35,
+    10749
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 76203,
+   "title": "12 Years a Slave",
+   "overview": "Özgür bir siyahi müzisyen kaçırılıp köle olarak satılır ve on iki yıl hayatta kalmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xdANQijuNrJaw1HA61rDccME4Tm.jpg",
+   "year": 2013,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 8.9
+  },
+  {
+   "id": 77338,
+   "title": "The Intouchables",
+   "overview": "Felçli bir zenginle varoşlardan gelen bakıcısı arasında beklenmedik bir dostluk doğar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ttx4GQl0azO6NJFWj4XNZCQOY7S.jpg",
+   "year": 2011,
+   "genreIds": [
+    18,
+    35
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 80321,
+   "title": "Madagascar 3: Europe's Most Wanted",
+   "overview": "Alex ve arkadaşları, New York'a dönmek için Avrupa'da bir sirke katılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ekraj4ksvIKeuvQVEevEJkuybZd.jpg",
+   "year": 2012,
+   "genreIds": [
+    16,
+    10751,
+    35,
+    12
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 82690,
+   "title": "Wreck-It Ralph",
+   "overview": "Kötü adam olmaktan bıkan bir oyun karakteri, kahraman olmak için başka oyunlara girer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zWoIgZ7mgmPkaZjG0102BSKFIqQ.jpg",
+   "year": 2012,
+   "genreIds": [
+    10751,
+    16,
+    35,
+    12
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 82693,
+   "title": "Silver Linings Playbook",
+   "overview": "Hastaneden çıkan bir adam, eşini geri kazanmaya çalışırken genç bir dulla dans yarışmasına girer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/y7iOVneBvITlBdhy6tVqXVOa1Js.jpg",
+   "year": 2012,
+   "genreIds": [
+    18,
+    35,
+    10749
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 86834,
+   "title": "Noah",
+   "overview": "Nuh, büyük tufandan önce ailesini ve hayvanları kurtaracak gemiyi yapar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/trtD17IqSWV9Nbn4OILztc9GuCX.jpg",
+   "year": 2014,
+   "genreIds": [
+    18,
+    12
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 87827,
+   "title": "Life of Pi",
+   "overview": "Gemisi batan bir genç, okyanusta bir Bengal kaplanıyla aynı botta kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/leKQao68zra3SY2cPHZLzEbdLKT.jpg",
+   "year": 2012,
+   "genreIds": [
+    12,
+    18,
+    28
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 93456,
+   "title": "Despicable Me 2",
+   "overview": "Eski kötü adam Gru, dünyayı kurtarmak için gizli bir birliğe katılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5Fh4NdoEnCjCK9wLjdJ9DJNFl2b.jpg",
+   "year": 2013,
+   "genreIds": [
+    16,
+    35,
+    10751
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 99861,
+   "title": "Avengers: Age of Ultron",
+   "overview": "Tony Stark'ın barış için yarattığı yapay zekâ Ultron, insanlığı yok etmeye karar verir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4ssDuvEDkSArWEdyBl2X5EHvYKU.jpg",
+   "year": 2015,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 100402,
+   "title": "Captain America: The Winter Soldier",
+   "overview": "Steve Rogers, S.H.I.E.L.D. içindeki komployu araştırırken gizemli bir suikastçıyla karşılaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5r1zWuzbsVAYSPzvCecAReGhN7k.jpg",
+   "year": 2014,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 102899,
+   "title": "Ant-Man",
+   "overview": "Hırsız Scott Lang, onu küçülten bir kıyafetle büyük bir soygun yapar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rQRnQfUl3kfp78nCWq8Ks04vnq1.jpg",
+   "year": 2015,
+   "genreIds": [
+    878,
+    28,
+    12
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 105864,
+   "title": "The Good Dinosaur",
+   "overview": "Bir dinozor yavrusu, küçük bir insan çocuğuyla evine dönmeye çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/dM50iVbcnzQUIoc9TmUUk0SP4P4.jpg",
+   "year": 2015,
+   "genreIds": [
+    12,
+    16,
+    10751
+   ],
+   "rating": 6.6
+  },
+  {
+   "id": 109424,
+   "title": "Captain Phillips",
+   "overview": "Somalili korsanlar bir yük gemisini basınca kaptan Phillips mürettebatını korumaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2x8ida0rHokUv80Ah4eBNb2eXas.jpg",
+   "year": 2013,
+   "genreIds": [
+    28,
+    18,
+    53
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 109445,
+   "title": "Frozen",
+   "overview": "Anna, buz güçleri yüzünden kaçan kraliçe ablası Elsa'yı bulmak için yola çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yald8Lsb4uCRvjIH3spzR84Kdwf.jpg",
+   "year": 2013,
+   "genreIds": [
+    16,
+    12,
+    10751
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 119450,
+   "title": "Dawn of the Planet of the Apes",
+   "overview": "Sezar'ın maymunlarıyla salgından kurtulan insanlar arasındaki kırılgan barış bozulur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ie14Sm0hRI5f7Te2KIfU64NyCPr.jpg",
+   "year": 2014,
+   "genreIds": [
+    878,
+    28,
+    18,
+    53
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 122917,
+   "title": "The Hobbit: The Battle of the Five Armies",
+   "overview": "Smaug'un hazinesi, beş orduyu Yalnız Dağ'da karşı karşıya getirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xT98tLqatZPQApyRmlPL12LtiWp.jpg",
+   "year": 2014,
+   "genreIds": [
+    28,
+    12,
+    14
+   ],
+   "rating": 6.3
+  },
+  {
+   "id": 126889,
+   "title": "Alien: Covenant",
+   "overview": "Bir koloni gemisi, cennet sandığı gezegende ölümcül yaratıklarla karşılaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zecMELPbU5YMQpC81Z8ImaaXuf9.jpg",
+   "year": 2017,
+   "genreIds": [
+    27,
+    878,
+    9648
+   ],
+   "rating": 6.3
+  },
+  {
+   "id": 127380,
+   "title": "Finding Dory",
+   "overview": "Unutkan balık Dory, ailesini bulmak için okyanusu aşar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3UVe8NL1E2ZdUZ9EDlKGJY5UzE.jpg",
+   "year": 2016,
+   "genreIds": [
+    12,
+    16,
+    35,
+    10751
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 127585,
+   "title": "X-Men: Days of Future Past",
+   "overview": "Wolverine, mutantların yok oluşunu engellemek için 1973'e gönderilir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bvN8iUpHyBIvniUk4e52SUZMA7Z.jpg",
+   "year": 2014,
+   "genreIds": [
+    28,
+    12,
+    14,
+    878
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 135397,
+   "title": "Jurassic World",
+   "overview": "Yeniden açılan dinozor parkında, laboratuvarda üretilmiş ölümcül bir tür kaçar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rhr4y79GpxQF9IsfJItRXVaoGs4.jpg",
+   "year": 2015,
+   "genreIds": [
+    28,
+    12,
+    878,
+    53
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 140607,
+   "title": "Star Wars: The Force Awakens",
+   "overview": "Hurdacı Rey ile kaçak asker Finn, kayıp Luke Skywalker'ın izine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wqnLdwVXoBjKibFRR5U3y0aDUhs.jpg",
+   "year": 2015,
+   "genreIds": [
+    28,
+    12,
+    878,
+    14
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 150689,
+   "title": "Cinderella",
+   "overview": "Annesinin öğüdüyle cesur ve nazik kalan Ella, baloda prensle karşılaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ryKwNlAfDXu0do6SX9h4G9Si1kG.jpg",
+   "year": 2015,
+   "genreIds": [
+    10749,
+    14,
+    10751,
+    18
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 152532,
+   "title": "Dallas Buyers Club",
+   "overview": "AIDS teşhisi konan bir elektrikçi, hastalara yasa dışı ilaç getirmeye başlar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7Fdh7gUq3plvQqxRbNYhWvDABXA.jpg",
+   "year": 2013,
+   "genreIds": [
+    18,
+    36
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 152601,
+   "title": "Her",
+   "overview": "Yalnız bir yazar, yapay zekâ işletim sistemine âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yk4J4aewWYNiBhD49WD7UaBBn37.jpg",
+   "year": 2013,
+   "genreIds": [
+    10749,
+    878,
+    18
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 168259,
+   "title": "Furious 7",
+   "overview": "Dom ve ekibi, kardeşinin intikamını isteyen Deckard Shaw'ın hedefi olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ktofZ9Htrjiy0P6LEowsDaxd3Ri.jpg",
+   "year": 2015,
+   "genreIds": [
+    28,
+    53
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 168672,
+   "title": "American Hustle",
+   "overview": "İki dolandırıcı, politikacıları yakalamak isteyen bir FBI ajanıyla çalışmak zorunda kalır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/z6O1KDhfWDTm5ZBr6Ovr0eg8LqO.jpg",
+   "year": 2013,
+   "genreIds": [
+    18,
+    80
+   ],
+   "rating": 8.2
+  },
+  {
+   "id": 177572,
+   "title": "Big Hero 6",
+   "overview": "Genç mucit Hiro, şişme robot Baymax ve arkadaşlarıyla süper kahraman ekibi kurar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2mxS4wUimwlLmI1xp6QW6NSU361.jpg",
+   "year": 2014,
+   "genreIds": [
+    12,
+    10751,
+    16,
+    28,
+    35
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 181808,
+   "title": "Star Wars: The Last Jedi",
+   "overview": "Rey, Luke'tan Güç'ü öğrenirken Direniş yok olmamak için kaçar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kOVEVeg59E0wsnXmF9nrh6OmWII.jpg",
+   "year": 2017,
+   "genreIds": [
+    878,
+    28,
+    12
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 190859,
+   "title": "American Sniper",
+   "overview": "Amerika'nın en ölümcül keskin nişancısı, savaştan eve dönmekte zorlanır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/i1U46OwMc6vlm7OoSUKfqUH615e.jpg",
+   "year": 2014,
+   "genreIds": [
+    10752,
+    28
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 194662,
+   "title": "Birdman or (The Unexpected Virtue of Ignorance)",
+   "overview": "Bir zamanlar süper kahraman oynayan aktör, Broadway'de itibarını geri kazanmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lvWL5ZRlYFh7M7fOvYswcRqyprI.jpg",
+   "year": 2014,
+   "genreIds": [
+    18,
+    35
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 205596,
+   "title": "The Imitation Game",
+   "overview": "Matematikçi Alan Turing, Nazilerin Enigma şifresini kırmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zSqJ1qFq8NXFfi7JeIYMlzyR0dx.jpg",
+   "year": 2014,
+   "genreIds": [
+    36,
+    18,
+    53,
+    10752
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 206647,
+   "title": "Spectre",
+   "overview": "Bond, geçmişindeki bir mesajın izinde SPECTRE örgütünün başına ulaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/672kUEMtTHcaVYSVY4eiHEliHFa.jpg",
+   "year": 2015,
+   "genreIds": [
+    28,
+    12,
+    53
+   ],
+   "rating": 6.4
+  },
+  {
+   "id": 207703,
+   "title": "Kingsman: The Secret Service",
+   "overview": "Sokaklarda büyüyen bir genç, çok gizli ve çok şık bir casus örgütüne alınır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ay7xwXn1G9fzX9TUBlkGA584rGi.jpg",
+   "year": 2014,
+   "genreIds": [
+    80,
+    35,
+    28,
+    12
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 210577,
+   "title": "Gone Girl",
+   "overview": "Karısı kaybolan bir adam, kısa sürede baş şüpheli olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qymaJhucquUwjpb8oiqynMeXnID.jpg",
+   "year": 2014,
+   "genreIds": [
+    9648,
+    53,
+    18
+   ],
+   "rating": 8.0
+  },
+  {
+   "id": 228150,
+   "title": "Fury",
+   "overview": "Savaşın son günlerinde bir tank mürettebatı, düşman hattının gerisinde savaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/pfte7wdMobMF4CVHuOxyu6oqeeA.jpg",
+   "year": 2014,
+   "genreIds": [
+    10752,
+    18,
+    28
+   ],
+   "rating": 6.9
+  },
+  {
+   "id": 250480,
+   "title": "The Many Adventures of Winnie the Pooh",
+   "overview": "Winnie the Pooh ve dostlarının Yüz Dönümlük Orman'daki tatlı maceraları.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/2xwaFVLv5geVrFd81eUttv7OutF.jpg",
+   "year": 1977,
+   "genreIds": [
+    16,
+    10751
+   ],
+   "rating": 8.6
+  },
+  {
+   "id": 259316,
+   "title": "Fantastic Beasts and Where to Find Them",
+   "overview": "Büyücü Newt Scamander'ın bavulundaki yaratıklar New York'a kaçar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/h6NYfVUyM6CDURtZSnBpz647Ldd.jpg",
+   "year": 2016,
+   "genreIds": [
+    12,
+    14
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 259693,
+   "title": "The Conjuring 2",
+   "overview": "Warren çifti, Londra'da kötü bir ruhun musallat olduğu bir aileye yardım eder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/zEqyD0SBt6HL7W9JQoWwtd5Do1T.jpg",
+   "year": 2016,
+   "genreIds": [
+    27,
+    9648,
+    53
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 260513,
+   "title": "Incredibles 2",
+   "overview": "Helen suçla savaşırken Bob evde çocuklara, özellikle güçleri çıkan Jack-Jack'e bakar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9lFKBtaVIhP7E2Pk0IY1CwTKTMZ.jpg",
+   "year": 2018,
+   "genreIds": [
+    28,
+    12,
+    16,
+    10751
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 266856,
+   "title": "The Theory of Everything",
+   "overview": "Stephen Hawking'in hastalığı, dehası ve Jane ile evliliği.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kJuL37NTE51zVP3eG5aGMyKAIlh.jpg",
+   "year": 2014,
+   "genreIds": [
+    18,
+    10749
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 269149,
+   "title": "Zootopia",
+   "overview": "Tavşan polis Judy, kurnaz bir tilkiyle hayvanlar şehrindeki kayıpları araştırır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg",
+   "year": 2016,
+   "genreIds": [
+    16,
+    12,
+    10751,
+    35
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 271110,
+   "title": "Captain America: Civil War",
+   "overview": "Süper kahramanların denetlenmesi tartışması, Captain America ile Iron Man'i karşı karşıya getirir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg",
+   "year": 2016,
+   "genreIds": [
+    12,
+    28,
+    878
+   ],
+   "rating": 7.8
+  },
+  {
+   "id": 273248,
+   "title": "The Hateful Eight",
+   "overview": "Kar fırtınasında bir handa mahsur kalan sekiz yabancıdan biri göründüğü kişi değildir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/k61oZC6IPUhgACGFwxNqdkbrf2M.jpg",
+   "year": 2015,
+   "genreIds": [
+    80,
+    18,
+    9648,
+    37
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 277834,
+   "title": "Moana",
+   "overview": "Bir reisin kızı, adasını kurtarmak için yarı tanrı Maui ile okyanusa açılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4JeejGugONWpJkbnvL12hVoYEDa.jpg",
+   "year": 2016,
+   "genreIds": [
+    12,
+    35,
+    10751,
+    16
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 278927,
+   "title": "The Jungle Book",
+   "overview": "Kaplan Shere Khan'ın tehdit ettiği Mowgli, ormanı terk edip kendini keşfeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tOEOlmLP71IojeJ91dyJ9Nsb8O8.jpg",
+   "year": 2016,
+   "genreIds": [
+    12,
+    18,
+    10751,
+    14
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 283995,
+   "title": "Guardians of the Galaxy Vol. 2",
+   "overview": "Galaksinin Koruyucuları, Peter Quill'in gizemli babasıyla tanışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/y4MBh0EjBlMuOzv9axM4qJlmhzz.jpg",
+   "year": 2017,
+   "genreIds": [
+    12,
+    28,
+    878,
+    35
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 284052,
+   "title": "Doctor Strange",
+   "overview": "Elleri sakatlanan kibirli bir cerrah, şifa ararken büyü sanatlarını öğrenir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/xf8PbyQcR5ucXErmZNzdKR0s8ya.jpg",
+   "year": 2016,
+   "genreIds": [
+    28,
+    12,
+    14,
+    878
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 284053,
+   "title": "Thor: Ragnarok",
+   "overview": "Evinden uzakta esir düşen Thor, Asgard'ı ablası Hela'dan kurtarmalıdır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rzRwTcFvttcN1ZpX2xv4j3tSdJu.jpg",
+   "year": 2017,
+   "genreIds": [
+    28,
+    12,
+    35,
+    14,
+    878
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 284054,
+   "title": "Black Panther",
+   "overview": "T'Challa, Wakanda tahtına geçer ve hakkını isteyen bir rakiple karşılaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",
+   "year": 2018,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 8.3
+  },
+  {
+   "id": 286217,
+   "title": "The Martian",
+   "overview": "Mars'ta tek başına kalan bir astronot, zekâsıyla hayatta kalmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg",
+   "year": 2015,
+   "genreIds": [
+    18,
+    12,
+    878
+   ],
+   "rating": 7.9
+  },
+  {
+   "id": 293660,
+   "title": "Deadpool",
+   "overview": "Deneyle iyileşme gücü kazanan geveze bir paralı asker, yüzünü bozan adamın peşine düşer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/fSRb7vyIP8rQpL0I47P3qUsEKX3.jpg",
+   "year": 2016,
+   "genreIds": [
+    28,
+    12,
+    35
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 296098,
+   "title": "Bridge of Spies",
+   "overview": "Bir avukat, Soğuk Savaş'ta bir casusla Amerikalı pilotun takasını pazarlık eder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/1pNAmSWKLosPyuVqh0zx43Pzqh5.jpg",
+   "year": 2015,
+   "genreIds": [
+    53,
+    18
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 297762,
+   "title": "Wonder Woman",
+   "overview": "Amazon prensesi Diana, Birinci Dünya Savaşı'nı bitirmek için adasından ayrılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/imekS7f1OuHyUP2LAiTEM0zBzUz.jpg",
+   "year": 2017,
+   "genreIds": [
+    28,
+    12,
+    14
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 299536,
+   "title": "Avengers: Infinity War",
+   "overview": "Thanos'un evrenin yarısını yok etmesini durdurmak için tüm kahramanlar birleşir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
+   "year": 2018,
+   "genreIds": [
+    12,
+    28,
+    878
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 299537,
+   "title": "Captain Marvel",
+   "overview": "Carol Danvers, uzaylı bir savaşın ortasında geçmişini ve gerçek gücünü keşfeder.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/AtsgWhDnHTq68L0lLsUrCnM7TjG.jpg",
+   "year": 2019,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 301528,
+   "title": "Toy Story 4",
+   "overview": "Woody, yeni oyuncak Forky'nin peşindeyken eski dostu Bo Peep'le karşılaşır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/w9kR8qbmQ01HwnvK4alvnQ2ca0L.jpg",
+   "year": 2019,
+   "genreIds": [
+    12,
+    16,
+    35,
+    10751,
+    14,
+    18
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 314365,
+   "title": "Spotlight",
+   "overview": "Boston'lı gazeteciler, kilisedeki istismarın yıllarca örtbas edildiğini ortaya çıkarır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/h45kCMzpkbSNO8ZlYtrLEjSkoYK.jpg",
+   "year": 2015,
+   "genreIds": [
+    18,
+    53,
+    36
+   ],
+   "rating": 8.8
+  },
+  {
+   "id": 315635,
+   "title": "Spider-Man: Homecoming",
+   "overview": "Peter Parker, lise hayatıyla Örümcek Adam olmayı dengelerken Akbaba'yla kapışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/c24sv2weTHPsmDa7jEMN0m2P3RT.jpg",
+   "year": 2017,
+   "genreIds": [
+    28,
+    12,
+    878,
+    18
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 321612,
+   "title": "Beauty and the Beast",
+   "overview": "Belle, lanetli şatodaki canavarın ardında iyi kalpli bir prens olduğunu görür.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tWqifoYuwLETmmasnGHO7xBjEtt.jpg",
+   "year": 2017,
+   "genreIds": [
+    10751,
+    14,
+    10749
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 324786,
+   "title": "Hacksaw Ridge",
+   "overview": "Silah taşımayı reddeden bir sıhhiyeci, Okinawa'da onlarca askeri kurtarır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/jhWbYeUNOA5zAb6ufK6pXQFXqTX.jpg",
+   "year": 2016,
+   "genreIds": [
+    18,
+    36,
+    10752
+   ],
+   "rating": 7.2
+  },
+  {
+   "id": 328111,
+   "title": "The Secret Life of Pets",
+   "overview": "Sahipleri evden çıkınca New York'un evcil hayvanları kendi maceralarını yaşar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gJo9G56QlXKRe2tcdDVSt28xVsP.jpg",
+   "year": 2016,
+   "genreIds": [
+    12,
+    35,
+    16,
+    10751
+   ],
+   "rating": 6.3
+  },
+  {
+   "id": 329865,
+   "title": "Arrival",
+   "overview": "Bir dilbilimci, dünyaya gelen uzaylılarla iletişim kurmanın yolunu arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg",
+   "year": 2016,
+   "genreIds": [
+    18,
+    878,
+    9648
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 330457,
+   "title": "Frozen II",
+   "overview": "Elsa, kendisini çağıran sesin peşinde güçlerinin kaynağını arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/mINJaa34MtknCYl5AjtNJzWj8cD.jpg",
+   "year": 2019,
+   "genreIds": [
+    10751,
+    16,
+    12,
+    35,
+    14,
+    10402
+   ],
+   "rating": 6.7
+  },
+  {
+   "id": 330459,
+   "title": "Rogue One: A Star Wars Story",
+   "overview": "Bir grup asi, Ölüm Yıldızı'nın planlarını çalmak için ölümcül bir göreve çıkar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/5jX3p0apUG5bkMHtnKZch0xpkBS.jpg",
+   "year": 2016,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.5
+  },
+  {
+   "id": 332562,
+   "title": "A Star Is Born",
+   "overview": "Alkolle boğuşan bir müzisyen, keşfettiği şarkıcıya âşık olurken kendi yıldızı söner.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/wrFpXMNBRj2PBiN4Z5kix51XaIZ.jpg",
+   "year": 2018,
+   "genreIds": [
+    18,
+    10749,
+    10402
+   ],
+   "rating": 8.1
+  },
+  {
+   "id": 335797,
+   "title": "Sing",
+   "overview": "Tiyatrosunu kurtarmak isteyen bir koala, büyük bir şarkı yarışması düzenler.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/lW0kUtXTOVlHTVhDO2VzNBACAHX.jpg",
+   "year": 2016,
+   "genreIds": [
+    10751,
+    16,
+    10402,
+    35,
+    18
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 338766,
+   "title": "Hell or High Water",
+   "overview": "İki kardeş, aile çiftliğini kurtarmak için onu alacak bankanın şubelerini soyar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ljRRxqy2aXIkIBXLmOVifcOR021.jpg",
+   "year": 2016,
+   "genreIds": [
+    37,
+    80
+   ],
+   "rating": 8.5
+  },
+  {
+   "id": 353081,
+   "title": "Mission: Impossible - Fallout",
+   "overview": "Ethan Hunt, çalınan plütonyumu bulmak için peşindeki bir CIA ajanıyla yarışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg",
+   "year": 2018,
+   "genreIds": [
+    28,
+    12
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 363088,
+   "title": "Ant-Man and the Wasp",
+   "overview": "Scott Lang ve Hope, kuantum âleminde kaybolan Janet'ı arar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/eivQmS3wqzqnQWILHLc4FsEfcXP.jpg",
+   "year": 2018,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.0
+  },
+  {
+   "id": 370172,
+   "title": "No Time to Die",
+   "overview": "Emekli Bond, ölümcül bir teknolojiye sahip gizemli bir kötü adam yüzünden göreve döner.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/iOPXG7q6ZqxSFp2iSY2CvgeRXyC.jpg",
+   "year": 2021,
+   "genreIds": [
+    28,
+    53,
+    12
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 374720,
+   "title": "Dunkirk",
+   "overview": "Kuşatılan Müttefik askerleri, Dunkirk sahilinden denizden, karadan ve havadan kurtarılmaya çalışılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ebSnODDg9lbsMIaWg2uAbjn7TO5.jpg",
+   "year": 2017,
+   "genreIds": [
+    10752,
+    28,
+    18
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 376867,
+   "title": "Moonlight",
+   "overview": "Miami'de büyüyen Chiron'un kimliğini arayışı, hayatının üç döneminde anlatılır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/rcICfiL9fvwRjoWHxW8QeroLYrJ.jpg",
+   "year": 2016,
+   "genreIds": [
+    18
+   ],
+   "rating": 9.0
+  },
+  {
+   "id": 381288,
+   "title": "Split",
+   "overview": "Yirmi üç kişiliği olan bir adam üç genç kızı kaçırır, yirmi dördüncüsü ortaya çıkmaktadır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/bqb9WsmZmDIKxqYmBJ9lj7J6hzn.jpg",
+   "year": 2017,
+   "genreIds": [
+    27,
+    53
+   ],
+   "rating": 6.5
+  },
+  {
+   "id": 383498,
+   "title": "Deadpool 2",
+   "overview": "Deadpool, genç bir mutantı gelecekten gelen Cable'dan korumak için ekip kurar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/to0spRl1CMDvyUbOnbb4fTk3VAd.jpg",
+   "year": 2018,
+   "genreIds": [
+    28,
+    35,
+    12
+   ],
+   "rating": 7.1
+  },
+  {
+   "id": 396535,
+   "title": "Train to Busan",
+   "overview": "Zombi salgını başlarken bir baba ile kızı, Busan'a giden trende hayatta kalmaya çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/3H1WFCuxyNRP35oiL2qqwhAXxc0.jpg",
+   "year": 2016,
+   "genreIds": [
+    28,
+    27,
+    53
+   ],
+   "rating": 7.6
+  },
+  {
+   "id": 398818,
+   "title": "Call Me by Your Name",
+   "overview": "1980'lerin İtalya'sında bir genç, babasının öğrencisine ilk aşkını yaşar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tcNniniS4rfqrLH0oORikJfnIwY.jpg",
+   "year": 2017,
+   "genreIds": [
+    10749,
+    18
+   ],
+   "rating": 8.7
+  },
+  {
+   "id": 399055,
+   "title": "The Shape of Water",
+   "overview": "Dilsiz bir temizlikçi, gizli laboratuvarda tutulan su yaratığına âşık olur.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/9zfwPffUXpBrEP26yp0q1ckXDcj.jpg",
+   "year": 2017,
+   "genreIds": [
+    18,
+    14,
+    10749
+   ],
+   "rating": 8.4
+  },
+  {
+   "id": 404368,
+   "title": "Ralph Breaks the Internet",
+   "overview": "Ralph ile Vanellope, bozulan oyunu kurtarmak için internete dalar.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/qEnH5meR381iMpmCumAIMswcQw2.jpg",
+   "year": 2018,
+   "genreIds": [
+    10751,
+    16,
+    35,
+    12
+   ],
+   "rating": 7.3
+  },
+  {
+   "id": 414906,
+   "title": "The Batman",
+   "overview": "Batman, Gotham'ın ileri gelenlerini öldüren Riddler'ın bilmecelerini çözer.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gmU7P3FzGFsl2wiSDhx9znZCNub.jpg",
+   "year": 2022,
+   "genreIds": [
+    28,
+    80,
+    18
+   ],
+   "rating": 7.7
+  },
+  {
+   "id": 417859,
+   "title": "Puss in Boots",
+   "overview": "Çizmeli Kedi, sihirli fasulyeler için eski dostuyla yeniden bir araya gelir.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/eufJ36oQCauDc427ewaEvQrhZ6i.jpg",
+   "year": 2011,
+   "genreIds": [
+    28,
+    12,
+    16,
+    10751,
+    14,
+    35
+   ],
+   "rating": 6.8
+  },
+  {
+   "id": 429617,
+   "title": "Spider-Man: Far from Home",
+   "overview": "Avrupa gezisindeki Peter Parker, element yaratıklarına karşı Mysterio'yla çalışır.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/4q2NNj4S5dG2RLF9CpXsej7yXl.jpg",
+   "year": 2019,
+   "genreIds": [
+    28,
+    12,
+    878
+   ],
+   "rating": 7.4
+  },
+  {
+   "id": 453395,
+   "title": "Doctor Strange in the Multiverse of Madness",
+   "overview": "Doctor Strange, evrenler arası geçebilen bir genci korumak için paralel dünyalara gider.",
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kTMYjS6EkrTwugLtUYONIRX7UiL.jpg",
+   "year": 2022,
+   "genreIds": [
+    14,
+    28,
+    27,
+    53,
+    12,
+    878
+   ],
+   "rating": 6.5
+  }
+ ]
+}

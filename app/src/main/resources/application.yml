@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: watchtogether
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:mem:watchtogether;DB_CLOSE_DELAY=-1}
+    username: ${DATABASE_USER:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+server:
+  port: ${PORT:8080}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+tmdb:
+  api-key: ${TMDB_API_KEY:}
+  base-url: ${TMDB_BASE_URL:https://api.themoviedb.org/3}
+  language: ${TMDB_LANGUAGE:tr-TR}
+app:
+  version: '@project.version@'
+  commit: ${RENDER_GIT_COMMIT:${GIT_COMMIT:local}}

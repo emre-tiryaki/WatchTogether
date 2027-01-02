@@ -1,4 +1,6 @@
 package com.watchtogether.room;
 
-record Vote(long memberId, int movieId, boolean liked) {
+import com.watchtogether.domain.Choice;
+
+public record Vote(long userId, long movieId, Choice choice) {
 }

@@ -1,2 +1,5 @@
 *
-!app/target/watchtogether.jar
+!pom.xml
+!app/pom.xml
+!app/src/main
+!ai-agent/pom.xml

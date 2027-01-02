@@ -8,7 +8,7 @@ deadline=$((SECONDS + ${3:-120}))
 
 while ((SECONDS < deadline)); do
   if curl -fs --max-time 10 "$url/actuator/health" | jq -e '.status == "UP"' > /dev/null 2>&1 &&
-    curl -fs --max-time 10 "$url/actuator/info" | jq -e --arg commit "$commit" '.app.commit == $commit' > /dev/null 2>&1; then
+    curl -fs --max-time 10 "$url/api/version" | jq -e --arg commit "$commit" '.commit == $commit' > /dev/null 2>&1; then
     echo "$url is healthy and runs $commit"
     exit 0
   fi

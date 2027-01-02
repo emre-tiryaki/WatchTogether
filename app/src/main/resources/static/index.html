@@ -3,100 +3,239 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
   <title>WatchTogether</title>
   <meta name="description" content="Grupça izlenecek filmi birlikte bulun.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23e0303f' d='M7 6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v12H7z'/><path fill='%2317174a' d='M2 14h5v8h18v-8h5v14H2z'/></svg>">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <main id="landing" hidden>
-    <section class="pitch">
-      <p class="brand">WatchTogether</p>
-      <h1>Bu akşam ne izliyoruz?</h1>
-      <p class="lead">Bir oda kur, kodu arkadaşlarına gönder. Herkes filmleri tek tek oylasın, hepinizin izlemek istediği film ortaya çıksın.</p>
-      <div class="row-of-seats" aria-hidden="true">
-        <span class="seat like"></span><span class="seat like"></span><span class="seat like"></span><span class="seat empty"></span><span class="seat empty"></span>
+  <header id="topbar" class="topbar">
+    <a class="brand" href="#/">WatchTogether</a>
+    <nav id="account" aria-label="Hesap" hidden>
+      <a href="#/profile" id="nav-profile">Zevk profilim</a>
+      <span id="current-user" class="user"></span>
+      <button type="button" id="logout" class="quiet">Çıkış yap</button>
+    </nav>
+  </header>
+  <p id="notice" class="error banner" role="alert"></p>
+  <p id="live" class="visually-hidden" role="status"></p>
+
+  <main>
+    <section id="screen-loading" class="message-screen">
+      <p role="status">Yükleniyor…</p>
+      <noscript><p>WatchTogether için tarayıcında JavaScript açık olmalı.</p></noscript>
+    </section>
+
+    <section id="screen-error" class="message-screen" hidden>
+      <h1 tabindex="-1">Bir sorun çıktı</h1>
+      <p id="error-text"></p>
+      <div class="actions">
+        <button type="button" id="error-retry">Tekrar dene</button>
+        <a href="#/">Ana sayfaya dön</a>
       </div>
     </section>
 
-    <section class="entry">
-      <form id="join-form" class="stub">
-        <h2>Odaya katıl</h2>
-        <div class="pair">
-          <label>Oda kodu <input name="code" required maxlength="6" autocomplete="off" autocapitalize="characters" data-testid="join-code"></label>
-          <label>Takma adın <input name="nickname" required maxlength="20" autocomplete="nickname" data-testid="join-nickname"></label>
+    <section id="screen-landing" class="landing" hidden>
+      <div class="pitch">
+        <h1 tabindex="-1">Bu akşam ne izliyoruz?</h1>
+        <p class="lead">Bir oda kur, kodu arkadaşlarına gönder. Herkes filmleri tek tek oylasın, hepinizin zevkine en uygun film ortaya çıksın.</p>
+        <div class="row-of-seats" aria-hidden="true">
+          <span class="seat like"></span><span class="seat like"></span><span class="seat like"></span><span class="seat empty"></span><span class="seat empty"></span>
         </div>
-        <button data-testid="join-submit">Odaya katıl</button>
-        <p class="error" role="alert" data-testid="join-error"></p>
-      </form>
+      </div>
 
-      <form id="create-form">
-        <h2>Yeni oda kur</h2>
-        <div class="pair">
-          <label>Oda adı <input name="name" required maxlength="40" placeholder="Cuma gecesi" autocomplete="off" data-testid="create-name"></label>
-          <label>Takma adın <input name="nickname" required maxlength="20" autocomplete="nickname" data-testid="create-nickname"></label>
+      <div id="auth" class="entry" hidden>
+        <p id="invite-note" class="invite" hidden></p>
+        <form id="login-form" novalidate>
+          <h2>Giriş yap</h2>
+          <label>Kullanıcı adı <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+          <label>Parola <input name="password" type="password" autocomplete="current-password"></label>
+          <p class="error" role="alert"></p>
+          <button>Giriş yap</button>
+          <button type="button" class="quiet" id="show-register">Hesabın yok mu? Kayıt ol</button>
+        </form>
+        <form id="register-form" novalidate hidden>
+          <h2>Kayıt ol</h2>
+          <div>
+            <label for="new-username">Kullanıcı adı</label>
+            <input id="new-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-hint">
+            <p id="username-hint" class="hint">3-20 karakter: İngilizce harf, rakam veya _</p>
+          </div>
+          <div>
+            <label for="new-password">Parola</label>
+            <input id="new-password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint">
+            <p id="password-hint" class="hint">6-72 karakter</p>
+          </div>
+          <p class="error" role="alert"></p>
+          <button>Kayıt ol</button>
+          <button type="button" class="quiet" id="show-login">Hesabın var mı? Giriş yap</button>
+        </form>
+      </div>
+
+      <div id="home" class="entry" hidden>
+        <form id="join-form" novalidate>
+          <h2>Odaya katıl</h2>
+          <label>Oda kodu <input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          <p class="error" role="alert"></p>
+          <button>Odaya katıl</button>
+        </form>
+        <form id="create-form" novalidate>
+          <h2>Yeni oda kur</h2>
+          <p>Odanın kodunu arkadaşlarına gönder, en az iki kişi olunca başlat.</p>
+          <button>Oda kur</button>
+          <p class="error" role="alert"></p>
+        </form>
+        <p>Öneriler herkesin zevkine ve önceki oylarına göre seçilir. <a href="#/profile">Zevk profilini düzenle</a></p>
+        <section id="my-rooms" aria-labelledby="my-rooms-title" hidden>
+          <h2 id="my-rooms-title">Odalarım</h2>
+          <ul id="rooms" class="movies"></ul>
+        </section>
+      </div>
+    </section>
+
+    <section id="screen-welcome" class="profile" hidden>
+      <div class="profile-head">
+        <h1 tabindex="-1">Zevkini tanıyalım</h1>
+        <p>Odalardaki öneriler buna göre seçilir. Sonra zevk profilinden değiştirebilirsin.</p>
+      </div>
+      <form id="welcome-genres-step" novalidate>
+        <fieldset>
+          <legend><h2>1 / 2: Hangi türleri seversin?</h2></legend>
+          <div id="welcome-genres" class="chips"></div>
+        </fieldset>
+        <div class="actions">
+          <button>Devam et</button>
+          <button type="button" class="quiet" data-skip>Şimdilik geç</button>
         </div>
-        <div class="filters"></div>
-        <button data-testid="create-submit">Oda kur</button>
-        <p class="error" role="alert" data-testid="create-error"></p>
+        <p class="error" role="alert"></p>
+      </form>
+      <form id="welcome-movies-step" novalidate hidden>
+        <h2 id="welcome-movies-title" tabindex="-1">2 / 2: Hangi filmleri biliyorsun?</h2>
+        <p class="hint">İzledim dediğin filmler odalarda önerilmez.</p>
+        <p id="welcome-status" class="hint" role="status"></p>
+        <ul id="welcome-movies" class="picks"></ul>
+        <button type="button" id="welcome-more" class="quiet">Başka filmler göster</button>
+        <div class="actions">
+          <button>Bitir</button>
+          <button type="button" class="quiet" data-skip>Şimdilik geç</button>
+        </div>
+        <p class="error" role="alert"></p>
       </form>
     </section>
-  </main>
 
-  <main id="room" hidden>
-    <header class="room-head">
-      <div>
-        <a class="brand" href="#">WatchTogether</a>
-        <h1 data-testid="room-name"></h1>
+    <section id="screen-profile" class="profile" hidden>
+      <div class="profile-head">
+        <h1 tabindex="-1">Zevk profilim</h1>
+        <div class="save">
+          <p id="save-status" class="hint" role="status">Değişiklikler kendiliğinden kaydedilir.</p>
+          <p id="profile-error" class="error" role="alert"></p>
+          <button type="button" id="profile-retry" class="quiet" hidden>Kaydetmeyi tekrar dene</button>
+        </div>
       </div>
-      <button id="copy-link" class="code" title="Davet bağlantısını kopyala">
-        <span data-testid="room-code"></span>
-        <small aria-live="polite">Davet bağlantısını kopyala</small>
-      </button>
-      <ul id="members" class="members" aria-label="Odadakiler"></ul>
-    </header>
+      <fieldset class="genres">
+        <legend><h2>Sevdiğin türler</h2></legend>
+        <div id="genres" class="chips"></div>
+      </fieldset>
+      <div class="columns">
+        <section aria-labelledby="search-title">
+          <h2 id="search-title">Film ekle</h2>
+          <label>Film adı <input id="movie-search" type="search" maxlength="100" autocomplete="off"></label>
+          <p id="search-status" class="hint" role="status"></p>
+          <ul id="search-results" class="movies"></ul>
+        </section>
+        <section aria-labelledby="liked-title">
+          <h2 id="liked-title" tabindex="-1">Beğendiklerim</h2>
+          <ul id="liked" class="movies"></ul>
+          <p id="liked-empty" class="hint">Henüz film eklemedin.</p>
+        </section>
+        <section aria-labelledby="watched-title">
+          <h2 id="watched-title" tabindex="-1">İzlediklerim</h2>
+          <p class="hint">Bunlar odalarda önerilmez.</p>
+          <ul id="watched" class="movies"></ul>
+          <p id="watched-empty" class="hint">Henüz film eklemedin.</p>
+        </section>
+      </div>
+    </section>
 
-    <p id="room-error" class="error banner" role="alert"></p>
+    <section id="screen-room" class="room" hidden>
+      <div class="room-head">
+        <h1 id="room-title" tabindex="-1"></h1>
+        <p>Oda kodu: <span id="room-code" class="code"></span></p>
+      </div>
+      <div id="offline" class="banner" role="status" hidden>
+        <span id="offline-text"></span>
+        <button type="button" id="reconnect" class="quiet" hidden>Yeniden bağlan</button>
+      </div>
 
-    <div class="stage">
-      <section class="voting" aria-label="Oylama">
-        <div id="ticket"></div>
-        <button id="undo" class="quiet" data-testid="undo" hidden>Son oyumu geri al</button>
-      </section>
+      <div class="stage">
+        <div class="phase">
+          <div id="lobby" class="panel" hidden>
+            <h2>Arkadaşlarını çağır</h2>
+            <p>Kodu söyle ya da davet bağlantısını gönder.</p>
+            <div class="invite-link">
+              <label>Davet bağlantısı <input id="invite-link" readonly></label>
+              <button type="button" id="copy-link">Bağlantıyı kopyala</button>
+            </div>
+            <p id="copy-status" class="hint" role="status"></p>
+            <p id="lobby-note"></p>
+            <button type="button" id="start" class="primary" aria-describedby="lobby-note">Oylamayı başlat</button>
+            <p id="start-error" class="error" role="alert"></p>
+          </div>
 
-      <section class="standings" aria-labelledby="standings-title">
-        <h2 id="standings-title">Grubun sıralaması</h2>
-        <ol id="results" data-testid="results"></ol>
-        <div id="watched"></div>
-        <details id="filter-panel" hidden>
-          <summary data-testid="filters-toggle">Filtreleri değiştir</summary>
-          <form id="filter-form">
-            <div class="filters"></div>
-            <button data-testid="filters-submit">Filtreleri uygula</button>
-            <p class="error" role="alert"></p>
-          </form>
-        </details>
-      </section>
-    </div>
+          <div id="swiping" hidden>
+            <p id="deck-loading" class="panel" role="status">Filmler yükleniyor…</p>
+            <div id="deck-error" class="panel" hidden>
+              <p id="deck-error-text" class="error" role="alert"></p>
+              <button type="button" id="deck-retry">Tekrar dene</button>
+            </div>
+            <div id="voting" hidden>
+              <article id="ticket" class="ticket"></article>
+              <div class="choices">
+                <button type="button" data-choice="NO">İzlemek istemiyorum</button>
+                <button type="button" data-choice="WANT" class="want">İzlemek istiyorum</button>
+                <button type="button" data-choice="WATCHED">İzledim</button>
+                <button type="button" data-choice="MAYBE">İzlemedim, olabilir</button>
+              </div>
+              <p id="vote-error" class="error" role="alert"></p>
+              <p class="hint keys">Klavyeden: sol ok istemiyorum, sağ ok istiyorum der. İzledim dediğin film profiline eklenir.</p>
+            </div>
+            <div id="waiting" class="panel" hidden>
+              <h2>Oyların tamam</h2>
+              <p id="waiting-for"></p>
+              <p>Son oylar gelince sonuç burada belirecek.</p>
+            </div>
+          </div>
+
+          <div id="result" hidden>
+            <div id="reel" hidden>
+              <p class="verdict">Filminiz seçiliyor…</p>
+              <div class="window" aria-hidden="true"></div>
+              <button type="button" id="reel-skip" class="quiet">Geç</button>
+            </div>
+            <div id="outcome">
+              <p id="result-verdict" class="verdict"></p>
+              <article id="result-movie" class="ticket"></article>
+              <div class="actions">
+                <button type="button" id="result-retry" hidden>Tekrar dene</button>
+                <a class="button" href="#/">Yeni oda kur</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="group" aria-labelledby="group-title">
+          <h2 id="group-title">Odadakiler</h2>
+          <ul id="members" class="members"></ul>
+          <button type="button" id="leave-room" class="quiet">Odadan ayrıl</button>
+          <p id="member-error" class="error" role="alert"></p>
+        </section>
+      </div>
+    </section>
   </main>
-
-  <template id="filter-fields">
-    <fieldset>
-      <legend>Tür</legend>
-      <div class="chips" data-options="genres"></div>
-    </fieldset>
-    <fieldset>
-      <legend>Platform</legend>
-      <div class="chips" data-options="providers"></div>
-    </fieldset>
-    <div class="pair three">
-      <label>En eski yıl <input name="yearFrom" type="number" min="1900" max="2100" placeholder="Fark etmez"></label>
-      <label>En yeni yıl <input name="yearTo" type="number" min="1900" max="2100" placeholder="Fark etmez"></label>
-      <label>En uzun süre (dk) <input name="maxRuntime" type="number" min="40" max="400" placeholder="Fark etmez"></label>
-    </div>
-  </template>
-
-  <footer id="attribution"></footer>
+  <footer>Film verileri TMDB'den alınır. Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamıştır.</footer>
 </body>
 </html>

@@ -1,103 +1,120 @@
 package com.watchtogether.agent;
 
+import com.watchtogether.agent.RoomModel.Choice;
 import java.io.IOException;
+import java.net.CookieManager;
+import java.net.HttpCookie;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import tools.jackson.databind.json.JsonMapper;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
-/** Drives WatchTogether through its public HTTP API, exactly as a browser would. */
+/** One logged-in user who drives WatchTogether through its public HTTP API, exactly as a browser would. */
 class AppClient {
 
-    record Movie(int id, String title, Integer runtime) {
+    record Movie(long id, String title) {
     }
 
-    record Result(Movie movie, String verdict, int likes, int passes) {
+    record Member(String username, int swipes, boolean finished) {
     }
 
-    record RoomView(List<Movie> deck, List<Result> results) {
+    /** @param result null until the room is finished, and when no movie was chosen */
+    record RoomView(String code, String status, String host, List<Member> members, Movie result, boolean unanimous) {
     }
 
-    record Membership(String code, String memberToken) {
-    }
-
+    /** The application answered a request that always has to work with an error. */
     static class UnexpectedStatus extends RuntimeException {
 
-        private final int status;
-
-        UnexpectedStatus(String request, int expected, HttpResponse<String> response) {
-            super("%s answered %d instead of %d: %s".formatted(
-                    request, response.statusCode(), expected, response.body()));
-            this.status = response.statusCode();
-        }
-
-        int status() {
-            return status;
+        UnexpectedStatus(String request, HttpResponse<String> response) {
+            super("%s answered %d: %s".formatted(request, response.statusCode(), response.body()));
         }
     }
 
-    private final JsonMapper mapper = new JsonMapper();
-    private final HttpClient http = HttpClient.newHttpClient();
     private final URI baseUrl;
+    private final CookieManager cookies = new CookieManager();
+    private final HttpClient http = HttpClient.newBuilder().cookieHandler(cookies).build();
+    private final String username = "agent_" + UUID.randomUUID().toString().substring(0, 8);
 
-    AppClient(URI baseUrl) {
+    private AppClient(URI baseUrl) {
         this.baseUrl = baseUrl;
     }
 
-    Membership createRoom(String nickname) {
-        return mapper.readValue(call("POST", "/api/rooms", null,
-                Map.of("name", "AI agent room", "nickname", nickname), 201), Membership.class);
+    /** Creates an account with a random name and logs in. */
+    static AppClient register(URI baseUrl) {
+        AppClient client = new AppClient(baseUrl);
+        client.expectSuccess("GET", "/api/auth/csrf", null);
+        client.expectSuccess("POST", "/api/auth/register",
+                Map.of("username", client.username, "password", UUID.randomUUID().toString()));
+        return client;
     }
 
-    Membership join(String code, String nickname) {
-        return mapper.readValue(call("POST", "/api/rooms/" + code + "/members", null,
-                Map.of("nickname", nickname), 201), Membership.class);
+    String username() {
+        return username;
     }
 
-    RoomView view(Membership member) {
-        return mapper.readValue(call("GET", room(member), member, null, 200), RoomView.class);
+    /** Returns the code of the room. */
+    String createRoom() {
+        return Json.read(expectSuccess("POST", "/api/rooms", null), RoomView.class).code();
     }
 
-    void vote(Membership member, int movieId, boolean liked, int expectedStatus) {
-        call("PUT", room(member) + "/votes/" + movieId, member, Map.of("liked", liked), expectedStatus);
+    RoomView view(String room) {
+        return Json.read(expectSuccess("GET", path(room), null), RoomView.class);
     }
 
-    void undo(Membership member, int movieId, int expectedStatus) {
-        call("DELETE", room(member) + "/votes/" + movieId, member, null, expectedStatus);
+    Set<Long> deck(String room) {
+        return Arrays.stream(Json.read(expectSuccess("GET", path(room) + "/deck", null), Movie[].class))
+                .map(Movie::id).collect(Collectors.toSet());
     }
 
-    void markWatched(Membership member, int movieId) {
-        call("PUT", room(member) + "/watched/" + movieId, member, null, 204);
+    /** This and the following methods return the HTTP status, because a scenario may expect a refusal. */
+    int join(String room) {
+        return send("POST", path(room) + "/join", null).statusCode();
     }
 
-    void limitRuntime(Membership member, int minutes, int expectedStatus) {
-        call("PUT", room(member) + "/filters", member, Map.of("maxRuntime", minutes), expectedStatus);
+    int start(String room) {
+        return send("POST", path(room) + "/start", null).statusCode();
     }
 
-    private static String room(Membership member) {
-        return "/api/rooms/" + member.code();
+    int vote(String room, long movieId, Choice choice) {
+        return send("POST", path(room) + "/swipe", Map.of("movieId", movieId, "choice", choice)).statusCode();
     }
 
-    private String call(String method, String path, Membership member, Object body, int expectedStatus) {
+    int removeMember(String room, String username) {
+        return send("DELETE", path(room) + "/members/" + username, null).statusCode();
+    }
+
+    private static String path(String room) {
+        return "/api/rooms/" + room;
+    }
+
+    private String expectSuccess(String method, String path, Object body) {
+        HttpResponse<String> response = send(method, path, body);
+        if (response.statusCode() >= 300) {
+            throw new UnexpectedStatus(method + " " + path, response);
+        }
+        return response.body();
+    }
+
+    private HttpResponse<String> send(String method, String path, Object body) {
         HttpRequest.Builder request = HttpRequest.newBuilder(baseUrl.resolve(path))
-                .timeout(Duration.ofSeconds(15))
+                .timeout(Duration.ofSeconds(30))
                 .header("Content-Type", "application/json")
                 .method(method, body == null
                         ? HttpRequest.BodyPublishers.noBody()
-                        : HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(body)));
-        if (member != null) {
-            request.header("X-Member-Token", member.memberToken());
-        }
+                        : HttpRequest.BodyPublishers.ofString(Json.write(body)));
+        cookies.getCookieStore().getCookies().stream()
+                .filter(cookie -> cookie.getName().equals("XSRF-TOKEN"))
+                .map(HttpCookie::getValue)
+                .findFirst().ifPresent(token -> request.header("X-XSRF-TOKEN", token));
         try {
-            HttpResponse<String> response = http.send(request.build(), HttpResponse.BodyHandlers.ofString());
-            if (response.statusCode() != expectedStatus) {
-                throw new UnexpectedStatus(method + " " + path, expectedStatus, response);
-            }
-            return response.body();
+            return http.send(request.build(), HttpResponse.BodyHandlers.ofString());
         } catch (IOException e) {
             throw new AgentException("Cannot reach the application at " + baseUrl, e);
         } catch (InterruptedException e) {

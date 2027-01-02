@@ -8,9 +8,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
-import tools.jackson.core.JacksonException;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.databind.JsonNode;
 
 /** Speaks the OpenAI chat completions protocol, which Ollama, Groq, Gemini and OpenRouter all offer. */
 class LlmClient {
@@ -19,7 +17,6 @@ class LlmClient {
     private static final Duration TIMEOUT = Duration.ofMinutes(10);
     private static final int ATTEMPTS = 3;
 
-    private final JsonMapper mapper = new JsonMapper();
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
     private final URI endpoint;
     private final String model;
@@ -33,7 +30,7 @@ class LlmClient {
 
     /** Asks for an answer that follows the JSON schema and maps it to the given type. */
     <T> T ask(String system, String user, String schemaName, String schema, Class<T> type) {
-        String body = mapper.writeValueAsString(Map.of(
+        String body = Json.write(Map.of(
                 "model", model,
                 "temperature", 0.4,
                 "max_tokens", 3000,
@@ -45,7 +42,7 @@ class LlmClient {
                         "json_schema", Map.of(
                                 "name", schemaName,
                                 "strict", true,
-                                "schema", mapper.readTree(schema)))));
+                                "schema", Json.tree(schema)))));
         AgentException last = null;
         for (int attempt = 1; attempt <= ATTEMPTS; attempt++) {
             try {
@@ -81,11 +78,7 @@ class LlmClient {
     }
 
     private <T> T parse(String response, Class<T> type) {
-        try {
-            JsonNode content = mapper.readTree(response).at("/choices/0/message/content");
-            return mapper.readValue(content.asString(), type);
-        } catch (JacksonException e) {
-            throw new AgentException("Answer is not the requested JSON: " + e.getMessage(), e);
-        }
+        JsonNode content = Json.tree(response).at("/choices/0/message/content");
+        return Json.read(content.asText(), type);
     }
 }

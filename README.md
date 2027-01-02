@@ -30,6 +30,29 @@ java -jar app/target/watchtogether.jar
 If port 5432 is taken, set `POSTGRES_PORT` for `docker compose` and use the same port in `DATABASE_URL`.
 Flyway creates the tables when the app starts.
 
+## Try it with two tabs
+
+A room needs at least two users, and you can play both of them in one browser. Tabs on the same address share one login,
+so open each tab on a different address:
+
+| | Tab 1 | Tab 2 |
+|---|---|---|
+| Address | <http://localhost:8080> | <http://127.0.0.1:8080> |
+| User | for example `ayse` | for example `mehmet` |
+
+1. Start the app with `make run`. It opens tab 1. Open tab 2 yourself.
+2. In each tab, choose **Hesabın yok mu? Kayıt ol** and register a different user. The questions about your taste can be
+   skipped with **Şimdilik geç**.
+3. Tab 1: click **Oda kur** and note the room code.
+4. Tab 2: enter the code under **Odaya katıl**. The new member appears in tab 1 without a reload.
+5. Tab 1: click **Oylamayı başlat**. The voting opens in both tabs.
+6. Vote for all 20 movies in both tabs. The right arrow key means "want to watch", the left one "do not want to". Each tab
+   shows the progress of the other one live.
+7. After the last vote, both tabs show the chosen movie.
+
+Use the room code instead of the invite link here: the link has the address of tab 1, so it would open with the login of
+tab 1. To try the link, open it in a private window or another browser.
+
 ## Environment variables
 
 All are optional.
